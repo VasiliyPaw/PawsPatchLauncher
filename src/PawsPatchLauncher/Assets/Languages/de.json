@@ -1402,5 +1402,6 @@
   "Game log files: {0} · Dumps and reports: {1}": "Spielprotokolle: {0} · Abbilder und Berichte: {1}",
   "Some files are unavailable and may be omitted from the archive.": "Einige Dateien sind nicht verfügbar und werden möglicherweise ausgelassen.",
   "Could not estimate the size": "Größe konnte nicht geschätzt werden",
-  "You can create the archive without a size estimate.": "Du kannst das Archiv ohne Größenschätzung erstellen."
+  "You can create the archive without a size estimate.": "Du kannst das Archiv ohne Größenschätzung erstellen.",
+  "Open logs folder": "Protokollordner öffnen"
 }

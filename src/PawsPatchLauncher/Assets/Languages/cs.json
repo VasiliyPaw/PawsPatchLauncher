@@ -1402,5 +1402,6 @@
   "Game log files: {0} · Dumps and reports: {1}": "Herní protokoly: {0} · Výpisy a hlášení: {1}",
   "Some files are unavailable and may be omitted from the archive.": "Některé soubory jsou nedostupné a mohou být z archivu vynechány.",
   "Could not estimate the size": "Velikost se nepodařilo odhadnout",
-  "You can create the archive without a size estimate.": "Archiv lze vytvořit i bez odhadu velikosti."
+  "You can create the archive without a size estimate.": "Archiv lze vytvořit i bez odhadu velikosti.",
+  "Open logs folder": "Otevřít složku protokolů"
 }

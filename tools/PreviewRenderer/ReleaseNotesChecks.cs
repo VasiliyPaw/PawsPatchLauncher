@@ -60,6 +60,11 @@ internal static class ReleaseNotesChecks
             typeof(AccountService).GetProperty("State")!.SetValue(account,AccountState.SignedIn);
             Call("RenderAccount");Set("_activePage","reborn");Set("_rebornBuilds",(IReadOnlyList<RebornBuild>)new[]{build});
             Call("RenderReborn");
+            Button Logs()=>Desc<Button>(C<StackPanel>("RebornBody")).Single(b=>b.Name=="RebornOpenLogsButton");
+            Check(Equals(Logs().Content,UiLanguages.Text(language,"Открыть папку логов","Open logs folder"))&&Equals(Logs().ToolTip,RebornUserPaths.Diagnostics("beta")),"Beta logs label/path");
+            Field<UserSettings>("_settings").RebornChannel="stable";Set("_rebornBusy",true);Call("RenderReborn");
+            Check(Logs().IsEnabled&&Equals(Logs().ToolTip,RebornUserPaths.Diagnostics("stable")),"logs unavailable while updating or wrong Stable path");
+            Field<UserSettings>("_settings").RebornChannel="beta";Set("_rebornBusy",false);Call("RenderReborn");
             var pageNotes=Desc<StackPanel>(C<StackPanel>("RebornBody")).Single(p=>Equals(p.Tag,"reborn-release-notes"));
             var blocks=pageNotes.Children.OfType<TextBlock>().ToArray();
             Check(HeadingCount(pageNotes)==6,"Reborn page has no formatted section headings");

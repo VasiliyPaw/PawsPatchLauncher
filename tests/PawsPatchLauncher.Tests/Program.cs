@@ -5,6 +5,7 @@ using System.Text;
 using System.Text.Json;
 
 TestProcessErrorMode.Enable();
+if (args.Length == 2 && args[0] == "--reborn-maintenance") { Directory.CreateDirectory(args[1]); await RebornMaintenanceTests.RunAsync(args[1]); return; }
 if (args.Length == 2 && args[0] == "--retired-hd-ui") { RetiredHdUiTests.Run(args[1]); return; }
 if (args.Length == 2 && args[0] == "--missing-executable") { Directory.CreateDirectory(args[1]); MissingExecutableTests.Run(args[1]); return; }
 if (args.Length == 2 && args[0] == "--rebuild-installed-faction-voices") { await CustomVoiceTests.RebuildInstalledAsync(args[1]); return; }

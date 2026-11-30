@@ -47,14 +47,16 @@ public static class RebornInstall
         }
         if (received != ticket.Build.Size) throw new InvalidDataException("Incomplete Reborn download.");
     }
-    public static async Task InstallAsync(string root, RebornBuild build, string archive, Func<Task> authorize, CancellationToken ct)
+    public static async Task InstallAsync(string root, RebornBuild build, string archive, Func<Task> authorize, CancellationToken ct, RebornMaintenance? maintenance = null)
     {
         RebornBuild.Validate(build);
         if (new FileInfo(archive).Length != build.Size || !(await CryptoAndIO.Sha256Async(archive,ct)).Equals(build.Sha256,StringComparison.OrdinalIgnoreCase))
             throw new InvalidDataException("Reborn archive verification failed.");
         var channel = ChannelPath(root,build.Channel);
         // A malformed/unrelated marker is not ours to overwrite.
-        _ = ReadMarker(root,build.Channel); Directory.CreateDirectory(channel);
+        var previous = ReadMarker(root,build.Channel); Directory.CreateDirectory(channel);
+        var lockPath = Path.Combine(channel,".install.lock"); RemovalSafety.CheckNoLinks(lockPath);
+        using var installLock = new FileStream(lockPath,FileMode.OpenOrCreate,FileAccess.ReadWrite,FileShare.None);
         var stage = Path.Combine(channel,".staging-"+Guid.NewGuid().ToString("N")); Directory.CreateDirectory(stage);
         try
         {
@@ -85,6 +87,7 @@ public static class RebornInstall
             },ct);
             if (!File.Exists(Path.Combine(stage,build.Executable))) throw new InvalidDataException("Reborn executable is missing from the archive.");
             await authorize(); ct.ThrowIfCancellationRequested();
+            var verifiedFiles = await Task.Run(() => RebornMaintenance.Inventory(stage),ct);
             var final = Path.GetDirectoryName(Executable(root,build))!; Directory.CreateDirectory(Path.GetDirectoryName(final)!);
             // Never overwrite an existing installation, including unknown user files.
             RemovalSafety.CheckNoLinks(final);
@@ -99,8 +102,21 @@ public static class RebornInstall
                         throw new IOException("Reborn build directory contains different files.");
             }
             else Directory.Move(stage,final);
+            var finalFiles = await Task.Run(() => RebornMaintenance.Inventory(final),ct);
+            if (verifiedFiles.Length != finalFiles.Length || !verifiedFiles.Zip(finalFiles).All(p => p.First.Path == p.Second.Path && p.First.Size == p.Second.Size && p.First.Sha256 == p.Second.Sha256))
+                throw new IOException("Reborn installation verification failed.");
+            var receipt = RebornMaintenance.ReceiptPath(channel,build.Id); RemovalSafety.CheckNoLinks(receipt);
+            await CryptoAndIO.AtomicWriteTextAsync(receipt,JsonSerializer.Serialize(new RebornInstallReceipt(build,finalFiles)),ct);
             _ = ReadMarker(root,build.Channel);
             await CryptoAndIO.AtomicWriteTextAsync(Path.Combine(channel,"active.json"),JsonSerializer.Serialize(build),ct);
+            // Cleanup is optional maintenance AFTER activation; failure cannot roll back a valid update.
+            var cleanup = await Task.Run(() => (maintenance ?? new RebornMaintenance()).CleanupAsync(root,build,previous,ct));
+            try
+            {
+                var report = Path.Combine(channel,".cleanup","last.json"); RemovalSafety.CheckNoLinks(report);
+                await CryptoAndIO.AtomicWriteTextAsync(report,JsonSerializer.Serialize(cleanup),CancellationToken.None);
+            }
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
         }
         finally
         {

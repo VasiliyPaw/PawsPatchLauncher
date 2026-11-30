@@ -116,6 +116,11 @@ public partial class MainWindow
             RenderChangelogBody(notes,available.Note(_text.Language)); buildPanel.Children.Add(notes);
         }
         var installedText = Text(T("Установлено: ","Installed: ")+(installed?.Version ?? "—"),12); installedText.Margin = new Thickness(0,0,0,14); buildPanel.Children.Add(installedText);
+        var logs = Button(T("Открыть папку логов","Open logs folder"),IconKind.Folder,false,() => OpenRebornLogs(selected));
+        logs.Name = "RebornOpenLogsButton";
+        logs.IsEnabled = true; // Local diagnostics remain usable while downloads/updates are in progress.
+        logs.ToolTip = RebornUserPaths.Diagnostics(selected);
+        buildPanel.Children.Add(logs);
         RebornBody.Children.Add(Card(buildPanel));
         RenderRebornActions(available,installed);
     }
@@ -142,6 +147,18 @@ public partial class MainWindow
     private async void RebornLaunch_Click(object sender, RoutedEventArgs e) => await RebornActionAsync(playInstalled:true);
     private async void RebornCheckUpdates_Click(object sender, RoutedEventArgs e) => await LoadRebornCatalogAsync();
     private void RebornCancel_Click(object sender, RoutedEventArgs e) => _rebornOperation?.Cancel();
+    private void OpenRebornLogs(string channel)
+    {
+        if (!RebornAccess) return;
+        try
+        {
+            var path = RebornUserPaths.Diagnostics(channel);
+            RemovalSafety.CheckNoLinks(path); Directory.CreateDirectory(path);
+            Process.Start(new ProcessStartInfo(path) { UseShellExecute = true });
+        }
+        catch (Exception error) when (error is IOException or UnauthorizedAccessException or System.ComponentModel.Win32Exception)
+        { ShowError(error); }
+    }
     private bool ChooseRebornInstallFolder()
     {
         if (!RebornAccess || _rebornBusy) return false;
@@ -171,7 +188,7 @@ public partial class MainWindow
             {
                 await _account.GetRebornBuildsAsync(ct); Guard();
                 var executable = RebornInstall.Executable(root,installed);
-                Process.Start(new ProcessStartInfo(executable) { WorkingDirectory = Path.GetDirectoryName(executable)!, UseShellExecute = false });
+                Process.Start(RebornUserPaths.Launch(executable,channel));
             }
             else
             {

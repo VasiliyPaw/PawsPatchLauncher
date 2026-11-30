@@ -1402,5 +1402,6 @@
   "Game log files: {0} · Dumps and reports: {1}": "Файлів логів гри: {0} · Дампів і звітів: {1}",
   "Some files are unavailable and may be omitted from the archive.": "Деякі файли недоступні й можуть не потрапити до архіву.",
   "Could not estimate the size": "Не вдалося оцінити розмір",
-  "You can create the archive without a size estimate.": "Архів можна створити без попередньої оцінки розміру."
+  "You can create the archive without a size estimate.": "Архів можна створити без попередньої оцінки розміру.",
+  "Open logs folder": "Відкрити папку логів"
 }
