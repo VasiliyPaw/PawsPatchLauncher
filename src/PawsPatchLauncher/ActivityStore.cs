@@ -29,14 +29,8 @@ public static class ActivityStore
 #if REBORN_INSTALL_DIAGNOSTIC_TEST
         true;
 #else
-        RebornInstallDiagnosticMarker();
+        false;
 #endif
-    private static bool RebornInstallDiagnosticMarker()
-    {
-        try { return File.ReadAllText(Path.Combine(AppContext.BaseDirectory,"launcher.test-mode")).Trim() == "reborn-install-errors"; }
-        catch (IOException) { return false; }
-        catch (UnauthorizedAccessException) { return false; }
-    }
     public static bool IsCustomModsTest { get; } = CustomModsTestMarker();
     private static bool CustomModsTestMarker()
     {

@@ -121,7 +121,7 @@ public partial class MainWindow : Window
             if (Environment.GetCommandLineArgs().Contains("--smoke-exit"))
             {
                 File.WriteAllText(Path.Combine(ActivityStore.Root, "test-build-health.json"), System.Text.Json.JsonSerializer.Serialize(new
-                { usabilityTest = ActivityStore.IsUsabilityTest, automaticLauncherUpdatesDisabled = ActivityStore.IsCommunityTest || ActivityStore.IsRebornInstallDiagnosticTest, profileRoot = ActivityStore.Root, cacheRoot = _feedClient.CacheDirectory }));
+                { usabilityTest = ActivityStore.IsUsabilityTest, rebornInstallDiagnosticTest = ActivityStore.IsRebornInstallDiagnosticTest, automaticLauncherUpdatesDisabled = ActivityStore.IsCommunityTest || ActivityStore.IsRebornInstallDiagnosticTest, profileRoot = ActivityStore.Root, cacheRoot = _feedClient.CacheDirectory }));
                 Application.Current.Shutdown();
             }
             return;

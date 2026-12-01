@@ -11,6 +11,7 @@ $ErrorActionPreference = 'Stop'
 $build = (Resolve-Path -LiteralPath $BuildDirectory).Path
 $output = [IO.Path]::GetFullPath($OutputDirectory)
 if (Test-Path -LiteralPath $output) { throw 'Use a new distribution directory.' }
+if (Test-Path -LiteralPath (Join-Path $build 'launcher.test-mode')) { throw 'Test markers are not allowed in a production build.' }
 $source = Join-Path $build 'PawsPatchLauncher.exe'
 if ($RequireSignature) {
     if ([string]::IsNullOrWhiteSpace($SignedDirectory) -or [string]::IsNullOrWhiteSpace($ExpectedPublisher)) {

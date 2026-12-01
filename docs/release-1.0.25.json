@@ -1,0 +1,21 @@
+{
+  "category": "launcher",
+  "version": "1.0.25",
+  "publishedAt": "2026-12-01",
+  "title": {
+    "ru": "Paw’s Launcher 1.0.25",
+    "en": "Paw’s Launcher 1.0.25",
+    "uk": "Paw’s Launcher 1.0.25",
+    "cs": "Paw’s Launcher 1.0.25",
+    "de": "Paw’s Launcher 1.0.25",
+    "fr": "Paw’s Launcher 1.0.25"
+  },
+  "body": {
+    "ru": "- Добавлена смена папки установки.\n- Ошибки установки теперь показывают причину и путь, а их код сохраняется в диагностике.",
+    "en": "- Added an option to change the installation folder.\n- Installation errors now show the reason and path, with error codes saved in diagnostics.",
+    "uk": "- Додано зміну папки встановлення.\n- Помилки встановлення тепер показують причину та шлях, а їхній код зберігається в діагностиці.",
+    "cs": "- Přidána možnost změnit instalační složku.\n- Chyby instalace nyní zobrazují příčinu a cestu; jejich kódy se ukládají do diagnostiky.",
+    "de": "- Der Installationsordner kann jetzt geändert werden.\n- Installationsfehler zeigen nun Ursache und Pfad an. Fehlercodes werden in der Diagnose gespeichert.",
+    "fr": "- Ajout de la possibilité de changer le dossier d’installation.\n- Les erreurs d’installation affichent désormais la cause et le chemin, et leurs codes sont enregistrés dans le diagnostic."
+  }
+}
