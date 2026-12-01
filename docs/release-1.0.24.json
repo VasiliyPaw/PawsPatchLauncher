@@ -1,0 +1,21 @@
+{
+  "category": "launcher",
+  "version": "1.0.24",
+  "publishedAt": "2026-12-01",
+  "title": {
+    "ru": "Paw’s Launcher 1.0.24",
+    "en": "Paw’s Launcher 1.0.24",
+    "uk": "Paw’s Launcher 1.0.24",
+    "cs": "Paw’s Launcher 1.0.24",
+    "de": "Paw’s Launcher 1.0.24",
+    "fr": "Paw’s Launcher 1.0.24"
+  },
+  "body": {
+    "ru": "- Улучшен доступ к логам игры.\n- Добавлена безопасная очистка старых сборок после обновления.",
+    "en": "- Improved access to game logs.\n- Added safe cleanup of old builds after updates.",
+    "uk": "- Покращено доступ до логів гри.\n- Додано безпечне очищення старих збірок після оновлення.",
+    "cs": "- Vylepšen přístup k protokolům hry.\n- Přidáno bezpečné odstranění starých sestavení po aktualizaci.",
+    "de": "- Verbesserter Zugriff auf Spielprotokolle.\n- Alte Spielversionen werden nach Updates sicher bereinigt.",
+    "fr": "- Accès amélioré aux journaux du jeu.\n- Ajout du nettoyage sécurisé des anciennes versions après les mises à jour."
+  }
+}
