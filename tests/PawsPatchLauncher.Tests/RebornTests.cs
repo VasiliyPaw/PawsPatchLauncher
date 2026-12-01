@@ -103,6 +103,7 @@ internal static class RebornTests
         }
         Check(historyCalls==7,"history transport performed unexpected requests");
         checks += await RebornMaintenanceTests.RunAsync(fixture);
+        checks += RebornFailureTests.Run(fixture);
         checks += await RebornDownloadTests.RunAsync(fixture);
         Console.WriteLine($"REBORN INSTALL PASS {checks}: independent channels, verification, safe extraction, retry, revocation, cancellation and preserved installations; no EXE executed");return checks;
     }

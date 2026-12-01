@@ -17,6 +17,7 @@
     <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
     <InvariantGlobalization>false</InvariantGlobalization>
     <DefineConstants Condition="'$(CommunityChatTestBuild)' == 'true'">$(DefineConstants);COMMUNITY_CHAT_TEST</DefineConstants>
+    <DefineConstants Condition="'$(RebornInstallDiagnosticBuild)' == 'true'">$(DefineConstants);REBORN_INSTALL_DIAGNOSTIC_TEST</DefineConstants>
     <DefineConstants Condition="'$(UsabilityTestBuild)' == 'true'">$(DefineConstants);COMMUNITY_CHAT_TEST;USABILITY_TEST</DefineConstants>
     <DefineConstants Condition="'$(CustomVoicesTestBuild)' == 'true'">$(DefineConstants);COMMUNITY_CHAT_TEST;USABILITY_TEST;CUSTOM_VOICES_TEST</DefineConstants>
     <DefineConstants Condition="'$(FactionVoicesPresetTestBuild)' == 'true'">$(DefineConstants);COMMUNITY_CHAT_TEST;USABILITY_TEST;CUSTOM_VOICES_TEST;FACTION_VOICES_PRESET</DefineConstants>

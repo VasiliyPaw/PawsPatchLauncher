@@ -1403,5 +1403,17 @@
   "Some files are unavailable and may be omitted from the archive.": "Деякі файли недоступні й можуть не потрапити до архіву.",
   "Could not estimate the size": "Не вдалося оцінити розмір",
   "You can create the archive without a size estimate.": "Архів можна створити без попередньої оцінки розміру.",
-  "Open logs folder": "Відкрити папку логів"
+  "Open logs folder": "Відкрити папку логів",
+  "Access to the Reborn installation folder is denied.": "Доступ до папки встановлення Reborn заборонено.",
+  "Choose another local folder that you can write to.": "Виберіть іншу локальну папку, до якої у вас є доступ для запису.",
+  "Installation folder": "Папка встановлення",
+  "Change installation folder": "Змінити папку встановлення",
+  "Choose another folder": "Вибрати іншу папку",
+  "Could not obtain permission to download the build.": "Не вдалося отримати дозвіл на завантаження збірки.",
+  "Could not download the build. Check your connection and try again.": "Не вдалося завантажити збірку. Перевірте з’єднання та повторіть спробу.",
+  "The build archive failed verification.": "Архів збірки не пройшов перевірку.",
+  "Could not start the installed build.": "Не вдалося запустити встановлену збірку.",
+  "Could not save the selected folder in launcher settings.": "Не вдалося зберегти вибрану папку в налаштуваннях лаунчера.",
+  "Could not complete the installation. Existing builds and user data were kept.": "Не вдалося завершити встановлення. Наявні збірки та дані користувача збережено.",
+  "Test build · Reborn installation diagnostics": "Тестова збірка · діагностика встановлення Reborn"
 }

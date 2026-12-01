@@ -47,12 +47,24 @@ public static class RebornInstall
         }
         if (received != ticket.Build.Size) throw new InvalidDataException("Incomplete Reborn download.");
     }
-    public static async Task InstallAsync(string root, RebornBuild build, string archive, Func<Task> authorize, CancellationToken ct, RebornMaintenance? maintenance = null)
+    public static void PrepareFolder(string root, string channel)
+    {
+        var path = ChannelPath(root,channel);
+        _ = ReadMarker(root,channel); // Do not probe a directory with an unrelated marker.
+        Directory.CreateDirectory(path);
+        var probe = Path.Combine(path,".write-probe-" + Guid.NewGuid().ToString("N")); RemovalSafety.CheckNoLinks(probe);
+        using var file = new FileStream(probe,FileMode.CreateNew,FileAccess.Write,FileShare.None,1,FileOptions.DeleteOnClose);
+        file.WriteByte(0); file.Flush();
+    }
+    public static async Task InstallAsync(string root, RebornBuild build, string archive, Func<Task> authorize, CancellationToken ct, RebornMaintenance? maintenance = null, Action<RebornInstallStage>? stageChanged = null)
     {
         RebornBuild.Validate(build);
+        stageChanged?.Invoke(RebornInstallStage.VerifyArchive);
         if (new FileInfo(archive).Length != build.Size || !(await CryptoAndIO.Sha256Async(archive,ct)).Equals(build.Sha256,StringComparison.OrdinalIgnoreCase))
             throw new InvalidDataException("Reborn archive verification failed.");
+        stageChanged?.Invoke(RebornInstallStage.PrepareFolder);
         var channel = ChannelPath(root,build.Channel);
+        PrepareFolder(root,build.Channel);
         // A malformed/unrelated marker is not ours to overwrite.
         var previous = ReadMarker(root,build.Channel); Directory.CreateDirectory(channel);
         var lockPath = Path.Combine(channel,".install.lock"); RemovalSafety.CheckNoLinks(lockPath);
@@ -60,6 +72,7 @@ public static class RebornInstall
         var stage = Path.Combine(channel,".staging-"+Guid.NewGuid().ToString("N")); Directory.CreateDirectory(stage);
         try
         {
+            stageChanged?.Invoke(RebornInstallStage.Extract);
             await Task.Run(async () =>
             {
                 using var zip = ZipFile.OpenRead(archive);
@@ -87,6 +100,7 @@ public static class RebornInstall
             },ct);
             if (!File.Exists(Path.Combine(stage,build.Executable))) throw new InvalidDataException("Reborn executable is missing from the archive.");
             await authorize(); ct.ThrowIfCancellationRequested();
+            stageChanged?.Invoke(RebornInstallStage.VerifyInstallation);
             var verifiedFiles = await Task.Run(() => RebornMaintenance.Inventory(stage),ct);
             var final = Path.GetDirectoryName(Executable(root,build))!; Directory.CreateDirectory(Path.GetDirectoryName(final)!);
             // Never overwrite an existing installation, including unknown user files.
@@ -108,8 +122,10 @@ public static class RebornInstall
             var receipt = RebornMaintenance.ReceiptPath(channel,build.Id); RemovalSafety.CheckNoLinks(receipt);
             await CryptoAndIO.AtomicWriteTextAsync(receipt,JsonSerializer.Serialize(new RebornInstallReceipt(build,finalFiles)),ct);
             _ = ReadMarker(root,build.Channel);
+            stageChanged?.Invoke(RebornInstallStage.Activate);
             await CryptoAndIO.AtomicWriteTextAsync(Path.Combine(channel,"active.json"),JsonSerializer.Serialize(build),ct);
             // Cleanup is optional maintenance AFTER activation; failure cannot roll back a valid update.
+            stageChanged?.Invoke(RebornInstallStage.Cleanup);
             var cleanup = await Task.Run(() => (maintenance ?? new RebornMaintenance()).CleanupAsync(root,build,previous,ct));
             try
             {

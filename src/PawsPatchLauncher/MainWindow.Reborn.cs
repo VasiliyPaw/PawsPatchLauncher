@@ -13,6 +13,11 @@ public partial class MainWindow
     private IReadOnlyList<RebornBuild> _rebornBuilds = [];
     private bool _rebornLoading, _rebornBusy, _rebornDenied;
     private string _rebornOwner = "", _rebornError = "";
+    private RebornOperationFailure? _rebornFailure;
+    private RebornInstallStage _rebornStage;
+    private Func<string?>? _rebornFolderPickerOverride = null;
+    private Func<RebornBuild,CancellationToken,Task<RebornTicket>>? _rebornTicketOverride = null;
+    private Func<RebornTicket,string,IProgress<(long Received,long Total)>,CancellationToken,Task>? _rebornDownloadOverride = null;
     private int _rebornGeneration;
     private CancellationTokenSource? _rebornOperation;
     private readonly DispatcherTimer _rebornTimer = new() { Interval = TimeSpan.FromSeconds(45) };
@@ -32,7 +37,7 @@ public partial class MainWindow
     {
         if (RebornNav is null) return;
         if (_rebornOwner != _account.UserId)
-        { _rebornOwner = _account.UserId; _rebornDenied = false; _rebornBuilds = []; _rebornGeneration++; _rebornOperation?.Cancel(); }
+        { _rebornOwner = _account.UserId; _rebornDenied = false; _rebornFailure = null; _rebornBuilds = []; _rebornGeneration++; _rebornOperation?.Cancel(); }
         if (!_account.PawsTeam && _account.AdminLevel < 1) { _rebornDenied = false; _rebornBuilds = []; _rebornGeneration++; _rebornOperation?.Cancel(); }
         RebornNav.Visibility = RebornAccess ? Visibility.Visible : Visibility.Collapsed;
         RebornNav.Content = "Kohan Reborn";
@@ -93,11 +98,40 @@ public partial class MainWindow
             channels.Children.Add(button);
         }
         RebornBody.Children.Add(channels);
-        if (_rebornError.Length > 0)
+        if (!string.IsNullOrWhiteSpace(_settings.RebornPath))
         {
-            var error = new StackPanel(); error.Children.Add(Text(_rebornError == "catalog" ? T("Каталог сборок пока недоступен. Проверьте подключение и повторите попытку.","The build catalog is unavailable. Check your connection and try again.")
-                : T("Не удалось завершить операцию. Установленные сборки сохранены.","Could not complete the operation. Installed builds were kept."),13,"#E9BE96"));
-            var retry = Button(T("Повторить","Retry"),IconKind.Sync,false,() => _ = LoadRebornCatalogAsync()); retry.Margin = new Thickness(0,10,0,0); error.Children.Add(retry); RebornBody.Children.Add(Card(error));
+            var folder = new StackPanel();
+            folder.Children.Add(Text(T("Папка установки","Installation folder"),12,"#F1D78F"));
+            var path = Text(_settings.RebornPath,13); path.Name = "RebornInstallPathText"; path.Margin = new Thickness(0,7,0,10); folder.Children.Add(path);
+            var change = Button(T("Изменить папку установки","Change installation folder"),IconKind.Folder,false,ChangeRebornInstallFolder);
+            change.Name = "RebornChangeFolderButton"; folder.Children.Add(change); RebornBody.Children.Add(Card(folder));
+        }
+        var failure = _rebornFailure?.Channel == selected ? _rebornFailure : null;
+        if (_rebornError == "catalog" || failure is not null)
+        {
+            var error = new StackPanel { Name = "RebornOperationError" };
+            if (failure is not null)
+            {
+                error.Children.Add(Text(failure.Message(_text.Language),14,"#E9BE96"));
+                if (failure.TargetPath is { } path) { var target = Text(path,13); target.Margin = new Thickness(0,8,0,8); error.Children.Add(target); }
+                if (failure.FolderAccessDenied)
+                {
+                    error.Children.Add(Text(T("Выберите другую локальную папку, доступную для записи.","Choose another local folder that you can write to."),13));
+                    var change = Button(T("Выбрать другую папку","Choose another folder"),IconKind.Folder,true,ChangeRebornInstallFolder);
+                    change.Name = "RebornChooseWritableFolderButton"; change.Margin = new Thickness(0,12,0,0); error.Children.Add(change);
+                }
+                else
+                {
+                    var retry = Button(T("Повторить","Retry"),IconKind.Sync,false,() => _ = RebornActionAsync(playInstalled:failure.Stage == RebornInstallStage.Launch));
+                    retry.Margin = new Thickness(0,10,0,0); error.Children.Add(retry);
+                }
+            }
+            if (_rebornError == "catalog")
+            {
+                error.Children.Add(Text(T("Каталог сборок пока недоступен. Проверьте подключение и повторите попытку.","The build catalog is unavailable. Check your connection and try again."),13,"#E9BE96"));
+                var retry = Button(T("Повторить","Retry"),IconKind.Sync,false,() => _ = LoadRebornCatalogAsync()); retry.Margin = new Thickness(0,10,0,0); error.Children.Add(retry);
+            }
+            RebornBody.Children.Add(Card(error));
         }
         var buildPanel = new StackPanel();
         if (_rebornLoading && available is null) buildPanel.Children.Add(Text(T("Проверяем сборки…","Checking builds…"),20,"#F1D78F"));
@@ -159,15 +193,39 @@ public partial class MainWindow
         catch (Exception error) when (error is IOException or UnauthorizedAccessException or System.ComponentModel.Win32Exception)
         { ShowError(error); }
     }
+    private void SetRebornFailure(Exception error, RebornInstallStage stage, string? root, string channel)
+    {
+        _rebornFailure = RebornOperationFailure.Create(error,stage,root,channel); _rebornFailure.Log();
+    }
+    private void ChangeRebornInstallFolder()
+    {
+        ChooseRebornInstallFolder();
+        if (_activePage == "reborn") RenderReborn();
+    }
     private bool ChooseRebornInstallFolder()
     {
         if (!RebornAccess || _rebornBusy) return false;
-        var dialog = new OpenFolderDialog { Title = T("Папка Kohan Reborn","Kohan Reborn folder") };
-        if (dialog.ShowDialog(this) != true || !RebornAccess) return false;
-        _settings.RebornPath = dialog.FolderName;
-        _settingsStore.Save(_settings);
-        return true;
+        var previous = _settings.RebornPath;
+        try
+        {
+            string? chosen;
+            if (ActivityStore.IsSmokeTest && _rebornFolderPickerOverride is not null) chosen = _rebornFolderPickerOverride();
+            else
+            {
+                var dialog = new OpenFolderDialog { Title = T("Папка Kohan Reborn","Kohan Reborn folder") };
+                if (!string.IsNullOrWhiteSpace(previous) && Directory.Exists(previous)) dialog.InitialDirectory = previous;
+                chosen = dialog.ShowDialog(this) == true ? dialog.FolderName : null;
+            }
+            if (chosen is null || !RebornAccess) return false;
+            // Selecting a folder changes settings only. Existing builds/profiles are never moved or removed here.
+            _settings.RebornPath = chosen; _settingsStore.Save(_settings); _rebornFailure = null;
+            ActionJournal.Record("reborn.folder-changed"); return true;
+        }
+        catch (Exception error) when (error is IOException or UnauthorizedAccessException or ArgumentException or System.ComponentModel.Win32Exception)
+        { _settings.RebornPath = previous; SetRebornFailure(error,RebornInstallStage.SaveSettings,previous,RebornChannel); return false; }
     }
+    private Task<RebornTicket> GetRebornTicketAsync(RebornBuild build, CancellationToken ct)
+        => ActivityStore.IsSmokeTest && _rebornTicketOverride is not null ? _rebornTicketOverride(build,ct) : _account.GetRebornTicketAsync(build,ct);
     private async Task RebornActionAsync(bool playInstalled = false)
     {
         if (!RebornAccess || _rebornBusy || _rebornLoading) return;
@@ -176,23 +234,27 @@ public partial class MainWindow
         var build = _rebornBuilds.FirstOrDefault(b => b.Channel == channel);
         if (playInstalled ? installed is null : build is null || installed?.Id == build.Id) return;
         // Pick one shared root only when the first actual installation begins.
-        if (string.IsNullOrWhiteSpace(_settings.RebornPath) && !ChooseRebornInstallFolder()) return;
+        if (string.IsNullOrWhiteSpace(_settings.RebornPath) && !ChooseRebornInstallFolder()) { RenderReborn(); return; }
         if (!RebornAccess) return;
         var root = _settings.RebornPath!; var owner = _account.UserId;
-        _rebornBusy = true; _rebornError = ""; _rebornOperation = CancellationTokenSource.CreateLinkedTokenSource(_accountLifetime.Token); var ct = _rebornOperation.Token;
+        _rebornBusy = true; _rebornError = ""; _rebornFailure = null; _rebornOperation = CancellationTokenSource.CreateLinkedTokenSource(_accountLifetime.Token); var ct = _rebornOperation.Token;
         string? archive = null; RenderReborn();
         void Guard() { ct.ThrowIfCancellationRequested(); if (!RebornAccess || owner != _account.UserId) throw new OperationCanceledException(); }
         try
         {
             if (installed is not null && (playInstalled || build is null || build.Id == installed.Id))
             {
+                _rebornStage = RebornInstallStage.Launch;
                 await _account.GetRebornBuildsAsync(ct); Guard();
                 var executable = RebornInstall.Executable(root,installed);
                 Process.Start(RebornUserPaths.Launch(executable,channel));
             }
             else
             {
-                var ticket = await _account.GetRebornTicketAsync(build!,ct); Guard();
+                _rebornStage = RebornInstallStage.PrepareFolder;
+                RebornInstall.PrepareFolder(root,channel); Guard();
+                _rebornStage = RebornInstallStage.RequestTicket;
+                var ticket = await GetRebornTicketAsync(build!,ct); Guard();
                 archive = Path.Combine(ActivityStore.Root,"reborn-downloads",Guid.NewGuid().ToString("N")+".zip");
                 var progress = new CoalescingProgress<(long Received,long Total)>(p =>
                 {
@@ -200,19 +262,22 @@ public partial class MainWindow
                     RebornProgressBar.IsIndeterminate = false; RebornProgressBar.Value = 100d*p.Received/p.Total;
                     RebornProgressText.Text = $"{p.Received/1048576d:0.0} / {p.Total/1048576d:0.0} MB";
                 });
-                await RebornInstall.DownloadAsync(ticket,archive,progress,ct);
+                _rebornStage = RebornInstallStage.Download;
+                if (ActivityStore.IsSmokeTest && _rebornDownloadOverride is not null) await _rebornDownloadOverride(ticket,archive,progress,ct);
+                else await RebornInstall.DownloadAsync(ticket,archive,progress,ct);
                 progress.Complete(); Guard();
                 RebornProgressText.Text = T("Устанавливаем Reborn…","Installing Reborn…");
-                await RebornInstall.InstallAsync(root,build!,archive,async () => { await _account.GetRebornTicketAsync(build!,ct); Guard(); },ct);
+                await RebornInstall.InstallAsync(root,build!,archive,async () => { _rebornStage = RebornInstallStage.RequestTicket; await GetRebornTicketAsync(build!,ct); Guard(); },ct,
+                    ActivityStore.IsSmokeTest ? new RebornMaintenance(Path.Combine(ActivityStore.Root,"local-app-data")) : null,stage => _rebornStage = stage);
             }
         }
-        catch (OperationCanceledException) { }
-        catch (AccountException error) when (error.Code == "reborn_access_denied") { _rebornDenied = true; RefreshRebornAccess(); }
-        catch (Exception error) when (error is IOException or InvalidDataException or UnauthorizedAccessException or AccountException or System.Net.Http.HttpRequestException or System.ComponentModel.Win32Exception) { _rebornError = "operation"; }
+        catch (OperationCanceledException) { ActionJournal.Record("reborn.cancelled",_rebornStage.ToString()); }
+        catch (AccountException error) when (error.Code == "reborn_access_denied") { SetRebornFailure(error,_rebornStage,root,channel); _rebornDenied = true; RefreshRebornAccess(); }
+        catch (Exception error) when (error is IOException or InvalidDataException or UnauthorizedAccessException or AccountException or System.Net.Http.HttpRequestException or System.ComponentModel.Win32Exception or ArgumentException or NotSupportedException) { SetRebornFailure(error,_rebornStage,root,channel); }
         finally
         {
             try { if (archive is not null && File.Exists(archive)) { RemovalSafety.CheckNoLinks(archive); File.Delete(archive); } }
-            catch (Exception error) when (error is IOException or UnauthorizedAccessException) { }
+            catch (Exception error) when (error is IOException or UnauthorizedAccessException) { RebornOperationFailure.Create(error,RebornInstallStage.Cleanup,root,channel).Log(); }
             _rebornOperation.Dispose(); _rebornOperation = null; _rebornBusy = false; RefreshRebornAccess(); if (_activePage == "reborn") RenderReborn();
         }
     }

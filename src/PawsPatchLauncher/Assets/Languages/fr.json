@@ -1403,5 +1403,17 @@
   "Some files are unavailable and may be omitted from the archive.": "Certains fichiers sont indisponibles et peuvent être exclus de l’archive.",
   "Could not estimate the size": "Impossible d’estimer la taille",
   "You can create the archive without a size estimate.": "Vous pouvez créer l’archive sans estimation de taille.",
-  "Open logs folder": "Ouvrir le dossier des journaux"
+  "Open logs folder": "Ouvrir le dossier des journaux",
+  "Access to the Reborn installation folder is denied.": "L’accès au dossier d’installation de Reborn est refusé.",
+  "Choose another local folder that you can write to.": "Choisissez un autre dossier local dans lequel vous pouvez écrire.",
+  "Installation folder": "Dossier d’installation",
+  "Change installation folder": "Changer le dossier d’installation",
+  "Choose another folder": "Choisir un autre dossier",
+  "Could not obtain permission to download the build.": "Impossible d’obtenir l’autorisation de télécharger cette version.",
+  "Could not download the build. Check your connection and try again.": "Impossible de télécharger cette version. Vérifiez votre connexion et réessayez.",
+  "The build archive failed verification.": "La vérification de l’archive de cette version a échoué.",
+  "Could not start the installed build.": "Impossible de lancer la version installée.",
+  "Could not save the selected folder in launcher settings.": "Impossible d’enregistrer le dossier choisi dans les paramètres du lanceur.",
+  "Could not complete the installation. Existing builds and user data were kept.": "Impossible de terminer l’installation. Les versions existantes et les données utilisateur ont été conservées.",
+  "Test build · Reborn installation diagnostics": "Version de test · diagnostic de l’installation de Reborn"
 }

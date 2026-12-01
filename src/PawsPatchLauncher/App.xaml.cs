@@ -12,9 +12,22 @@ public partial class App : Application
     private System.Threading.Mutex? _instance;
     public static bool PreviousUncleanExit { get; private set; }
     private RunRecord? _run;
+    private bool _readOnlyDiagnosticProbe;
     public static bool StartupUpdateCompleted { get; private set; }
     protected override async void OnStartup(StartupEventArgs e)
     {
+        // Read-only startup/packaging probe for the separate private diagnostic payload.
+        // It computes the normal 1.0.24 profile location without opening or writing that profile.
+        if (ActivityStore.IsRebornInstallDiagnosticTest && e.Args.FirstOrDefault(a => a.StartsWith("--profile-contract-check=")) is { } probe)
+        {
+            _readOnlyDiagnosticProbe = true;
+            var destination = System.IO.Path.GetFullPath(probe["--profile-contract-check=".Length..]);
+            if (!destination.StartsWith("G:\\",StringComparison.OrdinalIgnoreCase)) throw new InvalidOperationException("G: probe output required.");
+            RemovalSafety.CheckNoLinks(destination);
+            System.IO.File.WriteAllText(destination,System.Text.Json.JsonSerializer.Serialize(new { diagnosticTest=true, profileRoot=ActivityStore.Root, localTestProfile=ActivityStore.LocalTestProfile,
+                automaticLauncherUpdatesDisabled=true, expectedNormalProfile=System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"PawsPatchLauncher") }));
+            Shutdown(); return;
+        }
         if (ActivityStore.IsSmokeTest) TestProcessErrorMode.Enable();
         if (!ActivityStore.IsSmokeTest) ShutdownMode = ShutdownMode.OnExplicitShutdown;
         try
@@ -54,7 +67,7 @@ public partial class App : Application
         var configuration = SettingsStore.LoadConfiguration();
         var feed = new FeedClient(configuration);
         StartupWindow? startup = null;
-        if (!ActivityStore.IsCommunityTest && !ActivityStore.IsCustomModsTest && !e.Args.Contains("--skip-startup-update") && !e.Args.Contains("--update-health"))
+        if (!ActivityStore.IsCommunityTest && !ActivityStore.IsCustomModsTest && !ActivityStore.IsRebornInstallDiagnosticTest && !e.Args.Contains("--skip-startup-update") && !e.Args.Contains("--update-health"))
         {
             startup = new StartupWindow(feed, new SettingsStore().Load().Language);
             MainWindow = startup;
@@ -71,6 +84,7 @@ public partial class App : Application
 
     protected override void OnExit(ExitEventArgs e)
     {
+        if (_readOnlyDiagnosticProbe) { base.OnExit(e); return; }
         if (_run is not null) { _run.CleanExit = true; ActivityStore.Save("launcher-run", _run); }
         _instance?.Dispose();
         ActionJournal.Record("launcher.exit");

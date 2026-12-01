@@ -1403,5 +1403,17 @@
   "Some files are unavailable and may be omitted from the archive.": "Některé soubory jsou nedostupné a mohou být z archivu vynechány.",
   "Could not estimate the size": "Velikost se nepodařilo odhadnout",
   "You can create the archive without a size estimate.": "Archiv lze vytvořit i bez odhadu velikosti.",
-  "Open logs folder": "Otevřít složku protokolů"
+  "Open logs folder": "Otevřít složku protokolů",
+  "Access to the Reborn installation folder is denied.": "Přístup do instalační složky Reborn byl odepřen.",
+  "Choose another local folder that you can write to.": "Vyberte jinou místní složku, do které můžete zapisovat.",
+  "Installation folder": "Instalační složka",
+  "Change installation folder": "Změnit instalační složku",
+  "Choose another folder": "Vybrat jinou složku",
+  "Could not obtain permission to download the build.": "Nepodařilo se získat oprávnění ke stažení sestavení.",
+  "Could not download the build. Check your connection and try again.": "Sestavení se nepodařilo stáhnout. Zkontrolujte připojení a zkuste to znovu.",
+  "The build archive failed verification.": "Archiv sestavení neprošel ověřením.",
+  "Could not start the installed build.": "Nainstalované sestavení se nepodařilo spustit.",
+  "Could not save the selected folder in launcher settings.": "Vybranou složku se nepodařilo uložit do nastavení launcheru.",
+  "Could not complete the installation. Existing builds and user data were kept.": "Instalaci se nepodařilo dokončit. Stávající sestavení a uživatelská data byla zachována.",
+  "Test build · Reborn installation diagnostics": "Testovací sestavení · diagnostika instalace Reborn"
 }

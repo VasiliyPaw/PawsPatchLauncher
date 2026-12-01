@@ -25,6 +25,18 @@ public sealed class LastWorkingConfiguration
 
 public static class ActivityStore
 {
+    public static bool IsRebornInstallDiagnosticTest { get; } =
+#if REBORN_INSTALL_DIAGNOSTIC_TEST
+        true;
+#else
+        RebornInstallDiagnosticMarker();
+#endif
+    private static bool RebornInstallDiagnosticMarker()
+    {
+        try { return File.ReadAllText(Path.Combine(AppContext.BaseDirectory,"launcher.test-mode")).Trim() == "reborn-install-errors"; }
+        catch (IOException) { return false; }
+        catch (UnauthorizedAccessException) { return false; }
+    }
     public static bool IsCustomModsTest { get; } = CustomModsTestMarker();
     private static bool CustomModsTestMarker()
     {
@@ -65,7 +77,7 @@ public static class ActivityStore
 #endif
         ?? (IsUsabilityTest ? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "PawsPatchLauncher-UsabilityTest-20261109") : null)
         ?? (IsCommunityTest && !IsSmokeTest ? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "PawsPatchLauncher-CommunityTest") : null)
-        ?? (File.Exists(Path.Combine(AppContext.BaseDirectory, "launcher.test-mode")) ? Path.Combine(AppContext.BaseDirectory, "test-profile") : null);
+        ?? (!IsRebornInstallDiagnosticTest && File.Exists(Path.Combine(AppContext.BaseDirectory, "launcher.test-mode")) ? Path.Combine(AppContext.BaseDirectory, "test-profile") : null);
     public static string Root => LocalTestProfile is { Length: > 0 } profile ? Path.GetFullPath(profile) : IsSmokeTest
         ? Path.Combine(Path.GetTempPath(), "PawsPatchLauncherSmoke", Environment.ProcessId.ToString())
         : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "PawsPatchLauncher");

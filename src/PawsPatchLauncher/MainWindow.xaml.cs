@@ -121,7 +121,7 @@ public partial class MainWindow : Window
             if (Environment.GetCommandLineArgs().Contains("--smoke-exit"))
             {
                 File.WriteAllText(Path.Combine(ActivityStore.Root, "test-build-health.json"), System.Text.Json.JsonSerializer.Serialize(new
-                { usabilityTest = ActivityStore.IsUsabilityTest, automaticLauncherUpdatesDisabled = ActivityStore.IsCommunityTest, profileRoot = ActivityStore.Root, cacheRoot = _feedClient.CacheDirectory }));
+                { usabilityTest = ActivityStore.IsUsabilityTest, automaticLauncherUpdatesDisabled = ActivityStore.IsCommunityTest || ActivityStore.IsRebornInstallDiagnosticTest, profileRoot = ActivityStore.Root, cacheRoot = _feedClient.CacheDirectory }));
                 Application.Current.Shutdown();
             }
             return;
@@ -167,6 +167,11 @@ public partial class MainWindow : Window
             if (ActivityStore.IsCommunityTest) SubtitleText.Text = T("Тестовая сборка · общий чат RU / EN", "Test build · RU / EN community chat");
             if (ActivityStore.IsUsabilityTest) SubtitleText.Text = T("Тестовая сборка · загрузки, сравнение и приватность", "Test build · downloads, comparison and privacy");
             if (ActivityStore.IsCustomModsTest) SubtitleText.Text = T("Тестовая сборка · пользовательские моды", "Test build · custom mods");
+        }
+        if (ActivityStore.IsRebornInstallDiagnosticTest)
+        {
+            SubtitleText.Text = T("Тестовая сборка · диагностика установки Reborn", "Test build · Reborn installation diagnostics");
+            Title = "Paw's Launcher — Reborn install diagnostic test";
         }
         HomeNav.Content = _text["nav.home"];
         ModulesNav.Content = _text["nav.modules"];
@@ -470,7 +475,7 @@ public partial class MainWindow : Window
     private void RefreshAvailableUpdates(InstallState? state)
     {
         var launcher = _launcherUpdates.Latest;
-        _pendingLauncherUpdate = !ActivityStore.IsCommunityTest && !ActivityStore.IsCustomModsTest && launcher is not null && SelfUpdater.IsNewer(launcher.Version) && launcher.Urls.Count > 0 && !SelfUpdater.IsBlocked(launcher.Sha256)
+        _pendingLauncherUpdate = !ActivityStore.IsCommunityTest && !ActivityStore.IsCustomModsTest && !ActivityStore.IsRebornInstallDiagnosticTest && launcher is not null && SelfUpdater.IsNewer(launcher.Version) && launcher.Urls.Count > 0 && !SelfUpdater.IsBlocked(launcher.Sha256)
             ? launcher
             : null;
         LauncherUpdateButton.Visibility = _pendingLauncherUpdate is null ? Visibility.Collapsed : Visibility.Visible;
@@ -794,7 +799,7 @@ public partial class MainWindow : Window
 
     private async Task<bool> InstallPendingLauncherUpdateAsync(bool showErrors)
     {
-        if (ActivityStore.IsCommunityTest || ActivityStore.IsCustomModsTest) return false;
+        if (ActivityStore.IsCommunityTest || ActivityStore.IsCustomModsTest || ActivityStore.IsRebornInstallDiagnosticTest) return false;
         var release = _pendingLauncherUpdate;
         if (release is null || _busy || _rebornBusy || _saveReceiving || _offerSending || ConfirmationActive) return false;
         try
