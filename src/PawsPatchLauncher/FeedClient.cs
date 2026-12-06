@@ -21,7 +21,7 @@ public sealed class FeedClient
     {
         _configuration = configuration;
         _cacheRoot = string.IsNullOrWhiteSpace(configuration.CacheRoot)
-            ? ActivityStore.IsUsabilityTest ? Path.Combine(ActivityStore.Root, "cache") : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "PawsPatchLauncher")
+            ? ActivityStore.IsUsabilityTest || PawComponentsTestPolicy.Enabled ? Path.Combine(ActivityStore.Root, "cache") : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "PawsPatchLauncher")
             : Path.GetFullPath(configuration.CacheRoot);
         _http = http ?? new HttpClient(LocalTestNetwork.Handler(() => new HttpClientHandler())) { Timeout = TimeSpan.FromMinutes(10) };
         _http.DefaultRequestHeaders.UserAgent.ParseAdd("PawsPatchLauncher/0.2");
@@ -224,6 +224,7 @@ public sealed class FeedClient
 
         var manifest = JsonSerializer.Deserialize(payload, LauncherJsonContext.Default.ChannelManifest)
                        ?? throw new InvalidDataException("The update manifest is empty.");
+        if (PawComponentsTestPolicy.Enabled) manifest.PlayerColorCount = PawTestPalette.ColorCount;
         if (manifest.SchemaVersion != 1) throw new InvalidDataException($"Unsupported update manifest schema: {manifest.SchemaVersion}.");
         return manifest;
     }

@@ -5,6 +5,11 @@ public static class GamePackageSelector
     // Shared by the UI and clean-install regression tests; preserves UI selection semantics.
     public static List<PackageRelease> Select(ChannelManifest channel, UserSettings settings, bool russianLocalization, bool customPlayerColors)
     {
+        if (PawComponentPolicy.Enabled)
+        {
+            settings = EffectiveSettings.ForFeed(settings, channel);
+            customPlayerColors = settings.CustomPlayerColors;
+        }
         if (GameMod.IsArcaneWars(settings) && !settings.PawPatchEnabled)
         {
             settings = EffectiveSettings.ForChannel(settings);
@@ -39,6 +44,8 @@ public static class GamePackageSelector
         }
         else if (voice != text || text is "de" or "fr" or "cs" or "uk")
             throw new InvalidDataException("Этот старый выпуск не поддерживает отдельный выбор озвучки. Выберите новый выпуск. / This older release does not support separate speech. Select a newer release.");
+        if (PawComponentsTestPolicy.Enabled && !settings.DataOnly && GameMod.PawPatchSelected(settings) && settings.CustomPlayerColors)
+            packages.Add(PawTestPalette.Package());
         return packages;
     }
 

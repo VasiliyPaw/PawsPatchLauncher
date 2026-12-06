@@ -69,6 +69,7 @@ public static class ActivityStore
 #if CUSTOM_VOICES_TEST
         ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "PawsPatchLauncher-FactionVoicesTest-20261109")
 #endif
+        ?? (PawComponentsTestPolicy.Enabled ? Path.Combine(AppContext.BaseDirectory, "test-profile") : null)
         ?? (IsUsabilityTest ? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "PawsPatchLauncher-UsabilityTest-20261109") : null)
         ?? (IsCommunityTest && !IsSmokeTest ? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "PawsPatchLauncher-CommunityTest") : null)
         ?? (!IsRebornInstallDiagnosticTest && File.Exists(Path.Combine(AppContext.BaseDirectory, "launcher.test-mode")) ? Path.Combine(AppContext.BaseDirectory, "test-profile") : null);

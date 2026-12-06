@@ -7,6 +7,7 @@ public static class UpdateDetector
         => HasModuleChanges(state, selected) || FactionVoiceResources.NeedsResourceRebuild(state, desired) || state.AppliedSettings is { } applied
             && (applied.Mod != desired.Mod || applied.Channel != desired.Channel || applied.PawPatchEnabled != desired.PawPatchEnabled || applied.DataOnly != desired.DataOnly
                 || GameLanguages.Text(applied) != GameLanguages.Text(desired) || CustomVoices.Signature(applied) != CustomVoices.Signature(desired) || applied.IndependentHostility != desired.IndependentHostility
+                || applied.CustomPlayerColors != desired.CustomPlayerColors || applied.AdditionalRoamingCompanies != desired.AdditionalRoamingCompanies
                 || applied.IgnoreZeroMorale != desired.IgnoreZeroMorale
                 || !applied.DesyncMode.Equals(desired.DesyncMode, StringComparison.OrdinalIgnoreCase));
 

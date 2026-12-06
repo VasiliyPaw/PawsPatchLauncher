@@ -156,6 +156,7 @@ public static class Program
         if (Environment.GetCommandLineArgs().Contains("--faction-voice-checks")) { FactionVoiceChecks.Run(language, Path.GetDirectoryName(Path.GetFullPath(args[0]))!); app.Shutdown(); return; }
         if (Environment.GetCommandLineArgs().Contains("--usability-checks")) { UsabilityChecks.Run(language, Path.GetDirectoryName(Path.GetFullPath(args[0]))!); app.Shutdown(); return; }
         if (communityChecks) { CommunityChecks.Run(language,Path.GetDirectoryName(Path.GetFullPath(args[0]))!); app.Shutdown(); return; }
+        if (Environment.GetCommandLineArgs().FirstOrDefault(a => a.StartsWith("--paw-components-checks=")) is { } componentProbe) { PawComponentsChecks.Run(language, Path.GetDirectoryName(Path.GetFullPath(args[0]))!, componentProbe.Split('=', 2)[1]); app.Shutdown(); return; }
         if (pureOptionsConfig is not null) { PureOptionsUiChecks.Run(pureOptionsConfig); app.Shutdown(); return; }
         if (friendConfigurationCardChecks) { FriendConfigurationCardChecks.Run(language, Path.GetDirectoryName(Path.GetFullPath(args[0]))!); app.Shutdown(); return; }
         if (popupScrollChecks) { PopupScrollChecks.Run(Path.GetDirectoryName(Path.GetFullPath(args[0]))!); app.Shutdown(); return; }

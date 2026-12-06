@@ -10,7 +10,7 @@ public sealed class Localization
     public void SetLanguage(string language) => _language = Normalize(language);
     public string ColorText(string key, ChannelManifest? channel)
     {
-        var count = channel?.PlayerColorCount is >= 16 and <= 64 ? channel.PlayerColorCount : PatchGuide.PlayerColorCount;
+        var count = PawComponentsTestPolicy.Enabled ? PawTestPalette.ColorCount : channel?.PlayerColorCount is >= 16 and <= 64 ? channel.PlayerColorCount : PatchGuide.PlayerColorCount;
         return this[key].Replace(PatchGuide.PlayerColorCount.ToString(System.Globalization.CultureInfo.InvariantCulture),
             count.ToString(System.Globalization.CultureInfo.InvariantCulture), StringComparison.Ordinal);
     }
@@ -19,7 +19,14 @@ public sealed class Localization
         : Strings.FirstOrDefault(pair => pair.Value.Ru == text || pair.Value.En == text).Key;
 
     public string this[string key]
-        => Strings.TryGetValue(key, out var value) ? UiLanguages.Text(_language, value.Ru, value.En) : key;
+    {
+        get
+        {
+            if (PawComponentPolicy.Enabled && key.StartsWith("modules.independent", StringComparison.Ordinal))
+                key = key.Replace("modules.independent", "modules.rework", StringComparison.Ordinal);
+            return Strings.TryGetValue(key, out var value) ? UiLanguages.Text(_language, value.Ru, value.En) : key;
+        }
+    }
 
     private static string Normalize(string language) => UiLanguages.Normalize(language);
 
@@ -84,6 +91,12 @@ public sealed class Localization
         ["modules.oos.official"] = ("Официальная: остановить игру", "Official: stop the game"),
         ["modules.oos.continue"] = ("Продолжать игру", "Continue the game"),
         ["modules.oos.help"] = (PatchGuide.DesyncHelpRu, PatchGuide.DesyncHelpEn),
+        ["modules.components.core.help"] = ("Цвета игроков и продолжение игры после рассинхрона входят в Paw’s Patch. Переработка независимых и частота блуждающих рот настраиваются отдельно. Без Paw’s Patch и в файловом режиме сохраняется обычное поведение.", "Player colors and continuation after desyncs are included in Paw’s Patch. Independent faction rework and roaming frequency are configured separately. Without Paw’s Patch and in file-only mode, normal behavior is preserved."),
+        ["modules.rework"] = ("Переработка независимых", "Independent faction rework"),
+        ["modules.rework.desc"] = ("Независимые враждуют между собой, а на карте появляются новые блуждающие роты", "Independent factions fight each other, and new roaming companies appear on the map"),
+        ["modules.rework.help"] = ("Независимые враждуют между собой, а на карте появляются новые блуждающие роты. Настройка должна совпадать у всех игроков. Частота появления настраивается отдельно.", "Independent factions fight each other, and new roaming companies appear on the map. Every player must use the same setting. Spawn frequency is configured separately."),
+        ["modules.test.core.help"] = ("В этой тестовой сборке Paw’s Patch цвета игроков и продолжение игры после рассинхрона включены постоянно. Переработка независимых и частота блуждающих рот настраиваются отдельно. Без Paw’s Patch и в файловом режиме сохраняется обычное поведение.", "In this Paw’s Patch test build, player colors and continuation after desyncs are always enabled. Independent faction rework and roaming frequency are configured separately. Without Paw’s Patch and in file-only mode, normal behavior is preserved."),
+        ["modules.test.spawn.help"] = ("Частота появления блуждающих рот: стандартная, ×2 или ×4. Работает независимо от «Переработки независимых». Новые виды рот появляются только при включённой переработке. Настройка должна совпадать у всех игроков.", "Roaming company frequency: standard, ×2 or ×4. Works independently of Independent faction rework. New company types appear only when the rework is enabled. Every player must use the same setting."),
         ["modules.independent"] = ("Вражда независимых", "Independent faction hostility"),
         ["modules.independent.desc"] = ("Логова, лагеря и независимые города получают команды семейств", "Lairs, camps and independent towns receive family factions"),
         ["modules.independent.help"] = ("После генерации карты распределяет независимые объекты по командам семейств. Семейства враждуют между собой и с игроками; выбранные монстры также охотятся на животных. Одинаковая настройка обязательна у всех игроков.", "After map generation, assigns independent objects to family factions. Families fight each other and players; selected monsters also hunt wildlife. Every player must use the same setting."),

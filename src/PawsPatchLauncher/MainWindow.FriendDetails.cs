@@ -179,6 +179,7 @@ public partial class MainWindow
                 ("ignore_zero_morale", IgnoreZeroMoraleTitleText), ("improved_ai", ImprovedAiTitleText), ("lair_recovery", PureLairTitleText),
                 ("powers_shards", PowersShardsTitleText) })
             {
+                if (PawComponentPolicy.Enabled && exact && !settings.DataOnly && name == "additional_roaming") continue;
                 if (!values.TryGetValue(name, out var enabled)) continue;
                 var label = name == "core" ? T("Павс патч", "Paw's Patch") : title.Text;
                 var value = exact && name == "roaming" ? settings.RoamingSpawnMode switch { "x2" => "×2", "x4" => "×4", _ => "×1" } : T(enabled ? "Вкл." : "Выкл.", enabled ? "On" : "Off");

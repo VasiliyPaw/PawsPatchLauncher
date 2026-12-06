@@ -1415,5 +1415,13 @@
   "Could not start the installed build.": "Nainstalované sestavení se nepodařilo spustit.",
   "Could not save the selected folder in launcher settings.": "Vybranou složku se nepodařilo uložit do nastavení launcheru.",
   "Could not complete the installation. Existing builds and user data were kept.": "Instalaci se nepodařilo dokončit. Stávající sestavení a uživatelská data byla zachována.",
-  "Test build · Reborn installation diagnostics": "Testovací sestavení · diagnostika instalace Reborn"
+  "Test build · Reborn installation diagnostics": "Testovací sestavení · diagnostika instalace Reborn",
+  "Independent faction rework": "Přepracování nezávislých",
+  "Independent factions fight each other, and new roaming companies appear on the map": "Nezávislé frakce mezi sebou bojují a na mapě se objevují nové potulné roty",
+  "Independent factions fight each other, and new roaming companies appear on the map. Every player must use the same setting. Spawn frequency is configured separately.": "Nezávislé frakce mezi sebou bojují a na mapě se objevují nové potulné roty. Všichni hráči musí mít stejné nastavení. Četnost výskytu se nastavuje samostatně.",
+  "In this Paw’s Patch test build, player colors and continuation after desyncs are always enabled. Independent faction rework and roaming frequency are configured separately. Without Paw’s Patch and in file-only mode, normal behavior is preserved.": "V tomto testovacím sestavení Paw’s Patch jsou barvy hráčů a pokračování po ztrátě synchronizace vždy zapnuté. Přepracování nezávislých a četnost potulných rot se nastavují samostatně. Bez Paw’s Patch a v režimu pouze souborových změn zůstává běžné chování.",
+  "Roaming company frequency: standard, ×2 or ×4. Works independently of Independent faction rework. New company types appear only when the rework is enabled. Every player must use the same setting.": "Četnost potulných rot: standardní, ×2 nebo ×4. Funguje nezávisle na přepracování nezávislých. Nové typy rot se objevují jen při zapnutém přepracování. Všichni hráči musí mít stejné nastavení.",
+  "Test build · Paw’s Patch components": "Testovací sestavení · komponenty Paw’s Patch",
+  "This test configuration requires a current release with player colors and continuation after desyncs.": "Tato testovací konfigurace vyžaduje aktuální vydání s barvami hráčů a pokračováním po ztrátě synchronizace.",
+  "Player colors and continuation after desyncs are included in Paw’s Patch. Independent faction rework and roaming frequency are configured separately. Without Paw’s Patch and in file-only mode, normal behavior is preserved.": "Barvy hráčů a pokračování po ztrátě synchronizace jsou součástí Paw’s Patch. Přepracování nezávislých a četnost potulných rot se nastavují samostatně. Bez Paw’s Patch a v režimu pouze souborových změn zůstává běžné chování."
 }

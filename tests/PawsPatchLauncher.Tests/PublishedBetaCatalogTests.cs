@@ -8,6 +8,9 @@ internal static class PublishedBetaCatalogTests
 
     static string Repository()
     {
+        // Isolated artifacts can live outside the checkout; the runner supplies its cwd.
+        if (File.Exists(Path.Combine(Directory.GetCurrentDirectory(), "src/PawsPatchLauncher/launcher.config.json")))
+            return Directory.GetCurrentDirectory();
         for (var d = new DirectoryInfo(AppContext.BaseDirectory); d is not null; d = d.Parent)
             if (File.Exists(Path.Combine(d.FullName, "src/PawsPatchLauncher/launcher.config.json"))) return d.FullName;
         throw new DirectoryNotFoundException("Repository required for published catalog checks.");

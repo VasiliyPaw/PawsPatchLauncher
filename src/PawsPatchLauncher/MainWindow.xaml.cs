@@ -121,7 +121,7 @@ public partial class MainWindow : Window
             if (Environment.GetCommandLineArgs().Contains("--smoke-exit"))
             {
                 File.WriteAllText(Path.Combine(ActivityStore.Root, "test-build-health.json"), System.Text.Json.JsonSerializer.Serialize(new
-                { usabilityTest = ActivityStore.IsUsabilityTest, rebornInstallDiagnosticTest = ActivityStore.IsRebornInstallDiagnosticTest, automaticLauncherUpdatesDisabled = ActivityStore.IsCommunityTest || ActivityStore.IsRebornInstallDiagnosticTest, profileRoot = ActivityStore.Root, cacheRoot = _feedClient.CacheDirectory }));
+                { usabilityTest = ActivityStore.IsUsabilityTest, rebornInstallDiagnosticTest = ActivityStore.IsRebornInstallDiagnosticTest, pawComponentsTest = PawComponentsTestPolicy.Enabled, componentPolicyEnabled = PawComponentPolicy.Enabled, automaticLauncherUpdatesDisabled = ActivityStore.IsCommunityTest || ActivityStore.IsRebornInstallDiagnosticTest || PawComponentsTestPolicy.Enabled, profileRoot = ActivityStore.Root, cacheRoot = _feedClient.CacheDirectory }));
                 Application.Current.Shutdown();
             }
             return;
@@ -168,6 +168,7 @@ public partial class MainWindow : Window
             if (ActivityStore.IsUsabilityTest) SubtitleText.Text = T("Тестовая сборка · загрузки, сравнение и приватность", "Test build · downloads, comparison and privacy");
             if (ActivityStore.IsCustomModsTest) SubtitleText.Text = T("Тестовая сборка · пользовательские моды", "Test build · custom mods");
         }
+        if (PawComponentsTestPolicy.Enabled) SubtitleText.Text = T("Тестовая сборка · компоненты Paw’s Patch", "Test build · Paw’s Patch components");
         if (ActivityStore.IsRebornInstallDiagnosticTest)
         {
             SubtitleText.Text = T("Тестовая сборка · диагностика установки Reborn", "Test build · Reborn installation diagnostics");
@@ -475,7 +476,7 @@ public partial class MainWindow : Window
     private void RefreshAvailableUpdates(InstallState? state)
     {
         var launcher = _launcherUpdates.Latest;
-        _pendingLauncherUpdate = !ActivityStore.IsCommunityTest && !ActivityStore.IsCustomModsTest && !ActivityStore.IsRebornInstallDiagnosticTest && launcher is not null && SelfUpdater.IsNewer(launcher.Version) && launcher.Urls.Count > 0 && !SelfUpdater.IsBlocked(launcher.Sha256)
+        _pendingLauncherUpdate = !ActivityStore.IsCommunityTest && !ActivityStore.IsCustomModsTest && !ActivityStore.IsRebornInstallDiagnosticTest && !PawComponentsTestPolicy.Enabled && launcher is not null && SelfUpdater.IsNewer(launcher.Version) && launcher.Urls.Count > 0 && !SelfUpdater.IsBlocked(launcher.Sha256)
             ? launcher
             : null;
         LauncherUpdateButton.Visibility = _pendingLauncherUpdate is null ? Visibility.Collapsed : Visibility.Visible;
@@ -548,6 +549,7 @@ public partial class MainWindow : Window
     {
         EnsureModAccess(selection.Mod);
         if (_game is null) throw new InvalidOperationException(_text["status.notfound"]);
+        if (PawComponentsTestPolicy.Enabled) PawTestPalette.RequireTestGame(_game.Directory);
         EnsureGameClosed();
         if (GameMod.IsArcaneWars(selection) && selection.RoamingSpawnMode == "x2" && !SupportsX2(channel, selection))
             throw new FrequencyUnavailableException(FrequencyUnavailableText);
@@ -799,7 +801,7 @@ public partial class MainWindow : Window
 
     private async Task<bool> InstallPendingLauncherUpdateAsync(bool showErrors)
     {
-        if (ActivityStore.IsCommunityTest || ActivityStore.IsCustomModsTest || ActivityStore.IsRebornInstallDiagnosticTest) return false;
+        if (ActivityStore.IsCommunityTest || ActivityStore.IsCustomModsTest || ActivityStore.IsRebornInstallDiagnosticTest || PawComponentsTestPolicy.Enabled) return false;
         var release = _pendingLauncherUpdate;
         if (release is null || _busy || _rebornBusy || _saveReceiving || _offerSending || ConfirmationActive) return false;
         try
@@ -859,14 +861,14 @@ public partial class MainWindow : Window
         _settings.RussianLocalization = RussianToggle.IsChecked == true;
         if (ReferenceEquals(sender, ColorsToggle) && _colorsAvailable)
             GameMod.SetColors(_settings, ColorsToggle.IsChecked == true);
-        if (GameMod.IsArcaneWars(_settings) && ColorsToggle.IsChecked == true && _settings.DesyncMode == "continue"
+        if (!PawComponentPolicy.Enabled && GameMod.IsArcaneWars(_settings) && ColorsToggle.IsChecked == true && _settings.DesyncMode == "continue"
             && !GameExecutableSelector.SupportsColorDesyncContinue(_channel))
         {
             _settings.DesyncMode = "official";
             SelectOosMode("official");
             ShowResult(() => UiLanguages.Text(_text.Language, "Для цветов вместе с пропуском рассинхрона выберите последний выпуск. В этом старом выпуске сочетание недоступно.", "Select the latest release to combine colors with desync bypass. This older release does not support the combination."));
         }
-        if (GameMod.IsArcaneWars(_settings) && ColorsToggle.IsChecked == true && !GameExecutableSelector.SupportsIndependentColors(_channel))
+        if (!PawComponentPolicy.Enabled && GameMod.IsArcaneWars(_settings) && ColorsToggle.IsChecked == true && !GameExecutableSelector.SupportsIndependentColors(_channel))
         {
             _settings.IndependentHostility = true;
             IndependentHostilityToggle.IsChecked = true;
@@ -882,6 +884,8 @@ public partial class MainWindow : Window
     {
         if (_initializing) return;
         var appearance = CaptureAppearance();
+        if (PawComponentPolicy.Enabled && ReferenceEquals(sender, IndependentHostilityToggle) && !DataOnlyMode)
+            PawComponentPolicy.SetIndependentRework(_settings, IndependentHostilityToggle.IsChecked == true);
         if (!GameMod.IsArcaneWars(_settings))
         {
             var pure = GameMod.PureComponents(_settings);
@@ -897,7 +901,8 @@ public partial class MainWindow : Window
             return;
         }
         if (!DataOnlyMode) _settings.IndependentHostility = IndependentHostilityToggle.IsChecked == true;
-        _settings.AdditionalRoamingCompanies = AdditionalRoamingToggle.IsChecked == true;
+        if (!PawComponentPolicy.Enabled || DataOnlyMode)
+            _settings.AdditionalRoamingCompanies = AdditionalRoamingToggle.IsChecked == true;
         _settings.SiegeBalance = SiegeBalanceToggle.IsChecked == true;
         if (ReferenceEquals(sender, ImprovedAiToggle)) _settings.ImprovedAi = ImprovedAiToggle.IsChecked == true;
         if (ReferenceEquals(sender, IgnoreZeroMoraleToggle)) _settings.IgnoreZeroMorale = IgnoreZeroMoraleToggle.IsChecked == true;
@@ -918,14 +923,14 @@ public partial class MainWindow : Window
         {
         _colorsAvailable = GameMod.IsArcaneWars(_settings) ? _channel?.Packages.Any(x => x.Id.Equals("player-colors", StringComparison.OrdinalIgnoreCase)) == true : GameMod.HasPureOptions(_channel);
         ColorsToggle.IsChecked = _colorsAvailable && GameMod.ColorsSelected(_settings);
-        if (GameMod.IsArcaneWars(_settings) && ColorsToggle.IsChecked == true && _settings.DesyncMode == "continue"
+        if (!PawComponentPolicy.Enabled && GameMod.IsArcaneWars(_settings) && ColorsToggle.IsChecked == true && _settings.DesyncMode == "continue"
             && !GameExecutableSelector.SupportsColorDesyncContinue(_channel))
         {
             _settings.DesyncMode = "official";
             SelectOosMode("official");
             _settingsStore.Save(_settings);
         }
-        if (GameMod.IsArcaneWars(_settings) && ColorsToggle.IsChecked == true && !GameExecutableSelector.SupportsIndependentColors(_channel))
+        if (!PawComponentPolicy.Enabled && GameMod.IsArcaneWars(_settings) && ColorsToggle.IsChecked == true && !GameExecutableSelector.SupportsIndependentColors(_channel))
         {
             _settings.IndependentHostility = true;
             IndependentHostilityToggle.IsChecked = true;
@@ -1032,7 +1037,7 @@ public partial class MainWindow : Window
     private bool CanContinueWithSelectedColors => ColorsToggle.IsChecked != true
         || (GameMod.IsArcaneWars(_settings) ? GameExecutableSelector.SupportsColorDesyncContinue(_channel) : GameMod.HasPureOptions(_channel));
 
-    private bool CanChangeHostilityWithSelectedColors => ColorsToggle.IsChecked != true
+    private bool CanChangeHostilityWithSelectedColors => PawComponentPolicy.Enabled || ColorsToggle.IsChecked != true
         || !GameMod.IsArcaneWars(_settings) && GameMod.HasPureBeta(_channel)
         || GameExecutableSelector.SupportsIndependentColors(_channel);
 

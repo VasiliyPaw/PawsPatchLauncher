@@ -22,6 +22,7 @@ public static class ConfigurationChanges
  }
  public static IReadOnlyList<ConfigurationChange> Compare(UserSettings before,UserSettings after,bool ru)
  {
+  if (PawComponentPolicy.Enabled) { before=EffectiveSettings.ForChannel(before); after=EffectiveSettings.ForChannel(after); }
   var lines=new List<ConfigurationChange>();
   void Change(string name,string oldValue,string newValue){if(oldValue!=newValue)lines.Add(new(name,oldValue,newValue));}
   string Flag(bool value)=>ru?(value?"вкл.":"выкл."):(value?"on":"off");
@@ -32,8 +33,8 @@ public static class ConfigurationChanges
   Change("Paw's Patch",Flag(GameMod.PawPatchSelected(before)),Flag(GameMod.PawPatchSelected(after)));
   Change(ru?"Только файловые изменения":"File changes only",Flag(before.DataOnly),Flag(after.DataOnly));
   Change(ru?"Частота отрядов":"Roaming frequency",Spawn(before.RoamingSpawnMode),Spawn(after.RoamingSpawnMode));
-  Change(ru?"Враждебность независимых":"Independent hostility",Flag(before.IndependentHostility),Flag(after.IndependentHostility));
-  Change(ru?"Дополнительные отряды":"Additional roaming",Flag(before.AdditionalRoamingCompanies),Flag(after.AdditionalRoamingCompanies));
+  Change(PawComponentPolicy.Enabled ? new Localization(ru?"ru":"en")["modules.independent"] : ru?"Враждебность независимых":"Independent hostility",Flag(before.IndependentHostility),Flag(after.IndependentHostility));
+  if (!PawComponentPolicy.Enabled || before.DataOnly || after.DataOnly) Change(ru?"Дополнительные отряды":"Additional roaming",Flag(before.AdditionalRoamingCompanies),Flag(after.AdditionalRoamingCompanies));
   Change(ru?"Баланс осады":"Siege balance",Flag(before.SiegeBalance),Flag(after.SiegeBalance));
   Change(ru?"Игнорировать нулевой боевой дух":"Ignore zero morale",Flag(before.IgnoreZeroMorale),Flag(after.IgnoreZeroMorale));
   Change(ru?"Улучшения ботов":"AI improvements",Flag(before.ImprovedAi),Flag(after.ImprovedAi));

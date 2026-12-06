@@ -16,6 +16,7 @@ public sealed class SettingsStore
                 var saved = JsonSerializer.Deserialize(File.ReadAllText(SettingsPath), LauncherJsonContext.Default.UserSettings);
                 if (saved is not null)
                 {
+                    PawComponentPolicy.Normalize(saved);
                     GameMod.NormalizeRememberedComponents(saved);
                     ModChannelSelection.Remember(saved); return saved;
                 }
@@ -24,11 +25,14 @@ public sealed class SettingsStore
         catch { }
 
         // Fresh installs start with the original game; legacy profiles keep their Arcane Wars defaults.
-        return new UserSettings { Mod = GameMod.Vanilla, Language = UiLanguages.Normalize(System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName) };
+        var fresh = new UserSettings { Mod = GameMod.Vanilla, Language = UiLanguages.Normalize(System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName) };
+        PawComponentPolicy.Normalize(fresh);
+        return fresh;
     }
 
     public void Save(UserSettings settings)
     {
+        PawComponentPolicy.Normalize(settings);
         GameMod.NormalizeRememberedComponents(settings);
         ModChannelSelection.Remember(settings);
         Directory.CreateDirectory(_directory);

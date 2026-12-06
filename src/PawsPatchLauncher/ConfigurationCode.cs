@@ -101,7 +101,9 @@ public static class ConfigurationCode
 
     public static void Apply(UserSettings source, UserSettings target)
     {
+        if (PawComponentPolicy.Enabled) source = EffectiveSettings.ForChannel(source);
         GameMod.Validate(source);
+        target.LegacyComponentRuntime = false;
         ModChannelSelection.Remember(target);
         if (target.Mod != source.Mod || target.Channel != source.Channel) target.PinnedRelease = null;
         target.Channel = source.Channel;
@@ -125,6 +127,7 @@ public static class ConfigurationCode
                 to.IndependentHostility = from.IndependentHostility;
                 to.AdditionalRoamingCompanies = from.AdditionalRoamingCompanies; to.RoamingSpawnMode = from.RoamingSpawnMode;
             }
+            PawComponentPolicy.Normalize(target);
             return;
         }
         GameMod.SetPawPatch(target, source.PawPatchEnabled);
@@ -139,6 +142,7 @@ public static class ConfigurationCode
         target.DisablePowersAndShards = source.DisablePowersAndShards;
         target.LargeMapSizes = source.PawPatchEnabled;
         if (!target.PawPatchEnabled) GameMod.DisableArcaneComponents(target);
+        PawComponentPolicy.Normalize(target);
     }
 
     public static string Create(UserSettings settings)

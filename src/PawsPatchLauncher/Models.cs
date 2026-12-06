@@ -48,6 +48,9 @@ public sealed class UserSettings
     // Retained only to avoid reinterpreting the obsolete race-based preview.
     public Dictionary<string, string> CustomVoiceLanguages { get; set; } = new();
     public Dictionary<string, string> FactionVoiceLanguages { get; set; } = new();
+    // Active old-feed snapshot only; remembered preferences continue targeting the current contract.
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public bool LegacyComponentRuntime { get; set; }
     public bool CustomPlayerColors { get; set; }
     public string DesyncMode { get; set; } = "official";
     public bool PureBetaFeatures { get; set; }

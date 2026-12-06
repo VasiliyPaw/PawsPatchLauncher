@@ -16,6 +16,14 @@ public partial class App : Application
     public static bool StartupUpdateCompleted { get; private set; }
     protected override async void OnStartup(StartupEventArgs e)
     {
+        if (PawComponentsTestPolicy.Enabled)
+        {
+            var temporary = System.IO.Path.Combine(ActivityStore.Root, "temp");
+            RemovalSafety.CheckNoLinks(temporary);
+            System.IO.Directory.CreateDirectory(temporary);
+            Environment.SetEnvironmentVariable("TEMP", temporary, EnvironmentVariableTarget.Process);
+            Environment.SetEnvironmentVariable("TMP", temporary, EnvironmentVariableTarget.Process);
+        }
         // Read-only startup/packaging probe for the separate private diagnostic payload.
         // It computes the normal 1.0.24 profile location without opening or writing that profile.
         if (ActivityStore.IsRebornInstallDiagnosticTest && e.Args.FirstOrDefault(a => a.StartsWith("--profile-contract-check=")) is { } probe)
@@ -67,7 +75,7 @@ public partial class App : Application
         var configuration = SettingsStore.LoadConfiguration();
         var feed = new FeedClient(configuration);
         StartupWindow? startup = null;
-        if (!ActivityStore.IsCommunityTest && !ActivityStore.IsCustomModsTest && !ActivityStore.IsRebornInstallDiagnosticTest && !e.Args.Contains("--skip-startup-update") && !e.Args.Contains("--update-health"))
+        if (!ActivityStore.IsCommunityTest && !ActivityStore.IsCustomModsTest && !ActivityStore.IsRebornInstallDiagnosticTest && !PawComponentsTestPolicy.Enabled && !e.Args.Contains("--skip-startup-update") && !e.Args.Contains("--update-health"))
         {
             startup = new StartupWindow(feed, new SettingsStore().Load().Language);
             MainWindow = startup;

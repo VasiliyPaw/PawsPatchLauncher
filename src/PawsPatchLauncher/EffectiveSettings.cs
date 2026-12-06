@@ -8,6 +8,7 @@ public static class EffectiveSettings
     public static UserSettings ForChannel(UserSettings preferences, bool colorsAvailable = true)
     {
         var active = JsonSerializer.Deserialize(JsonSerializer.Serialize(preferences, LauncherJsonContext.Default.UserSettings), LauncherJsonContext.Default.UserSettings)!;
+        PawComponentPolicy.Normalize(active);
         GameMod.Validate(active);
         if (GameMod.IsArcaneWars(active)) active.PureBetaFeatures = false;
         GameLanguages.SetText(active, GameLanguages.Text(active));
@@ -47,6 +48,7 @@ public static class EffectiveSettings
                 active.LargeMapSizes = true;
             }
         }
+        PawComponentPolicy.ApplyRuntimeDefaults(active);
         return active;
     }
 
@@ -83,6 +85,9 @@ public static class EffectiveSettings
             GameMod.SetPawPatch(active, false);
             active.PawPatchEnabled = false;
         }
+        active.LegacyComponentRuntime = false;
+        PawComponentPolicy.ApplyRuntimeDefaults(active);
+        PawComponentPolicy.ClampToAvailableRuntime(active, feed);
         return active;
     }
 }

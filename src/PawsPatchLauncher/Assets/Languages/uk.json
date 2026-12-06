@@ -1415,5 +1415,13 @@
   "Could not start the installed build.": "Не вдалося запустити встановлену збірку.",
   "Could not save the selected folder in launcher settings.": "Не вдалося зберегти вибрану папку в налаштуваннях лаунчера.",
   "Could not complete the installation. Existing builds and user data were kept.": "Не вдалося завершити встановлення. Наявні збірки та дані користувача збережено.",
-  "Test build · Reborn installation diagnostics": "Тестова збірка · діагностика встановлення Reborn"
+  "Test build · Reborn installation diagnostics": "Тестова збірка · діагностика встановлення Reborn",
+  "Independent faction rework": "Переробка незалежних",
+  "Independent factions fight each other, and new roaming companies appear on the map": "Незалежні ворогують між собою, а на мапі з’являються нові мандрівні роти",
+  "Independent factions fight each other, and new roaming companies appear on the map. Every player must use the same setting. Spawn frequency is configured separately.": "Незалежні ворогують між собою, а на мапі з’являються нові мандрівні роти. Налаштування має збігатися в усіх гравців. Частота появи налаштовується окремо.",
+  "In this Paw’s Patch test build, player colors and continuation after desyncs are always enabled. Independent faction rework and roaming frequency are configured separately. Without Paw’s Patch and in file-only mode, normal behavior is preserved.": "У цій тестовій збірці Paw’s Patch кольори гравців і продовження гри після розсинхронізації ввімкнено постійно. Переробка незалежних і частота мандрівних рот налаштовуються окремо. Без Paw’s Patch і у файловому режимі зберігається звичайна поведінка.",
+  "Roaming company frequency: standard, ×2 or ×4. Works independently of Independent faction rework. New company types appear only when the rework is enabled. Every player must use the same setting.": "Частота появи мандрівних рот: стандартна, ×2 або ×4. Працює незалежно від «Переробки незалежних». Нові типи рот з’являються лише з увімкненою переробкою. Налаштування має збігатися в усіх гравців.",
+  "Test build · Paw’s Patch components": "Тестова збірка · компоненти Paw’s Patch",
+  "This test configuration requires a current release with player colors and continuation after desyncs.": "Для тестової конфігурації потрібен актуальний випуск із кольорами гравців і продовженням після розсинхронізації.",
+  "Player colors and continuation after desyncs are included in Paw’s Patch. Independent faction rework and roaming frequency are configured separately. Without Paw’s Patch and in file-only mode, normal behavior is preserved.": "Кольори гравців і продовження гри після розсинхронізації входять до Paw’s Patch. Переробка незалежних і частота мандрівних рот налаштовуються окремо. Без Paw’s Patch і у файловому режимі зберігається звичайна поведінка."
 }

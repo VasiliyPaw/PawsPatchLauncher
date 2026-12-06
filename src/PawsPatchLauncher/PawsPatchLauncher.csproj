@@ -8,14 +8,16 @@
     <AssemblyName>PawsPatchLauncher</AssemblyName>
     <AssemblyName Condition="'$(LauncherTestName)' != ''">$(LauncherTestName)</AssemblyName>
     <RootNamespace>PawsPatchLauncher</RootNamespace>
-    <Version>1.0.25</Version>
-    <AssemblyVersion>1.0.25.0</AssemblyVersion>
-    <FileVersion>1.0.25.0</FileVersion>
+    <Version>1.0.26</Version>
+    <AssemblyVersion>1.0.26.0</AssemblyVersion>
+    <FileVersion>1.0.26.0</FileVersion>
     <ApplicationIcon>Assets\PawsPatch.ico</ApplicationIcon>
     <PublishSingleFile>true</PublishSingleFile>
     <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
     <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
     <InvariantGlobalization>false</InvariantGlobalization>
+    <DefineConstants Condition="'$(PawLegacyComponentContractTests)' == 'true'">$(DefineConstants);PAW_LEGACY_COMPONENT_CONTRACT_TESTS</DefineConstants>
+    <DefineConstants Condition="'$(PawComponentsTestBuild)' == 'true'">$(DefineConstants);PAW_COMPONENTS_TEST</DefineConstants>
     <DefineConstants Condition="'$(CommunityChatTestBuild)' == 'true'">$(DefineConstants);COMMUNITY_CHAT_TEST</DefineConstants>
     <DefineConstants Condition="'$(RebornInstallDiagnosticBuild)' == 'true'">$(DefineConstants);REBORN_INSTALL_DIAGNOSTIC_TEST</DefineConstants>
     <DefineConstants Condition="'$(UsabilityTestBuild)' == 'true'">$(DefineConstants);COMMUNITY_CHAT_TEST;USABILITY_TEST</DefineConstants>
@@ -35,6 +37,7 @@
     <EmbeddedResource Include="launcher.config.json" />
     <EmbeddedResource Include="ThirdPartyNotices.txt" />
     <EmbeddedResource Include="Assets\notification-soft-pluck.wav" />
+    <EmbeddedResource Include="Assets\TestPalette.zip" LogicalName="PawsPatchLauncher.TestPalette.zip" Condition="'$(PawComponentsTestBuild)' == 'true'" />
     <EmbeddedResource Include="Assets\FactionVoices.bin" />
     <EmbeddedResource Include="Assets\FactionVoices.json" />
     <EmbeddedResource Include="Assets\mod-guides.json" />

@@ -7,6 +7,7 @@ public partial class MainWindow
 {
     private string CoreHelpText()
     {
+        if (PawComponentPolicy.Enabled && !DataOnlyMode) return _text["modules.components.core.help"];
         if (!GameMod.IsArcaneWars(_settings)) return PureFixesDescription(DataOnlyMode);
         if (DataOnlyMode) return PartialPawDescription();
         var text = _text["modules.core.help"];
@@ -23,6 +24,7 @@ public partial class MainWindow
     private string ModuleHelpText(string key) => key switch
     {
         "modules.core" => CoreHelpText(),
+        "modules.spawn" when PawComponentPolicy.Enabled => _text["modules.test.spawn.help"],
         "modules.spawn" => SelectedPatchGuide()?.Entries.FirstOrDefault(e => e.Id == "frequency")?.Body(_text.Language)
             ?? _text["modules.spawn.help"],
         "modules.colors" => ColorHelpText(),
@@ -193,13 +195,23 @@ public partial class MainWindow
             PureLairTitleText.Text = T("Защитники логов", "Lair defenders");
             PureLairDescriptionText.Text = T("Выжившие защитники выходят в бой, не дожидаясь полного здоровья.", "Surviving defenders deploy without waiting for full health.");
             if (pureBeta) IndependentHostilityCard.Visibility = RoamingSpawnCard.Visibility = AdditionalRoamingCard.Visibility = Visibility.Visible;
+            RefreshTestComponentControls();
             SyncPatchChannelControls();
         }
         finally { _initializing = previous; }
     }
 
+    private void RefreshTestComponentControls()
+    {
+        if (!PawComponentPolicy.Enabled) return;
+        ColorsModuleCard.Visibility = OosModuleCard.Visibility = Visibility.Collapsed;
+        AdditionalRoamingCard.Visibility = Visibility.Collapsed;
+        IndependentHostilityToggle.IsEnabled &= !DataOnlyMode;
+    }
+
     private string PureFixesDescription(bool partial)
     {
+        if (PawComponentPolicy.Enabled && !partial) return _text["modules.components.core.help"];
         if (!partial && GameMod.HasPureBeta(GuideChannel()) && GuideChannel()!.PureLairRecoveryBuiltIn)
             return T("Экономика союзника, камера, исправления рот и вылетов, настройки ботов, интерфейс наблюдателя и звуковая кнопка. Большие карты, 16 королевств и 8 команд, случайные карта и время суток. Выжившие защитники логов выходят в бой, не дожидаясь полного здоровья. Улучшения ботов, странствующие роты и вражда независимых семейств настраиваются отдельно.",
                 "Allied economy, camera, company and crash fixes, bot settings, observer interface and sound button. Larger maps, 16 kingdoms and 8 teams, random map and time of day. Surviving lair defenders deploy without waiting for full health. Bot improvements, roaming companies and independent family hostility have separate settings.");

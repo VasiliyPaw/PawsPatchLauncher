@@ -100,6 +100,7 @@ public sealed class ModuleInstaller
 
     private async Task<InstalledModule> PrepareCoreAsync(PackageRelease package, string archivePath, CancellationToken cancellationToken = default, bool force = false)
     {
+        if (PawComponentsTestPolicy.Enabled) PawTestPalette.RequireTestGame(_gameRoot);
         var directory = Path.Combine(_packageRoot, Sanitize(package.Id), Sanitize(package.Version));
         var readyMarker = Path.Combine(directory, ".verified");
         if (force || !IsPrepared(package))
@@ -161,6 +162,7 @@ public sealed class ModuleInstaller
         GameRequirement? gameRequirement = null, string? baseGameSha256 = null,
         Dictionary<string, List<CustomRwdMod>>? customMods = null, string? expectedState = null, Action? ensureGameClosed = null)
     {
+        if (PawComponentsTestPolicy.Enabled) PawTestPalette.RequireTestGame(_gameRoot);
         if (resetOriginals && desired.Count != 0) throw new InvalidOperationException("Originals can only be reset during uninstall.");
         Directory.CreateDirectory(_controlRoot);
         var recovery = new PatchRecovery(_gameRoot);
@@ -312,6 +314,7 @@ public sealed class ModuleInstaller
 
     private async Task UninstallCoreAsync(CancellationToken cancellationToken = default, UserSettings? settings = null, string? releaseId = null)
     {
+        if (PawComponentsTestPolicy.Enabled) PawTestPalette.RequireTestGame(_gameRoot);
         RemovalSafety.CheckNoLinks(_controlRoot);
         await new PatchRecovery(_gameRoot).RecoverInterruptedAsync();
         var state = LoadState();

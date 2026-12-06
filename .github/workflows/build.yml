@@ -33,6 +33,17 @@ jobs:
         run: dotnet build src/PawsPatchLauncher/PawsPatchLauncher.csproj -c Release
       - name: Run tests
         run: dotnet run --project tests/PawsPatchLauncher.Tests/PawsPatchLauncher.Tests.csproj -c Release
+      - name: Test legacy component contract regression
+        shell: pwsh
+        run: |
+          dotnet build tests/PawsPatchLauncher.Tests/PawsPatchLauncher.Tests.csproj -c Release `
+            -p:PawLegacyComponentContractTests=true --artifacts-path (Join-Path $env:RUNNER_TEMP 'legacy-components')
+          if ($LASTEXITCODE -ne 0) { throw 'Legacy contract build failed.' }
+          dotnet (Join-Path $env:RUNNER_TEMP 'legacy-components/bin/PawsPatchLauncher.Tests/release/PawsPatchLauncher.Tests.dll')
+          if ($LASTEXITCODE -ne 0) { throw 'Legacy contract regression failed.' }
+      - name: Test production component controls
+        shell: pwsh
+        run: ./tools/TestComponentPolicy.ps1 -WorkDirectory (Join-Path $env:RUNNER_TEMP 'production-components')
       - name: Test isolated account database
         working-directory: tools/AdminDatabaseTests
         run: |
