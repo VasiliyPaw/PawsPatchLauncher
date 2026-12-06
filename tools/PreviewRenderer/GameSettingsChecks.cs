@@ -73,7 +73,7 @@ internal static class GameSettingsChecks
             var gear = C<Button>("GameSettingsButton").TransformToAncestor((FrameworkElement)w.Content).Transform(new Point());
             Check(gear.X + C<Button>("GameSettingsButton").ActualWidth <= w.Width - 20, "gear fits narrow window");
             Check(C<Button>("GameSettingsButton").TransformToAncestor(C<Border>("PatchChannelCard")).Transform(new Point()).X
-                > C<Button>("BetaDetailsButton").TransformToAncestor(C<Border>("PatchChannelCard")).Transform(new Point()).X, "gear right of channel");
+                > C<RadioButton>("ModBetaRadio").TransformToAncestor(C<Border>("PatchChannelCard")).Transform(new Point()).X, "gear right of channel");
             Capture("components-gear");
             Open();
             Check(C<Border>("GameSettingsOverlay").IsVisible && !C<Grid>("MainBody").IsEnabled, "modal open and background disabled");

@@ -990,8 +990,7 @@
                     <TextBlock x:Name="PatchChannelLabelText" Style="{StaticResource MetadataText}" VerticalAlignment="Center" Margin="0,0,8,0"/>
                     <TextBlock x:Name="ModPatchVersionText" Visibility="Collapsed"/>
                     <RadioButton x:Name="ModReleaseRadio" GroupName="ModPatchChannel" Tag="stable" Style="{StaticResource PatchChannelChoice}" Checked="PatchChannel_Checked"/>
-                    <RadioButton x:Name="ModBetaRadio" GroupName="ModPatchChannel" Tag="beta" Style="{StaticResource PatchChannelChoice}" Margin="6,0,6,0" Checked="PatchChannel_Checked"/>
-                                <Button x:Name="BetaDetailsButton" Style="{StaticResource HelpButton}" Content="?" Click="BetaDetails_Click"/>
+                    <RadioButton x:Name="ModBetaRadio" GroupName="ModPatchChannel" Tag="beta" Style="{StaticResource PatchChannelChoice}" Margin="6,0,0,0" Checked="PatchChannel_Checked"/>
                                 <Button x:Name="GameSettingsButton" Style="{StaticResource GhostButton}" Width="34" Height="34" Padding="7" Margin="12,0,0,0" Click="GameSettings_Click">
                                     <local:LauncherIcon Kind="Gear" Width="19" Height="19"/>
                                 </Button>
@@ -1497,7 +1496,9 @@
                                 </Border>
                                 <TextBlock x:Name="HelpTitleText" FontSize="20" FontWeight="Bold" VerticalAlignment="Center"/>
                             </StackPanel>
-                            <TextBlock x:Name="HelpBodyText" Foreground="#D5DDE8" FontSize="13" LineHeight="21" TextWrapping="Wrap" Margin="0,18,0,20"/>
+                            <ScrollViewer x:Name="HelpBodyScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" MaxHeight="360" Margin="0,18,0,20" Focusable="True">
+                                <TextBlock x:Name="HelpBodyText" Foreground="#D5DDE8" FontSize="13" LineHeight="21" TextWrapping="Wrap"/>
+                            </ScrollViewer>
                             <Border x:Name="ArcaneWarsCreditPanel" Visibility="Collapsed" BorderBrush="#526984" BorderThickness="0,1,0,0" Padding="0,14,0,0" Margin="0,0,0,20">
                                 <StackPanel>
                                     <TextBlock FontSize="13" Foreground="#E8EDF5" TextWrapping="Wrap">

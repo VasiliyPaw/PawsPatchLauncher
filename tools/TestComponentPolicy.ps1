@@ -15,7 +15,7 @@ try {
     foreach($taskLanguage in @('ru','en','uk','cs','de','fr')) {
         $taskProfile=Join-Path $taskRoot ('profiles/'+$taskLanguage)
         & $DotnetPath (Join-Path $taskRoot 'artifacts/bin/PreviewRenderer/release/PreviewRenderer.dll') `
-            (Join-Path $taskReports 'fixture.png') --smoke-test "--paw-components-checks=$taskRepo" `
+            (Join-Path $taskReports 'fixture.png') --smoke-test --help-overview "--paw-components-checks=$taskRepo" `
             "--language=$taskLanguage" "--test-profile=$taskProfile"
         if($LASTEXITCODE -ne 0){throw "Production component controls failed: $taskLanguage"}
     }

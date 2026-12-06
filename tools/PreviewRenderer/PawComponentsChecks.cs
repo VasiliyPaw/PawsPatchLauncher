@@ -126,6 +126,15 @@ internal static class PawComponentsChecks
                 toggle.IsChecked = true; Call("GameplayOptionChanged", toggle, new RoutedEventArgs());
                 active = EffectiveSettings.ForFeed(prefs, feeds[1]);
                 Check(active.IndependentHostility && active.AdditionalRoamingCompanies, "on click not unified");
+                Check(window.FindName("BetaDetailsButton") is null, "Beta question button returned");
+                if (Environment.GetCommandLineArgs().Contains("--help-overview"))
+                {
+                    Call("HelpButton_Click", C<Button>("CoreHelpButton"), new RoutedEventArgs());
+                    var body = C<TextBlock>("HelpBodyText").Text;
+                    Check(body.Count(c => c == '•') >= 6, "core help only describes recent changes");
+                    Check(body.Contains(new PawsPatchLauncher.Localization(language)["modules.overview.network"], StringComparison.Ordinal), "network overview missing");
+                    Check(C<ScrollViewer>("HelpBodyScroll").VerticalScrollBarVisibility == ScrollBarVisibility.Auto, "long help cannot scroll");
+                }
                 var content = (FrameworkElement)window.Content;
                 content.Width = 1440; content.Height = 1080;
                 content.Measure(new Size(1440, 1080)); content.Arrange(new Rect(0, 0, 1440, 1080)); content.UpdateLayout();
@@ -134,6 +143,14 @@ internal static class PawComponentsChecks
                 timer.Tick += (_, _) => frame.Continue = false; timer.Start();
                 try { System.Windows.Threading.Dispatcher.PushFrame(frame); } finally { timer.Stop(); }
                 content.UpdateLayout();
+                if (Environment.GetCommandLineArgs().Contains("--help-overview"))
+                {
+                    var help = C<Border>("HelpCard");
+                    Check(help.ActualHeight <= content.ActualHeight - 20, "help extends beyond launcher");
+                    var oldHeight = window.Height; window.Height = 720; Call("SizeHelpBody");
+                    Check(C<ScrollViewer>("HelpBodyScroll").MaxHeight <= 420, "help does not adapt to a short launcher");
+                    window.Height = oldHeight; Call("SizeHelpBody"); content.UpdateLayout();
+                }
                 var bitmap = new RenderTargetBitmap(1440, 1080, 96, 96, PixelFormats.Pbgra32); bitmap.Render(content);
                 var encoder = new PngBitmapEncoder(); encoder.Frames.Add(BitmapFrame.Create(bitmap));
                 using var screenshot = File.Create(Path.Combine(output, $"preview-{mod}-{language}.png")); encoder.Save(screenshot);

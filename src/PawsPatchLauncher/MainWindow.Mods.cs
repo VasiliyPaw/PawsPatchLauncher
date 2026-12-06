@@ -7,7 +7,7 @@ public partial class MainWindow
 {
     private string CoreHelpText()
     {
-        if (PawComponentPolicy.Enabled && !DataOnlyMode) return _text["modules.components.core.help"];
+        if (PawComponentPolicy.Enabled && !DataOnlyMode) return CoreOverviewText();
         if (!GameMod.IsArcaneWars(_settings)) return PureFixesDescription(DataOnlyMode);
         if (DataOnlyMode) return PartialPawDescription();
         var text = _text["modules.core.help"];
@@ -16,6 +16,37 @@ public partial class MainWindow
             : [];
         if (beta.Length > 0) text += T("\n\nТакже в выбранной бете:\n", "\n\nAlso in the selected Beta:\n") + string.Join("\n", beta.Select(t => "• " + t));
         return text;
+    }
+
+    private string CoreOverviewText()
+    {
+        var channel = GuideChannel();
+        var guide = GameMod.IsArcaneWars(_settings) ? PatchGuide.Resolve(channel)
+            : GuideCatalog.Resolve(channel, _settings.Mod)?.PatchGuide;
+        var ids = guide?.Entries.Select(e => e.Id).ToHashSet(StringComparer.Ordinal) ?? [];
+        bool Has(params string[] features) => features.Any(ids.Contains);
+        var sections = new List<string>();
+        void Add(string key, bool included) { if (included) sections.Add("• " + _text["modules.overview." + key]); }
+        Add("maps", Has("maps", "kingdoms", "pure-maps"));
+        Add("world", Has("world-options", "mixed-biomes", "pure-mixed-biomes", "pure-dynamic-day"));
+        Add("interface", Has("common-ui", "presentation-051", "minimap-frames", "pure-interface", "pure-presentation"));
+        Add("basefixes", Has("badge-colors", "negative-zero", "terrain"));
+        Add("botsetup", Has("bulk-bot-setup", "pure-bot-panel"));
+        Add("lairs", Has("lair-survivors", "pure-lair-recovery"));
+        Add("network", Has("lobby-compatibility", "fast-save-transfer", "pure-multiplayer-saves"));
+        Add("autosaves", Has("pure-multiplayer-saves"));
+        Add("cities", Has("city-assistant"));
+        Add("ai", GameMod.HasImprovedAi(channel, _settings.Mod));
+        Add("independent", Has("independent", "roaming", "pure-roaming"));
+        Add("colors", GameMod.IsArcaneWars(_settings)
+            ? GameExecutableSelector.SupportsColorDesyncContinue(channel) : GameMod.HasPureOptions(channel));
+        Add("stability", Has("cache-stability-20261114", "native-buffer-ownership", "company-position-recovery", "pure-fixes", "pure-optimizations"));
+        Add("arcane", GameMod.IsArcaneWars(_settings) && Has("powers-shards", "siege"));
+        Add("morale", GameMod.HasIgnoreZeroMorale(channel, _settings.Mod));
+        Add("bridges", Has("arcane-world-060", "bridge-water-20261126"));
+        if (sections.Count == 0) return _text["modules.components.core.help"];
+        return _text["modules.overview.intro"] + "\n\n" + string.Join("\n\n", sections)
+            + "\n\n" + _text["modules.overview.footer"];
     }
 
     private string CoreHelpTooltipText() => CoreHelpText() + (GameMod.IsArcaneWars(_settings)

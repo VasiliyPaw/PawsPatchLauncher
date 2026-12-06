@@ -41,6 +41,7 @@ public partial class MainWindow : Window
     {
         InitializeComponent();
         _ = new WindowWorkArea(this);
+        SizeChanged += (_, _) => SizeHelpBody();
         // Keep the larger default usable on small screens and at increased Windows scaling.
         var workArea = SystemParameters.WorkArea;
         Width = Math.Min(Width, Math.Max(1, workArea.Width - 32));
@@ -1134,6 +1135,8 @@ public partial class MainWindow : Window
         _helpPreviousFocus = Keyboard.FocusedElement ?? FocusManager.GetFocusedElement(this);
         HelpTitleText.Text = _text[$"{key}.title"] == $"{key}.title" ? _text[key] : _text[$"{key}.title"];
         HelpBodyText.Text = ModuleHelpText(key);
+        SizeHelpBody();
+        HelpBodyScroll.ScrollToTop();
         RenderArcaneWarsCredit(key);
         HelpOverlay.Visibility = Visibility.Visible;
         HelpOverlay.UpdateLayout();
@@ -1141,6 +1144,8 @@ public partial class MainWindow : Window
         RevealDialogCard(HelpCard);
         HelpCloseButton.Focus();
     }
+
+    private void SizeHelpBody() => HelpBodyScroll.MaxHeight = Math.Clamp((ActualHeight > 0 ? ActualHeight : Height) - 340, 160, 540);
 
     private async void HelpCloseButton_Click(object sender, RoutedEventArgs e) => await CloseHelpAsync();
     private async Task CloseHelpAsync()
