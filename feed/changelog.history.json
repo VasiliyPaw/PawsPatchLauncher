@@ -1769,6 +1769,31 @@
   ],
   "beta": [
     {
+      "category": "patch",
+      "mods": [
+        "arcane-wars"
+      ],
+      "channel": "beta",
+      "version": "0.6.0-beta.11",
+      "publishedAt": "2026-12-06",
+      "title": {
+        "ru": "Paw’s Patch 0.6.0-beta.11 — Arcane Wars",
+        "en": "Paw’s Patch 0.6.0-beta.11 — Arcane Wars",
+        "uk": "Paw’s Patch 0.6.0-beta.11 — Arcane Wars",
+        "cs": "Paw’s Patch 0.6.0-beta.11 — Arcane Wars",
+        "de": "Paw’s Patch 0.6.0-beta.11 — Arcane Wars",
+        "fr": "Paw’s Patch 0.6.0-beta.11 — Arcane Wars"
+      },
+      "body": {
+        "ru": "- Постройки на фундаментах и их улучшения больше не расходуют очки королевства.\n- Награды за уничтожение логов в золоте: логово лютоволков 100–130, Тёмные врата 250–300, гнездо виверн 150–250, Жилище ветвей 200–300.",
+        "en": "- Foundation-site buildings and their upgrades no longer consume Kingdom Points.\n- Gold rewards for destroying lairs: Direwolf Den 100–130, Dark Rift 250–300, Wyvern Nest 150–250, Branch Thing Dwelling 200–300.",
+        "uk": "- Споруди на фундаментах та їхні покращення більше не витрачають очки королівства.\n- Золото за знищення лігв: лігво лютих вовків 100–130, Темна брама 250–300, гніздо віверн 150–250, оселя гілля 200–300.",
+        "cs": "- Stavby na základech a jejich vylepšení už nespotřebovávají body království.\n- Zlato za zničení doupat: doupě lítých vlků 100–130, temná brána 250–300, hnízdo wyvern 150–250, obydlí větví 200–300.",
+        "de": "- Bauten auf Fundamentplätzen und ihre Ausbauten verbrauchen keine Königreichspunkte mehr.\n- Gold für zerstörte Lager: Schattenwolfbau 100–130, dunkler Riss 250–300, Wyvernnest 150–250, Astwesenbehausung 200–300.",
+        "fr": "- Les bâtiments sur fondations et leurs améliorations ne consomment plus de points de royaume.\n- Or pour la destruction des repaires : tanière des loups féroces 100–130, faille sombre 250–300, nid de vouivres 150–250, demeure des êtres-branches 200–300."
+      }
+    },
+    {
       "category": "launcher",
       "version": "1.0.26",
       "publishedAt": "2026-12-06",

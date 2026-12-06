@@ -1,7 +1,15 @@
 {
   "schemaVersion": 1,
-  "version": "0.6.0-beta.10",
+  "version": "0.6.0-beta.11",
   "entries": [
+    {
+      "id": "arcane-060-beta11",
+      "category": "always",
+      "titleRu": "Фундаменты и награды за логова",
+      "titleEn": "Foundation costs and lair rewards",
+      "bodyRu": "- Постройки на фундаментах и их улучшения больше не расходуют очки королевства.\n- Награды за уничтожение логов в золоте: логово лютоволков 100–130, Тёмные врата 250–300, гнездо виверн 150–250, Жилище ветвей 200–300.",
+      "bodyEn": "- Foundation-site buildings and their upgrades no longer consume Kingdom Points.\n- Gold rewards for destroying lairs: Direwolf Den 100–130, Dark Rift 250–300, Wyvern Nest 150–250, Branch Thing Dwelling 200–300."
+    },
     {
       "id": "arcane-060-beta10",
       "category": "always",
