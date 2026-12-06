@@ -225,6 +225,23 @@ if a.bridges:
  assert construct_sites==[0x289f69],construct_sites
  assert RAW[0x28c65a:0x28c65d]==bytes.fromhex('c21400')
  for loc in construct_sites:hooks.append(dict(site=loc,entry=exports['bridge_construct_request'],kind='call',before=RAW[loc:loc+5].hex()))
+ # Other stock systems call the common world actor factory directly. Guard its
+ # allocation path after the name lookup, preserving its own failure epilogue.
+ # At this point EDI is the creation context and EBX is the submitting world.
+ factory_site=0x242ba3;factory_abort=0x242eb6;off=wrapper+0x1f00;roadstate=cave+state+0x300
+ assert RAW[factory_site:factory_site+5]==bytes.fromhex('8b470433f6')
+ assert RAW[factory_abort:factory_abort+5]==bytes.fromhex('33c08b4df4')
+ asm=(f'pushfd;pushad;mov ebp,esp;sub esp,528;and esp,0xfffffff0;fxsave [esp];'
+      f'push dword ptr [ebp];push dword ptr [ebp+16];push {roadstate};'
+      f'call {cave+exports["bridge_factory_reject"]};add esp,12;test eax,eax;jz keep;'
+      f'mov dword ptr [ebp+36],{BASE+factory_abort};'
+      f'keep:fxrstor [esp];mov esp,ebp;popad;popfd;mov eax,[edi+4];xor esi,esi;ret;')
+ data=bytes(ks.asm(asm,cave+off)[0]);assert len(data)<0x100;code[off:off+len(data)]=data
+ for ins in md.disasm(data,cave+off):
+  for op in ins.operands:
+   if op.type==CS_OP_IMM and op.imm==roadstate:fix.append((ins.address-cave+ins.imm_offset,0,1))
+   if op.type==CS_OP_IMM and op.imm==BASE+factory_abort:fix.append((ins.address-cave+ins.imm_offset,1,0))
+ hooks.append(dict(site=factory_site,entry=off,kind='call',before=RAW[factory_site:factory_site+5].hex()))
  # Runtime movement must see the finished crossings in the saved static
  # island IDs, while actual terrain and object collision remain native.
  # Native island getters preserve flags, ECX/EDX and all floating registers.

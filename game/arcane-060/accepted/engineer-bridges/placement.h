@@ -26,13 +26,12 @@ EXPORT U bridge_funds_check(Roads*d,U def,U company,U site){return bridge_funds(
  * SAI construction bypasses that brush and used to spawn this entry on land.
  * Scope rejection to construct/summon actor-creation calls: loading old actors,
  * ordinary actors, capability checks and the human menu remain unchanged. */
-static int bridge_menu_prototype(U def){const W*w=def?(W*)P(def,8):0,*tail=bridge_tail(def);return w&&(eq(w,"paws_bridge_site")||eq(tail,"wood_site")||eq(tail,"stone_site"));}
 EXPORT U FAST bridge_builder_spawn(U world,U unused,U context){Roads*d=current;
- if(d&&allowed(d)&&context&&bridge_menu_prototype(P(context,4)))return 0;
+ if(d&&context&&bridge_menu_prototype(P(context,4)))return 0;
  return d?m1(d,0x242eee,world,context):0;
 }
 EXPORT U FAST bridge_builder_spawn_alternate(U world,U unused,U context){Roads*d=current;
- if(d&&allowed(d)&&context&&bridge_menu_prototype(P(context,4)))return 0;
+ if(d&&context&&bridge_menu_prototype(P(context,4)))return 0;
  return d?m1(d,0x242fcd,world,context):0;
 }
 /* Native construct-request entry has FIVE stack arguments (RET20). Reject
@@ -40,7 +39,7 @@ EXPORT U FAST bridge_builder_spawn_alternate(U world,U unused,U context){Roads*d
  * created or any unit receives a work command. Human bridge brush acceptance
  * and our paid bridge transaction queue do not invoke this native request. */
 EXPORT U FAST bridge_construct_request(U self,U unused,U definition,U kingdom,U position,U direction,U options){Roads*d=current;U args[5];
- if(d&&allowed(d)&&bridge_menu_prototype(definition))return 0;
+ if(d&&bridge_menu_prototype(definition))return 0;
  args[0]=definition;args[1]=kingdom;args[2]=position;args[3]=direction;args[4]=options;
  return d?((NativeCall)d->call)(d->image+0x28c365,self,5,args):0;
 }

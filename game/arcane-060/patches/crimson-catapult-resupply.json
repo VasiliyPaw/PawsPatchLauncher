@@ -1,0 +1,13 @@
+{
+  "path": "data/units/nationalistaw/aw_crimson_catapult.tgi",
+  "old": "0.4",
+  "new": "0.04",
+  "packages": [
+    "pawpatch-core",
+    "siege-balance-standard"
+  ],
+  "patchedSha256": {
+    "pawpatch-core": "11A60ABBD526490A688DB5A8FC8970F0F61ACC008C182C9D8FBD97F58BE40D09",
+    "siege-balance-standard": "57AD8441903A01A7998BAD4FDE1D7EA9728294B332846CDBEA5A8661211EC698"
+  }
+}

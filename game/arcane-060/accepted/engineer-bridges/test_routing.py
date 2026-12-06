@@ -81,13 +81,21 @@ for image,cave in [(BASE,0x10000000),(0x210000,0x1600000)]:
    for x in range(28,36):w(tiles+(y*64+x)*48+32,0x200)
  def plan(sx,sy,dx,dy):
   at=world+0x90000;n=run('bridge_route_plan',[state,*[struct.unpack('<I',struct.pack('<f',v))[0] for v in (sx,sy,dx,dy)],at]);return [struct.unpack('<2f',u.mem_read(at+i*8,8)) for i in range(n)]
+ def clear(start,goal):
+  points=[struct.unpack('<I',struct.pack('<f',v))[0] for v in (*start,*goal)]
+  return run('bridge_route_segment_check',[tiles,64,*points])
  def valid_route(points,start,goal):
   assert points and points[-1]==goal
   last=start
   for point in points:
-   fc=(int(last[1])//2)*64+int(last[0])//2;tc=(int(point[1])//2)*64+int(point[0])//2
-   assert run('bridge_route_clear_check',[tiles,fc,tc,64]),(last,point)
+   assert clear(last,point),(last,point)
    last=point
+ # The old centre-to-centre line misses this blocked bank tile. The
+ # formation is real-world offset within the same pair of endpoint cells.
+ reset_river();w(tiles+(5*64+6)*48+32,0x100)
+ assert run('bridge_route_clear_check',[tiles,5*64+5,7*64+6,64]);checks+=1
+ assert not clear((11.9,10.1),(13.9,14.1));checks+=1
+ assert not clear((13.9,14.1),(11.9,10.1));checks+=1
  reset_river();ports=plan(40,60,88,60);valid_route(ports,(40,60),(88.,60.))
  assert len(ports)<=5 and min(y for x,y in ports)<40;checks+=4
  reverse=plan(88,60,40,60);valid_route(reverse,(88,60),(40.,60.));checks+=1

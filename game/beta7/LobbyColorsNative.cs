@@ -13,7 +13,7 @@ using System.Text.RegularExpressions;
 // Original game executable remains unchanged on disk. All MP peers must use it.
 internal static class PawLobbyColorsNative
 {
-    private const int PayloadSize = 270336;
+    private const int PayloadSize = 274432;
     private const int PaletteCountOffset = 0x140;
     private const int PaletteSourceOffset = 0x1400;
     private const int PaletteEntrySize = 20;
@@ -192,6 +192,38 @@ internal static class PawLobbyColorsNative
         cursor=PutString(bytes,cursor,PawGameText.Color("Темно-золотой","Dark Gold"));
         PutUInt32(bytes,0x3de20,unchecked((uint)cave.ToInt64()+(uint)cursor));
         cursor=PutString(bytes,cursor,PawGameText.Color("Темно-лаймовый","Dark Lime"));
+        PutUInt32(bytes,0x42400,unchecked((uint)cave.ToInt64()+(uint)cursor));
+        cursor=PutString(bytes,cursor,PawGameText.Color("Светло-бирюзовый","Light Turquoise"));
+        PutUInt32(bytes,0x42404,unchecked((uint)cave.ToInt64()+(uint)cursor));
+        cursor=PutString(bytes,cursor,PawGameText.Color("Светло-синий","Light Blue"));
+        PutUInt32(bytes,0x42408,unchecked((uint)cave.ToInt64()+(uint)cursor));
+        cursor=PutString(bytes,cursor,PawGameText.Color("Темно-красный","Dark Red"));
+        PutUInt32(bytes,0x4240c,unchecked((uint)cave.ToInt64()+(uint)cursor));
+        cursor=PutString(bytes,cursor,PawGameText.Color("Темный красно-оранжевый","Dark Red Orange"));
+        PutUInt32(bytes,0x42410,unchecked((uint)cave.ToInt64()+(uint)cursor));
+        cursor=PutString(bytes,cursor,PawGameText.Color("Темно-оранжевый","Dark Orange"));
+        PutUInt32(bytes,0x42414,unchecked((uint)cave.ToInt64()+(uint)cursor));
+        cursor=PutString(bytes,cursor,PawGameText.Color("Темно-желтый","Dark Yellow"));
+        PutUInt32(bytes,0x42418,unchecked((uint)cave.ToInt64()+(uint)cursor));
+        cursor=PutString(bytes,cursor,PawGameText.Color("Темно-зеленый","Dark Green"));
+        PutUInt32(bytes,0x4241c,unchecked((uint)cave.ToInt64()+(uint)cursor));
+        cursor=PutString(bytes,cursor,PawGameText.Color("Темно-изумрудный","Dark Emerald"));
+        PutUInt32(bytes,0x42420,unchecked((uint)cave.ToInt64()+(uint)cursor));
+        cursor=PutString(bytes,cursor,PawGameText.Color("Темно-мятный","Dark Mint"));
+        PutUInt32(bytes,0x42424,unchecked((uint)cave.ToInt64()+(uint)cursor));
+        cursor=PutString(bytes,cursor,PawGameText.Color("Темно-бирюзовый","Dark Turquoise"));
+        PutUInt32(bytes,0x42428,unchecked((uint)cave.ToInt64()+(uint)cursor));
+        cursor=PutString(bytes,cursor,PawGameText.Color("Темно-голубой","Dark Sky Blue"));
+        PutUInt32(bytes,0x4242c,unchecked((uint)cave.ToInt64()+(uint)cursor));
+        cursor=PutString(bytes,cursor,PawGameText.Color("Темно-синий","Dark Blue"));
+        PutUInt32(bytes,0x42430,unchecked((uint)cave.ToInt64()+(uint)cursor));
+        cursor=PutString(bytes,cursor,PawGameText.Color("Темный индиго","Dark Indigo"));
+        PutUInt32(bytes,0x42434,unchecked((uint)cave.ToInt64()+(uint)cursor));
+        cursor=PutString(bytes,cursor,PawGameText.Color("Темно-фиолетовый","Dark Violet"));
+        PutUInt32(bytes,0x42438,unchecked((uint)cave.ToInt64()+(uint)cursor));
+        cursor=PutString(bytes,cursor,PawGameText.Color("Темно-пурпурный","Dark Purple"));
+        PutUInt32(bytes,0x4243c,unchecked((uint)cave.ToInt64()+(uint)cursor));
+        cursor=PutString(bytes,cursor,PawGameText.Color("Черный","Black"));
     }
 
     private static byte[] Resource(string name)
@@ -304,7 +336,7 @@ internal static class PawLobbyColorsNative
                 Patch(process,Add(image,Sites[i]),branch);
             }
             File.AppendAllText(logPath,DateTime.Now.ToString("O")+
-                " LOBBY_COLOR_MP r23; participantOwnership=nativeId; sessionLifetimeKey=nativeResetGuid; newLobbyOwnershipReset=true; compactPicker=true; retiredColorsSaveSupport=10; completeSessionSnapshot=true; privateColorWireRoundtrip=true; savedColorNameLookup=true; rejoinConflictCheck=true; wireCodec=tagged-uint32-v3; hostDecreeSyncBoundaries=true; rejectInvalidWireIds=true; limitNegativeZeroDisplayFixed=true; menuModVersions=true; customPlayerPalette=true; paletteCount="+palette.Colors.Length+"; paletteSha256="+palette.Sha256+"; stockKingdomPaletteUntouched=true; paletteOrder=saturated_light_dark_neutral; selectAfterRepopulatorEnd=true; expectedStockOrders=334; customOrderIds=334,335; randomOuterLabelTemplateFallback=true; randomOuterLabelDeferredRefresh=true; preserveChoicesAfterMatch=true; lobbyIconRefreshFixed=true; lobbyIconPreview=true; randomIcon=gray; newGameEmptySlotIcon=gray; savedSlotIcon=savedColor; savedLobbyColorsReadOnly=true; savedSourceKind=2; emptySlotPreviewUiOnly=true; randomDefault=true; coloredLabels=true; nativeWorldColorCommit=true; multiplayer=true; hostAuthoritative=true; stableWireIds=true; deterministicMPRandom=true; mpRandomSeed=finalizedWorldSeed; mpRandomShuffle=privateXorshiftFisherYates; nativeRngUntouched=true; allPeersRequirePatch=true; stockSyncChecks=true; cave=0x"+
+                " LOBBY_COLOR_MP r23; participantOwnership=nativeId; sessionLifetimeKey=nativeResetGuid; newLobbyOwnershipReset=true; compactPicker=true; retiredColorsSaveSupport=26; completeSessionSnapshot=true; privateColorWireRoundtrip=true; savedColorNameLookup=true; rejoinConflictCheck=true; wireCodec=tagged-uint32-v3; hostDecreeSyncBoundaries=true; rejectInvalidWireIds=true; limitNegativeZeroDisplayFixed=true; menuModVersions=true; customPlayerPalette=true; paletteCount="+palette.Colors.Length+"; paletteSha256="+palette.Sha256+"; stockKingdomPaletteUntouched=true; paletteOrder=saturated_light_dark_neutral; selectAfterRepopulatorEnd=true; expectedStockOrders=334; customOrderIds=334,335; randomOuterLabelTemplateFallback=true; randomOuterLabelDeferredRefresh=true; preserveChoicesAfterMatch=true; lobbyIconRefreshFixed=true; lobbyIconPreview=true; randomIcon=gray; newGameEmptySlotIcon=gray; savedSlotIcon=savedColor; savedLobbyColorsReadOnly=true; savedSourceKind=2; emptySlotPreviewUiOnly=true; randomDefault=true; coloredLabels=true; nativeWorldColorCommit=true; multiplayer=true; hostAuthoritative=true; stableWireIds=true; deterministicMPRandom=true; mpRandomSeed=finalizedWorldSeed; mpRandomShuffle=privateXorshiftFisherYates; nativeRngUntouched=true; allPeersRequirePatch=true; stockSyncChecks=true; cave=0x"+
                 cave.ToInt64().ToString("X8")+"; counters=0x"+Add(cave,0x100).ToInt64().ToString("X8")+
                 "; hooks=13; customOrders=2; menu=pcolors.tgi; live MP/gameplay/save acceptance pending."+Environment.NewLine);
         }

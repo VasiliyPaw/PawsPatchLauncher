@@ -11,15 +11,27 @@ static int br_less(BridgeRouteNode*n,U a,U b,U goal,U width){U x=br_score(n,a,go
 static void br_up(BridgeRouteNode*n,U*heap,U at,U goal,U width){U item=heap[at],p;while(at){p=(at-1)/2;if(!br_less(n,item,heap[p],goal,width))break;heap[at]=heap[p];n[heap[at]].heap=at;at=p;}heap[at]=item;n[item].heap=at;}
 static U br_pop(BridgeRouteNode*n,U*heap,U*count,U goal,U width){U result=heap[0],item=heap[--*count],at=0,c;if(*count){while((c=at*2+1)<*count){if(c+1<*count&&br_less(n,heap[c+1],heap[c],goal,width))c++;if(!br_less(n,heap[c],item,goal,width))break;heap[at]=heap[c];n[heap[at]].heap=at;at=c;}heap[at]=item;n[item].heap=at;}n[result].heap=0xffffffff;return result;}
 static int br_open(U tiles,U cell){return !(P(tiles+cell*0x30,0x20)&0x100);}
-/* Supercover line-of-sight on the same live walking grid as native fine
- * planning. Corner checks prevent a smoothed segment cutting through a bank. */
-static int br_visible(U tiles,U from,U to,U width){int x=from%width,y=from/width,tx=to%width,ty=to/width,dx=tx-x,dy=ty-y,sx=dx<0?-1:1,sy=dy<0?-1:1,err,e;
- if(dx<0)dx=-dx;if(dy<0)dy=-dy;err=dx-dy;
- for(;;){int nx=x,ny=y;if(!br_open(tiles,y*width+x))return 0;if(x==tx&&y==ty)return 1;e=err*2;if(e>-dy){err-=dy;nx+=sx;}if(e<dx){err+=dx;ny+=sy;}
-  if(nx!=x&&ny!=y&&(!br_open(tiles,y*width+nx)||!br_open(tiles,ny*width+x)))return 0;x=nx;y=ny;
+/* Traverse every cell touched by the actual world-space segment. A line
+ * between rounded cell centres can clear a corner that the mover's segment
+ * clips, especially at the first dry tile of an angled bridge. */
+static int br_visible(U tiles,U width,float sx,float sy,float dx,float dy){
+ int x=integer(sx)>>1,y=integer(sy)>>1,tx=integer(dx)>>1,ty=integer(dy)>>1;
+ int stepx=tx<x?-1:1,stepy=ty<y?-1:1;
+ float vx=bg_abs(dx-sx),vy=bg_abs(dy-sy),nextx=bg_abs((x+(stepx>0))*2-sx),nexty=bg_abs((y+(stepy>0))*2-sy);
+ while(br_open(tiles,y*width+x)){
+  float xt=nextx*vy,yt=nexty*vx;
+  if(x==tx&&y==ty)return 1;
+  if(y==ty||(x!=tx&&xt<yt)){x+=stepx;nextx+=2;}
+  else if(x==tx||yt<xt){y+=stepy;nexty+=2;}
+  else{
+   if(!br_open(tiles,y*width+x+stepx)||!br_open(tiles,(y+stepy)*width+x))return 0;
+   x+=stepx;y+=stepy;nextx+=2;nexty+=2;
+  }
  }
+ return 0;
 }
-EXPORT U bridge_route_clear_check(U tiles,U from,U to,U width){return br_visible(tiles,from,to,width);}
+EXPORT U bridge_route_clear_check(U tiles,U from,U to,U width){return br_visible(tiles,width,(from%width)*2+1,(from/width)*2+1,(to%width)*2+1,(to/width)*2+1);}
+EXPORT U bridge_route_segment_check(U tiles,U width,float sx,float sy,float dx,float dy){return br_visible(tiles,width,sx,sy,dx,dy);}
 static int br_bridge(Roads*d,U cell,U width){U i;float x=(cell%width)*2+1,y=(cell/width)*2+1;for(i=0;i<d->bridgeCount;i++){BridgeSpan*s=&d->spans[i];U a=actor(d,s->id),j,key=(cell%width)|((cell/width)<<16);BridgeGeometry g=bg_span(s);if(a&&s->opened&&!(P(a,8)&3)&&!(P(a,0x100)&0x200000)&&bg_nav(&g,x,y)){
   /* The dry ends of a long model are ordinary approach terrain. Routing
    * through its entire footprint forces an artificial detour to the tip. */
@@ -34,7 +46,7 @@ static int br_bridge(Roads*d,U cell,U width){U i;float x=(cell%width)*2+1,y=(cel
  * An octile A* uses the live walkable grid, including completed bridge cells.
  * Search and number of queued points are explicitly bounded. */
 EXPORT U bridge_route_plan(Roads*d,float sx,float sy,float dx,float dy,BridgeRoutePoint*out){
- U map=P(d->world,0x30),width=P(map,0x1c),height=P(map,0x20),tiles=P(map,0x28),cells=width*height,start,goal,i,heapCount=0,expanded=0,stamp,here,next,cost,steps=0,ports=0,active=0;int x,y,xx,yy,b;BridgeRouteNode*n;U*heap;
+ U map=P(d->world,0x30),width=P(map,0x1c),height=P(map,0x20),tiles=P(map,0x28),cells=width*height,start,goal,i,heapCount=0,expanded=0,stamp,here,next,cost,steps=0,ports=0;int x,y,xx,yy,b;BridgeRouteNode*n;U*heap;float ax=dx,ay=dy;
  if(!width||!height||width>1024||height>1024||!tiles||!finite(sx)||!finite(sy)||!finite(dx)||!finite(dy)||sx<0||sy<0||dx<0||dy<0||sx>=width*2||dx>=width*2||sy>=height*2||dy>=height*2)return 0;
  start=(integer(sy)>>1)*width+(integer(sx)>>1);goal=(integer(dy)>>1)*width+(integer(dx)>>1);
  if(start==goal||!br_open(tiles,start)||!br_open(tiles,goal))return 0;
@@ -61,14 +73,17 @@ EXPORT U bridge_route_plan(Roads*d,float sx,float sy,float dx,float dy,BridgeRou
   * would cross blocked terrain, rather than forcing evenly spaced centreline
   * points along a model. The native fine planner and collision steering own
   * every step between these ordinary coarse waypoints. */
- here=goal;active=goal;out[ports].x=dx;out[ports++].y=dy;b=br_bridge(d,here,width)!=0;
+ here=goal;out[ports].x=dx;out[ports++].y=dy;b=br_bridge(d,here,width)!=0;
  for(;;){U parent;if(br_bridge(d,here,width))b=1;if(here==start)break;parent=n[here].parent;
-  if(!br_visible(tiles,active,parent,width)){
-   if(ports>=63||here==active)return 0;out[ports].x=(here%width)*2+1;out[ports++].y=(here/width)*2+1;active=here;
+  if(!br_visible(tiles,width,(parent%width)*2+1,(parent/width)*2+1,ax,ay)){
+   float nx=(here%width)*2+1,ny=(here/width)*2+1;
+   if(ports>=63||(ax==nx&&ay==ny))return 0;
+   out[ports].x=ax=nx;out[ports++].y=ay=ny;
   }
   here=parent;if(++steps>cells)return 0;
  }
  if(!b)return 0;
+ if(!br_visible(tiles,width,sx,sy,ax,ay)){out[ports].x=(start%width)*2+1;out[ports++].y=(start/width)*2+1;}
  for(i=0;i<ports/2;i++){BridgeRoutePoint p=out[i];out[i]=out[ports-1-i];out[ports-1-i]=p;}return ports;
 }
 static int br_ground_target(Roads*d,U mind,U target,float*out){U a=target?actor(d,target):0,cmd=P(mind,0x20),company=P(mind,4),n,axis;BridgeGeometry g;float along,side;

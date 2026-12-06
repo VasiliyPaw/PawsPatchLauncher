@@ -17,7 +17,7 @@ sys.path.insert(0, str(ROOT.parent / 'pydeps_readable'))
 from keystone import Ks, KS_ARCH_X86, KS_MODE_32
 import capstone
 
-BASE, GAME, SIZE = 0x10000000, 0x460000, 0x42000
+BASE, GAME, SIZE = 0x10000000, 0x460000, 0x43000
 PLAYER_COUNT, MAX_COLORS = 16, 64
 # Confirmed from the full live 1.3.72 registry, not one static initializer group.
 # Preserve every stock ID and append the same pair on all patched peers.
@@ -41,13 +41,15 @@ OWNERS, PREFERENCES = BASE+0x3d000, BASE+0x3d100
 SESSION_GUID = BASE+0x3df00  # 33 WCHARs; separate from retired-color name pointers.
 PREFERENCE_COUNT = 256
 RETIRED = json.loads((Path(__file__).with_name("retired-colors.json")).read_text("utf-8"))
-assert len(RETIRED) == 10
-assert len({c['id'] for c in RETIRED}) == len({c['wire_id'] for c in RETIRED}) == 10
+assert len(RETIRED) == 26
+assert len({c['id'] for c in RETIRED}) == len({c['wire_id'] for c in RETIRED}) == 26
 assert RETIRED[0]['id']=='paws_light_red' and RETIRED[0]['wire_id']==0x5044fffe
-assert all(0x3da00<=c['descriptor']<c['descriptor']+36<=0x3de00 for c in RETIRED)
-assert all(0x3da00<=c['name_pointer']<c['name_pointer']+4<=0x3e000 for c in RETIRED)
+assert all(0x3da00 <= c['descriptor'] <= 0x3de00-36 for c in RETIRED[:10])
+assert all(0x42000 <= c['descriptor'] <= 0x42400-36 for c in RETIRED[10:])
+assert all(0x3da00 <= c['name_pointer'] <= 0x3e000-4 for c in RETIRED[:10])
+assert all(0x42400 <= c['name_pointer'] <= SIZE-4 for c in RETIRED[10:])
 assert all(not (d['descriptor']<=c['name_pointer']<d['descriptor']+36) for c in RETIRED for d in RETIRED)
-assert all(c['name_pointer']+4 <= SESSION_GUID-BASE for c in RETIRED)
+assert all(c['name_pointer']+4 <= SESSION_GUID-BASE for c in RETIRED[:10])
 assert SESSION_GUID+66 <= BASE+0x3e000
 assert all(0x5044ff00<=c['wire_id']<=0x5044fffe for c in RETIRED)
 NAMES = ['ensure','find','eligible','lookup','mask','apply','refresh','callback','create','clear','ctor_hook','tick_hook','dtor_hook']

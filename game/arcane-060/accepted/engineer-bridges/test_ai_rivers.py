@@ -69,6 +69,8 @@ for image,cave in [(BASE,0x10000000),(0x210000,0x1600000)]:
  f=Fixture(image,cave);f.w(f.army+0x820,0);f.known=False;f.run(30)
  check('undiscovered rivers are not selected '+suffix,f.count(2)==0)
  f=Fixture(image,cave);f.w(f.army+0x820,0);f.f(f.r(f.kingdom+0x1cc),200);f.run(30)
+ check('bridge price is sufficient without a separate gold reserve '+suffix,f.count(2)==1)
+ f=Fixture(image,cave);f.w(f.army+0x820,0);f.f(f.r(f.kingdom+0x1cc),0);f.run(30)
  check('infrastructure still needs normal budget '+suffix,f.count(2)==0)
 print('BRIDGE_AI_RIVERS_PASS',len(checks),'compiled checks at two relocations')
 (scope['args'].out/'ai-rivers-result.json').write_text(scope['json'].dumps({'passed':True,'checks':checks,'liveGame':False,'networkPeers':False},indent=2))

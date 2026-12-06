@@ -128,5 +128,213 @@
     "descriptor": 253184,
     "name_pointer": 253472,
     "wire_id": 1346699253
+  },
+  {
+    "id": "paws_light_turquoise",
+    "name_en": "Light Turquoise",
+    "name_ru": "Светло-бирюзовый",
+    "rgb": [
+      128,
+      221,
+      239
+    ],
+    "descriptor": 270336,
+    "name_pointer": 271360,
+    "wire_id": 1346699252
+  },
+  {
+    "id": "paws_light_blue",
+    "name_en": "Light Blue",
+    "name_ru": "Светло-синий",
+    "rgb": [
+      128,
+      137,
+      239
+    ],
+    "descriptor": 270372,
+    "name_pointer": 271364,
+    "wire_id": 1346699251
+  },
+  {
+    "id": "paws_dark_red",
+    "name_en": "Dark Red",
+    "name_ru": "Темно-красный",
+    "rgb": [
+      136,
+      17,
+      17
+    ],
+    "descriptor": 270408,
+    "name_pointer": 271368,
+    "wire_id": 1346699250
+  },
+  {
+    "id": "paws_dark_red_orange",
+    "name_en": "Dark Red Orange",
+    "name_ru": "Темный красно-оранжевый",
+    "rgb": [
+      136,
+      57,
+      17
+    ],
+    "descriptor": 270444,
+    "name_pointer": 271372,
+    "wire_id": 1346699249
+  },
+  {
+    "id": "paws_dark_orange",
+    "name_en": "Dark Orange",
+    "name_ru": "Темно-оранжевый",
+    "rgb": [
+      136,
+      86,
+      17
+    ],
+    "descriptor": 270480,
+    "name_pointer": 271376,
+    "wire_id": 1346699248
+  },
+  {
+    "id": "paws_dark_yellow",
+    "name_en": "Dark Yellow",
+    "name_ru": "Темно-желтый",
+    "rgb": [
+      126,
+      136,
+      17
+    ],
+    "descriptor": 270516,
+    "name_pointer": 271380,
+    "wire_id": 1346699247
+  },
+  {
+    "id": "paws_dark_green",
+    "name_en": "Dark Green",
+    "name_ru": "Темно-зеленый",
+    "rgb": [
+      27,
+      136,
+      17
+    ],
+    "descriptor": 270552,
+    "name_pointer": 271384,
+    "wire_id": 1346699246
+  },
+  {
+    "id": "paws_dark_emerald",
+    "name_en": "Dark Emerald",
+    "name_ru": "Темно-изумрудный",
+    "rgb": [
+      17,
+      136,
+      67
+    ],
+    "descriptor": 270588,
+    "name_pointer": 271388,
+    "wire_id": 1346699245
+  },
+  {
+    "id": "paws_dark_mint",
+    "name_en": "Dark Mint",
+    "name_ru": "Темно-мятный",
+    "rgb": [
+      17,
+      136,
+      116
+    ],
+    "descriptor": 270624,
+    "name_pointer": 271392,
+    "wire_id": 1346699244
+  },
+  {
+    "id": "paws_dark_turquoise",
+    "name_en": "Dark Turquoise",
+    "name_ru": "Темно-бирюзовый",
+    "rgb": [
+      17,
+      116,
+      136
+    ],
+    "descriptor": 270660,
+    "name_pointer": 271396,
+    "wire_id": 1346699243
+  },
+  {
+    "id": "paws_dark_sky",
+    "name_en": "Dark Sky Blue",
+    "name_ru": "Темно-голубой",
+    "rgb": [
+      17,
+      76,
+      136
+    ],
+    "descriptor": 270696,
+    "name_pointer": 271400,
+    "wire_id": 1346699242
+  },
+  {
+    "id": "paws_dark_blue",
+    "name_en": "Dark Blue",
+    "name_ru": "Темно-синий",
+    "rgb": [
+      17,
+      27,
+      136
+    ],
+    "descriptor": 270732,
+    "name_pointer": 271404,
+    "wire_id": 1346699241
+  },
+  {
+    "id": "paws_dark_indigo",
+    "name_en": "Dark Indigo",
+    "name_ru": "Темный индиго",
+    "rgb": [
+      57,
+      17,
+      136
+    ],
+    "descriptor": 270768,
+    "name_pointer": 271408,
+    "wire_id": 1346699240
+  },
+  {
+    "id": "paws_dark_violet",
+    "name_en": "Dark Violet",
+    "name_ru": "Темно-фиолетовый",
+    "rgb": [
+      106,
+      17,
+      136
+    ],
+    "descriptor": 270804,
+    "name_pointer": 271412,
+    "wire_id": 1346699239
+  },
+  {
+    "id": "paws_dark_purple",
+    "name_en": "Dark Purple",
+    "name_ru": "Темно-пурпурный",
+    "rgb": [
+      136,
+      17,
+      106
+    ],
+    "descriptor": 270840,
+    "name_pointer": 271416,
+    "wire_id": 1346699238
+  },
+  {
+    "id": "paws_near_black",
+    "name_en": "Black",
+    "name_ru": "Черный",
+    "rgb": [
+      8,
+      8,
+      8
+    ],
+    "descriptor": 270876,
+    "name_pointer": 271420,
+    "wire_id": 1346699237
   }
 ]

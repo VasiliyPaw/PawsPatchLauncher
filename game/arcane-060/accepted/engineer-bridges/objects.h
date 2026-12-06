@@ -35,6 +35,19 @@ static U bridge_style_def(U def){const W*w=def?(W*)P(def,8):0;U i,j;const char*r
  if(!bridge_prefix(w,"paws_bridge_"))return 0;w+=12;for(i=1;i<=6;i++){r=bridge_race(i);for(j=0;r[j]&&w[j]==(W)r[j];j++);if(!r[j]&&w[j]=='_')return i;}return 0;
 }
 static const W*bridge_tail(U def){const W*w=def?(W*)P(def,8):0;const char*r;U style,i;if(!bridge_prefix(w,"paws_bridge_"))return 0;style=bridge_style_def(def);w+=12;if(style){r=bridge_race(style);for(i=0;r[i];i++)w++;w++;}return w;}
+/* Brush entries identify materials in the engineer's menu. Only a separate,
+ * length-specific actor represents a real bridge or construction site. */
+static int bridge_menu_prototype(U def){const W*w=def?(W*)P(def,8):0,*tail=bridge_tail(def);return w&&(eq(w,"paws_bridge_site")||eq(tail,"wood_site")||eq(tail,"stone_site"));}
+/* The common native factory has several callers besides the construct command.
+ * Reject the menu entries in the active simulation; let map and save reading
+ * resolve their old actor references before the first simulation tick. */
+EXPORT U bridge_factory_reject(Roads*d,U world,U context){
+ return d&&world&&world==d->world&&world==P(d->image,0x5f3fb8)&&allowed(d)&&context&&bridge_menu_prototype(P(context,4));
+}
+EXPORT U bridge_retire_menu_actor(Roads*d,U a){
+ if(!a||P(a,0)!=d->image+0x4e5c58||(P(a,8)&3)||!bridge_menu_prototype(P(a,4)))return 0;
+ invoke(d,0x24338e,d->world,1,a,0);return 1;
+}
 static U bridge_wood(U def){return bridge_prefix(bridge_tail(def),"wood_");}
 static const W*bridge_menu(U style,U wood){switch(style){
  case 1:return wood?(const W*)L"paws_bridge_undead_wood_site":(const W*)L"paws_bridge_undead_stone_site";
@@ -63,8 +76,9 @@ static void bridge_bounds(BridgeSpan*s,U a,U n,U axis){BridgeGeometry g=bg_actor
 }
 static void bridge_restore(Roads*d){U reg,i,a,n,axis,repaired=0;if(d->bridgeWorld==d->world)return;
  bridge_cache_clear(d);d->bridgeWorld=d->world;reg=P(d->image,0x5ef72c);if(!reg)return;
- for(i=1;i<65536&&d->bridgeCount<128;i++){
-  a=P(reg,0x20004+i*4);if(!a||P(a,0)!=d->image+0x4e5c58||!bridge_kind(P(a,4),&n,&axis))continue;
+ for(i=1;i<65536;i++){
+  a=P(reg,0x20004+i*4);if(!a||P(a,0)!=d->image+0x4e5c58)continue;
+  if(bridge_retire_menu_actor(d,a)||d->bridgeCount>=128||!bridge_kind(P(a,4),&n,&axis))continue;
   /* Upgrade old private saves: a static bridge is a ground structure. */
   P(a,8)&=~0x1000;
   /* Deck height is recoverable from saved endpoints and the unchanged banks.
