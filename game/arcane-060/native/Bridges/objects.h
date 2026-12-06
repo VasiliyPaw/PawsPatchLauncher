@@ -199,7 +199,9 @@ EXPORT U bridge_visual_floor(Roads*d,U ui,float*xy,U flags,U original,U view){U 
 /* Buildings normally substitute a health bar for selected_vfx. Add the stock
  * projected rectangle on the same selection edge, keeping the health bar.
  * Native deselection removes it by its definition key. No embedded meshes. */
+#include "shadow_construction_view.h"
 EXPORT U FAST bridge_selection_tick(U view,U unused){Roads*d=current;U before=P(view,0x54),result=m0(d,0x2e4590,view),n,axis,def,fx,args[6];
+ if(d)bridge_shadow_construction_view(d,view);
  if(d&&allowed(d)&&!(before&0x800000)&&(P(view,0x54)&0x800000)&&P(view,0x14)&&bridge_kind(P(view,0x10),&n,&axis)){
   def=P(P(view,0x10),0x148);if(def){args[0]=def;args[1]=view;args[2]=0;args[3]=d->image+0x603694;args[4]=args[5]=0;
    fx=((NativeCall)d->call)(d->image+0x2ebc74,0,6,args);if(fx)P(fx,0x78)=def;

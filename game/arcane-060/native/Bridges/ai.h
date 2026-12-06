@@ -45,9 +45,9 @@ static int bai_budget(Roads*d,U k,U a,U wood,U model){U def=bridge_definition_ow
  for(i=0;i<n;i++)values[i]=0;invoke(d,0x29eaa,def,2,(U)vector,m0(d,0x2277b6,u));
  for(i=0;i<n;i++){U rd=P(defs,i*4);if(rd&&eq((W*)P(rd,8),"gold"))gold=i;}
  if(gold>=n)return 0;
- for(i=0;i<n;i++){U rd=P(defs,i*4);float reserve=i==gold?150:0,need=F(P(def,0x330),i*4);
+ for(i=0;i<n;i++){U rd=P(defs,i*4);float need=F(P(def,0x330),i*4);
   if(!rd||!finite(values[i])||values[i]<0||!finite(need)||need<0)return 0;
-  if(P(rd,0x18)==0&&(!finite(F(P(k,0x1cc),i*4))||F(P(k,0x1cc),i*4)<values[i]+reserve))return 0;
+  if(P(rd,0x18)==0&&(!finite(F(P(k,0x1cc),i*4))||F(P(k,0x1cc),i*4)<values[i]))return 0;
   /* Native definitions own racial/material upkeep. A wooden model may use
    * stone and a stronger Haroun crossing uses wood. Do not infer this from art.
    * Native gold upkeep already includes existing resource deficits (239377);
@@ -261,6 +261,35 @@ EXPORT U bridge_ai_sai_block(U pl,U envelope){Roads*d=current;U list,node,count=
  if(count==1&&id==p->worker&&((p->slot&&p->slot<=JOBS&&d->jobs[p->slot-1].id==id)||(bridge_networked(d)&&!p->slot))&&def&&(eq((W*)P(def,8),"move")||eq((W*)P(def,8),"guard")||eq((W*)P(def,8),"stop")||eq((W*)P(def,8),"construct")||eq((W*)P(def,8),"repair"))){d->ai.guardedCommands++;return 1;}
  d->ai.lastSAICommand=def;d->ai.abortReason=5;bai_finish(d,p,F(d->world,0xe8),0);return 0;
 }
+/* Keep exploratory progress per AI kingdom, while leaving its live native
+ * engineer and orders untouched until an actual paid job is queued. */
+static void bai_local_goal(BridgeAIPlayer*p,U builder,BridgeAIGoal*goal){
+ U id=P(builder,0x14);int x=integer(F(builder,0x20))>>1,y=integer(F(builder,0x24))>>1;
+ if(p->riverWorker!=id||bridge_abs(x-p->riverX)>4||bridge_abs(y-p->riverY)>4){
+  p->riverWorker=id;p->riverX=x;p->riverY=y;p->riverSample=p->riverPhase=0;
+ }
+ goal->source=id;goal->target=0;goal->kind=6;
+ goal->sx=goal->x=p->riverX*2+1;goal->sy=goal->y=p->riverY*2+1;
+}
+
+static void bai_local_cell(BridgeAIPlayer*p,U sample,int*x,int*y){
+ int dx,dy;U phase=p->riverPhase&15;
+ bai_river_sample(sample,&dx,&dy);
+ /* The complete set of 16 lattice offsets eventually covers every tile.
+  * The first pass is centered on the current engineer as before. */
+ *x=p->riverX+dx*4+(int)(((phase&3)+1)&3)-1;
+ *y=p->riverY+dy*4+(int)((((phase>>2)&3)+1)&3)-1;
+}
+
+static void bai_end_plan(BridgeAI*b,BridgeAIPlayer*p,float now){
+ if(b->kind==6){
+  if(p->worker){p->riverSample=p->riverPhase=0;}
+  else if(b->sample>=b->samples){p->riverSample=0;p->riverPhase=(p->riverPhase+1)&15;}
+ }
+ p->next=now+(p->worker?15:3);
+ b->planning=0;
+}
+
 static void bridge_ai_tick(Roads*d,float now){BridgeAI*b=&d->ai;U sai=P(d->image,0x5f3fc8),list,n,pl,k,i;BridgeAIPlayer*p;
  if(!bridge_authority(d)||!sai||!(list=P(sai,0x6c))||!(n=P(sai,0x70))||n>96)return;
  if(b->world!=d->world){bridge_ai_clear(d);b->world=d->world;b->nextStep=now+20;for(i=0;i<BAI_PLAYERS;i++)b->players[i].next=now+20+i*.15f;
@@ -269,12 +298,12 @@ static void bridge_ai_tick(Roads*d,float now){BridgeAI*b=&d->ai;U sai=P(d->image
  if(now<b->nextStep)return;b->nextStep=now+.1f;bai_watch(d,now);
  if(b->planning){U pts[32],cn=0,builder=actor(d,b->company);float fraction;
   p=&b->players[b->planning-1];k=bai_kingdom(d,p->kingdom);pl=bai_player(d,k);
-  if(!builder||!pl||P(builder,0xe8)!=k||!bai_idle(d,builder)||p->worker||now-b->started>20||!bai_purpose_live(d,pl,b->source,b->target,b->kind,b->tx,b->ty)){b->planning=0;return;}
+  if(!builder||!pl||P(builder,0xe8)!=k||!bai_idle(d,builder)||p->worker||now-b->started>(b->kind==6?6:20)||!bai_purpose_live(d,pl,b->source,b->target,b->kind,b->tx,b->ty)){bai_end_plan(b,p,now);return;}
   /* Probe the crossing and neighbouring banks along the river. A direct
    * source-to-goal chord can hit city walls or an unusable landing; shifting
    * beside it still has to prove the complete route improvement. */
-  if(b->kind==6){U probes=0;for(i=0;i<12&&b->sample<b->samples&&probes<1;i++){int dx,dy,x,y;bai_river_sample(b->sample++,&dx,&dy);x=(integer(b->sx)>>1)+dx*4;y=(integer(b->sy)>>1)+dy*4;
-    if(!bai_known(d,k,x*2+1,y*2+1)||!bridge_wet(d,x,y))continue;cn=bridge_auto(d,x,y,pts);probes++;b->candidates++;b->goalType++;if(cn)bai_candidate(d,p,k,builder,pts,cn,now);if(b->bestN)break;
+  if(b->kind==6){U probes=0;for(i=0;i<12&&b->sample<b->samples&&probes<1;i++){int x,y;bai_local_cell(p,b->sample++,&x,&y);p->riverSample=b->sample;
+    if(!bai_known(d,k,x*2+1,y*2+1)||!bridge_wet(d,x,y))continue;cn=bridge_auto(d,x,y,pts);probes++;b->candidates++;b->goalType++;if(cn)bai_candidate(d,p,k,builder,pts,cn,now);else b->refusals[0]++;if(b->bestN)break;
    }}else if(!b->probe)for(i=0;i<12&&b->sample<b->samples;i++){int x,y;float length;
    fraction=(float)(++b->sample)/(float)(b->samples+1);x=integer((b->sx+(b->tx-b->sx)*fraction)*.5f);y=integer((b->sy+(b->ty-b->sy)*fraction)*.5f);
    if(bridge_wet(d,x,y)||bridge_wet(d,x-2,y)||bridge_wet(d,x+2,y)||bridge_wet(d,x,y-2)||bridge_wet(d,x,y+2)){
@@ -288,21 +317,23 @@ static void bridge_ai_tick(Roads*d,float now){BridgeAI*b=&d->ai;U sai=P(d->image
   if(b->bestN&&bai_live_jobs(d)<6){BridgeGeometry bestGeometry=bg_points(b->bestPoints,b->bestN);float check=b->kind==6?0:bai_baseline(d,b->sx,b->sy,b->tx,b->ty,k),after=b->kind==6?0:bai_distance(d,b->sx,b->sy,b->tx,b->ty,k,b->bestPoints,b->bestN,1);U free=0;
    for(i=0;i<JOBS;i++)if(!d->jobs[i].id)free++;
    if(free>2&&bai_budget(d,k,builder,b->bestMaterial,bg_model(&bestGeometry))&&(b->kind==6||bai_useful(check,after))&&bridge_valid(d,b->bestPoints,b->bestN,0)&&bai_channel_margin(d,k,b->bestPoints,b->bestN)&&bai_spaced(d,k,b->bestPoints,b->bestN,P(builder,0x14))&&!bridge_occupied(d,b->bestPoints,b->bestN,P(builder,0x14))){int slot=bridge_networked(d)?(bridge_net_send(d,builder,b->bestPoints,b->bestN,b->bestMaterial)?-2:-1):bridge_job_queue(d,builder,b->bestPoints,b->bestN,b->bestMaterial);if(slot>=0||slot==-2){BridgeGeometry g=bg_points(b->bestPoints,b->bestN);p->worker=b->company;p->slot=slot>=0?(U)slot+1:0;p->site=0;p->source=b->source;p->target=b->target;p->kind=b->kind;p->goalX=b->tx;p->goalY=b->ty;p->material=b->bestMaterial;p->x=g.x;p->y=g.y;p->started=p->progress=now;p->health=0;b->accepted++;}}
-  }p->next=now+15;b->planning=0;return;
+  }bai_end_plan(b,p,now);return;
  }
  if(bai_live_jobs(d)>=6)return;
  for(i=0;i<n;i++){U index=b->cursor++%n;BridgeAIGoal goal;U builder;
   pl=P(list,index*4);k=pl?P(pl,8):0;if(!k||bai_player(d,k)!=pl)continue;p=&b->players[index];
   if(p->kingdom&&p->kingdom!=P(k,0x14)){U j;for(j=0;j<sizeof(*p)/4;j++)P(p,j*4)=0;}p->kingdom=P(k,0x14);
-  if(p->worker||now<p->next||now<p->cooldown)continue;p->next=now+15;builder=bai_worker(d,pl);if(!builder)continue;
+  if(p->worker||now<p->next||now<p->cooldown)continue;p->next=now+5;builder=bai_worker(d,pl);if(!builder)continue;
   if(bai_adopt(d,pl,p,builder,now))return;
-  if(!bai_budget(d,k,builder,0,5)&&!bai_budget(d,k,builder,1,5)){b->budgetRejected++;return;}
-  /* Alternate strategic detours with nearby explored river crossings.
-   * With no current army/city goal, an idle engineer can still improve access. */
-  if((p->planCursor++&1)||!bai_goal(d,pl,builder,p,&goal)){goal.source=P(builder,0x14);goal.target=0;goal.kind=6;goal.sx=goal.x=F(builder,0x20);goal.sy=goal.y=F(builder,0x24);}
+  if(!bai_budget(d,k,builder,0,5)&&!bai_budget(d,k,builder,1,5)){b->budgetRejected++;continue;}
+  /* Search nearby explored water first while this engineer is idle.
+   * Reserve every fourth attempt for a current strategic detour. */
+  b->baseline=0;
+  if((p->planCursor++&3)==3&&bai_goal(d,pl,builder,p,&goal))b->baseline=bai_baseline(d,goal.sx,goal.sy,goal.x,goal.y,k);
+  else goal.kind=6;
+  if(goal.kind==6||b->baseline>=BAI_UNKNOWN){bai_local_goal(p,builder,&goal);b->baseline=0;}
   b->sx=goal.sx;b->sy=goal.sy;b->tx=goal.x;b->ty=goal.y;b->source=goal.source;b->target=goal.target;b->kind=goal.kind;
-  b->baseline=b->kind==6?0:bai_baseline(d,b->sx,b->sy,b->tx,b->ty,k);if(b->baseline>=BAI_UNKNOWN)return;
-  b->planning=index+1;b->company=P(builder,0x14);b->started=now;b->sample=0;b->goalType=0;b->probe=0;b->samples=integer(bai_dist(b->sx,b->sy,b->tx,b->ty)/6);if(b->samples>512)b->samples=512;if(b->samples<12)b->samples=12;if(b->kind==6)b->samples=1681;b->bestN=0;b->scans++;return;
+  b->planning=index+1;b->company=P(builder,0x14);b->started=now;b->sample=b->kind==6?p->riverSample:0;b->goalType=0;b->probe=0;b->samples=integer(bai_dist(b->sx,b->sy,b->tx,b->ty)/6);if(b->samples>512)b->samples=512;if(b->samples<12)b->samples=12;if(b->kind==6)b->samples=1681;b->bestN=0;b->scans++;return;
  }
 }
 EXPORT const U bridge_ai_layout[]={offsetof(Roads,ai),sizeof(BridgeAI),offsetof(BridgeAI,players),sizeof(BridgeAIPlayer),offsetof(BridgeAI,scans)};

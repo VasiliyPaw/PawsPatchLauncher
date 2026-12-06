@@ -196,7 +196,8 @@ EXPORT U bridge_move_request(Roads*d,U id,float x,float y){if(!allowed(d)||!fini
 EXPORT U bridge_move_fixture(Roads*d,U id,float x,float y){if(!allowed(d)||!finite(x)||!finite(y)||d->fixture)return 0;d->ownerPoints[0]=id;F(d->ownerPoints,4)=x;F(d->ownerPoints,8)=y;d->fixture=3;return 1;}
 EXPORT U bridge_health_fixture(Roads*d,U id,float health){if(!allowed(d)||!finite(health)||health<0||d->fixture)return 0;d->ownerPoints[0]=id;F(d->ownerPoints,4)=health;d->fixture=4;return 1;}
 EXPORT U bridge_actor_fixture(Roads*d,U id,U mode,float x,float y){if(!allowed(d)||mode>6||!finite(x)||!finite(y)||d->fixture)return 0;d->ownerPoints[0]=id;F(d->ownerPoints,4)=x;F(d->ownerPoints,8)=y;d->fixture=mode+5;return 1;}
-EXPORT U bridge_attack_request(Roads*d,U id,U target){if(!allowed(d)||!id||!target||d->attackRequest)return 0;d->attackRequest=id;d->attackTarget=target;return 1;}
+EXPORT U bridge_attack_request(Roads*d,U id,U target){if(!allowed(d)||!id||!target||d->attackRequest)return 0;
+ d->attackWorld=P(d->image,0x5f3fb8);d->attackRequest=id;d->attackTarget=target;return 1;}
 EXPORT U bridge_owner_request(Roads*d,U id,U*pts,U n){U i;if(!allowed(d)||!id||d->ownerRequest||n<5||n>32)return 0;
  for(i=0;i<n;i++)d->ownerPoints[i]=pts[i];d->ownerCount=n;d->ownerRequest=id;return 1;}
 EXPORT U bridge_art_request(Roads*d,U id,U*pts,U n,U wood){if(wood>1||!bridge_owner_request(d,id,pts,n))return 0;d->ownerCount|=(wood+1)<<8;return 1;}

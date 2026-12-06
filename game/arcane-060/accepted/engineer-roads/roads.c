@@ -42,7 +42,7 @@ typedef struct {
  U previewFixture;float previewFixtureX,previewFixtureY;
  U previewMaterial,pendingMaterial,jobMaterials[JOBS];
  W metadataScratch[32768];
- U attackRequest,attackTarget;
+ U attackRequest,attackTarget,attackWorld;
  float siteHealth[JOBS];
  U siteCommitted[JOBS];
  U decalSelf,decalOwner,decalCalls,decalMatches;
@@ -175,7 +175,7 @@ static int command_target(Roads*d,U a,U target){return command_target_kind(d,a,t
 #endif
 static void clear(Roads*d){U i;for(i=0;i<JOBS;i++)d->jobs[i].id=0;d->armed=d->dragging=d->pending=d->count=d->cancel=0;d->read=d->write;
 #ifdef PAWS_BRIDGES
- d->moveRequest=d->ownerRequest=d->attackRequest=0;bridge_cache_clear(d);d->bridgeWorld=0;d->previewCount=d->previewValid=d->previewFixture=0;
+ d->moveRequest=d->ownerRequest=d->attackRequest=d->attackWorld=0;bridge_cache_clear(d);d->bridgeWorld=0;d->previewCount=d->previewValid=d->previewFixture=0;
  for(i=0;i<JOBS;i++)d->construction[i]=0;
  bridge_ai_clear(d);
 #ifdef PAWS_BRIDGE_MULTIPLAYER
@@ -189,8 +189,15 @@ EXPORT void roads_tick(Roads*d,U world){U i,a,u;float now,dt;int dirty=0;d->tick
 #endif
  if(!world||!allowed(d)){clear(d);d->world=0;return;}now=F(world,0xe8);if(!finite(now))return;
  dt=d->world==world&&now>=d->lastTime?now-d->lastTime:0;
- if(d->world!=world||now<d->lastTime){clear(d);d->world=world;
+ if(d->world!=world||now<d->lastTime){
 #ifdef PAWS_BRIDGES
+  /* Orders can reach the game before this hook's first tick of a loaded
+   * world. Retain them only for that world, never across a rewind. */
+  U pendingAttack=d->world!=world&&d->attackWorld==world?d->attackRequest:0;
+#endif
+  clear(d);d->world=world;
+#ifdef PAWS_BRIDGES
+  if(pendingAttack){d->attackRequest=pendingAttack;d->attackWorld=world;}
  d->bridgeWorld=0;d->routeRestoreCursor=1;
 #endif
  }d->lastTime=now;
@@ -207,7 +214,8 @@ EXPORT void roads_tick(Roads*d,U world){U i,a,u;float now,dt;int dirty=0;d->tick
   if(k){U material=d->ownerCount>>8,n=d->ownerCount&255;if(material){if(bridge_build_material(d,d->ownerPoints,n,k,material==2))dirty=1;}else if(bridge_build(d,d->ownerPoints,n,k))dirty=1;}
  }
  if(d->moveRequest){a=actor(d,d->moveRequest);d->moveRequest=0;if(a&&P(a,0xe8)==local(d)&&finite(d->moveX)&&finite(d->moveY)){if(bridge_networked(d))bridge_net_normal(d,a,5,d->moveX,d->moveY,0);else command(d,a,"move",d->moveX,d->moveY);}}
- if(d->attackRequest){a=actor(d,d->attackRequest);d->attackRequest=0;if(a&&P(a,0xe8)==local(d)&&actor(d,d->attackTarget)){if(bridge_networked(d))bridge_net_normal(d,a,0,0,0,d->attackTarget);else command_target_kind(d,a,d->attackTarget,0);}}
+ if(d->attackRequest){a=d->attackWorld==world?actor(d,d->attackRequest):0;d->attackRequest=d->attackWorld=0;
+  if(a&&P(a,0xe8)==local(d)&&actor(d,d->attackTarget)){if(bridge_networked(d))bridge_net_normal(d,a,0,0,0,d->attackTarget);else command_target_kind(d,a,d->attackTarget,0);}}
  if(d->fixture){U fixture=d->fixture;d->fixture=0;if(fixture==11){a=actor(d,d->ownerPoints[0]);if(a)command(d,a,"qmove",F(d->ownerPoints,4),F(d->ownerPoints,8));}else if(fixture==10){a=actor(d,d->ownerPoints[0]);if(a)command_target_kind(d,a,(U)integer(F(d->ownerPoints,4)),3);}else if(fixture==9){a=actor(d,d->ownerPoints[0]);if(bridge_actor(d,a))command(d,a,"raze",0,0);}else if(fixture==8)bridge_rapid_fixture_tick(d);else if(fixture==7)bridge_site_fixture_tick(d);else if(fixture==5){a=actor(d,d->ownerPoints[0]);if(a)command_target_kind(d,a,(U)integer(F(d->ownerPoints,4)),0);}else if(fixture==6){float pos[3];a=actor(d,d->ownerPoints[0]);pos[0]=F(d->ownerPoints,4);pos[1]=F(d->ownerPoints,8);pos[2]=bridge_height(d,integer(pos[0])>>1,integer(pos[1])>>1);if(a&&finite(pos[2])&&pos[2]>=0)bridge_group_relocate(d,a,pos);}else if(fixture==4)bridge_health_fixture_tick(d);else if(fixture==3){a=actor(d,d->ownerPoints[0]);if(a)command(d,a,"move",F(d->ownerPoints,4),F(d->ownerPoints,8));}else if(fixture==2)bridge_peace_fixture(d);else bridge_fixture(d);}
 #endif
 #ifdef PAWS_BRIDGES
