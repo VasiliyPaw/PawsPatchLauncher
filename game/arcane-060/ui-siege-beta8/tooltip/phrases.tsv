@@ -1,0 +1,89 @@
+English	Ukrainian	Czech	German	French
+Abilities	Здібності	Schopnosti	Fähigkeiten	Capacités
+Effects	Ефекти	Účinky	Effekte	Effets
+Characteristics	Характеристики	Vlastnosti	Werte	Caractéristiques
+Range	Дальність	Dosah	Reichweite	Portée
+Radius	Радіус	Poloměr	Radius	Rayon
+Recharge	Час відновлення	Doba obnovy	Abklingzeit	Temps de recharge
+Mana	Мана	Mana	Mana	Mana
+Targets	Цілі	Cíle	Ziele	Cibles
+Maximum targets	Максимум цілей	Nejvýše cílů	Maximale Zielzahl	Nombre maximal de cibles
+m	м	m	m	m
+s	с	s	s	s
+Base effect	Базовий ефект	Základní účinek	Grundeffekt	Effet de base
+Requirements	Вимоги	Požadavky	Voraussetzungen	Prérequis
+Shortcut	Клавіша	Klávesová zkratka	Tastenkürzel	Raccourci
+Innate traits	Вроджені властивості	Vrozené vlastnosti	Angeborene Eigenschaften	Traits innés
+On death	Після загибелі	Při úmrtí	Beim Tod	À la mort
+Constructs the selected building	Зводить вибрану споруду	Staví vybranou budovu	Errichtet das ausgewählte Gebäude	Construit le bâtiment sélectionné
+Summons reinforcements	Викликає підкріплення	Přivolá posily	Beschwört Verstärkung	Invoque des renforts
+Summons {name}	Викликає «{name}»	Přivolá „{name}“	Beschwört „{name}“	Invoque « {name} »
+Base damage: # {damage} {target}	Базова шкода: # од. {damage} {target}	Základní poškození: # bodů {damage} {target}	Grundschaden: # {damage} {target}	Dégâts de base : # {damage} {target}
+Additional damage: # {damage} {target}	Додаткова шкода: # од. {damage} {target}	Dodatečné poškození: # bodů {damage} {target}	Zusatzschaden: # {damage} {target}	Dégâts supplémentaires : # {damage} {target}
+Deals # {damage} per second	Завдає # од. {damage} за секунду	Působí # bodů {damage} za sekundu	Verursacht # {damage} pro Sekunde	Inflige # {damage} par seconde
+Restores # health per second	Відновлює # од. здоров’я за секунду	Obnovuje # bodů zdraví za sekundu	Stellt pro Sekunde # Gesundheit wieder her	Rend # points de vie par seconde
+Restores # health {target}	Відновлює # од. здоров’я {target}	Obnovuje # bodů zdraví {target}	Stellt # Gesundheit {target} wieder her	Rend # points de vie {target}
+Restores # morale {target}	Відновлює # од. бойового духу {target}	Obnovuje # bodů morálky {target}	Stellt # Moral {target} wieder her	Rend # points de moral {target}
+Reduces morale by # {target}	Знижує бойовий дух на # {target}	Snižuje morálku o # {target}	Senkt die Moral {target} um #	Réduit le moral de # {target}
+Reduces {resist} by #%	Зменшує {resist} на #%	Snižuje {resist} o # %	Verringert {resist} um # %	Réduit {resist} de # %
+Increases {resist} by #%	Збільшує {resist} на #%	Zvyšuje {resist} o # %	Erhöht {resist} um # %	Augmente {resist} de # %
+Duration # s	Тривалість: # с	Trvání: # s	Dauer: # s	Durée : # s
+Radius: # m	Радіус: # м	Poloměr: # m	Radius: # m	Rayon : # m
+Steals # gold from the target	Викрадає # од. золота в цілі	Ukradne cíli # jednotek zlata	Stiehlt dem Ziel # Gold	Vole # unités d’or à la cible
+Attack #	Атака #	Útok #	Angriff #	Attaque #
+Defense #	Захист #	Obrana #	Verteidigung #	Défense #
+Speed #%	Швидкість #%	Rychlost # %	Geschwindigkeit # %	Vitesse # %
+Recharge time #%	Час відновлення #%	Doba obnovy # %	Abklingzeit # %	Temps de recharge # %
+Health #%	Здоров’я #%	Zdraví # %	Gesundheit # %	Points de vie # %
+Morale #	Бойовий дух #	Morálka #	Moral #	Moral #
+Morale loss #%	Втрата бойового духу #%	Ztráta morálky # %	Moralverlust # %	Perte de moral # %
+Melee attack #	Атака в ближньому бою #	Útok zblízka #	Nahkampfangriff #	Attaque de mêlée #
+Ranged attack #	Далека атака #	Útok na dálku #	Fernkampfangriff #	Attaque à distance #
+Detection range #	Радіус виявлення #	Dosah odhalení #	Aufdeckungsradius #	Rayon de détection #
+Garrison recovery #%	Відновлення гарнізону #%	Obnova posádky # %	Erholung der Garnison # %	Rétablissement de la garnison # %
+Paralyzes: prevents movement and attacks	Паралізує ціль, позбавляючи її змоги рухатися й атакувати	Paralyzuje cíl a zabrání mu v pohybu i útoku	Lähmt das Ziel und verhindert Bewegung sowie Angriffe	Paralyse la cible et l’empêche de se déplacer ou d’attaquer
+Immobilizes soldiers	Знерухомлює бійців	Znehybňuje bojovníky	Macht Kämpfer bewegungsunfähig	Immobilise les combattants
+May retaliate with a spell when hit	Може відповісти закляттям на влучання	Může na zásah odpovědět kouzlem	Kann auf einen Treffer mit einem Zauber reagieren	Peut riposter par un sort après avoir subi un coup
+Does not lose morale	Не втрачає бойового духу	Neztrácí morálku	Verliert keine Moral	Ne perd pas de moral
+Is considered supplied	Вважається забезпеченим постачанням	Považuje se za zásobovaný	Gilt als versorgt	Bénéficie du ravitaillement
+Reveals the minimap through fog of war	Відкриває мінімапу крізь туман війни	Odhaluje minimapu i v mlze války	Deckt die Minikarte trotz Kriegsnebel auf	Révèle la minicarte à travers le brouillard de guerre
+Automatically advances to the next upgrade	Автоматично поліпшується до наступного рівня	Automaticky se vylepšuje na další úroveň	Wird automatisch auf die nächste Stufe aufgewertet	Passe automatiquement au niveau supérieur
+Requires no upkeep	Не потребує утримання	Nevyžaduje údržbu	Verursacht keine Unterhaltskosten	Ne coûte aucun entretien
+Immunity: physical enchantments	Імунітет до фізичних чар	Imunita vůči fyzickým očarováním	Immun gegen physische Verzauberungen	Immunité aux enchantements physiques
+Immunity: magical enchantments	Імунітет до магічних чар	Imunita vůči magickým očarováním	Immun gegen magische Verzauberungen	Immunité aux enchantements magiques
+Immunity: all enchantments	Імунітет до всіх чар	Imunita vůči všem očarováním	Immun gegen alle Verzauberungen	Immunité à tous les enchantements
+Immunity: disease	Імунітет до хвороб	Imunita vůči nemocem	Immun gegen Krankheiten	Immunité aux maladies
+Immunity: poison	Імунітет до отрути	Imunita vůči jedům	Immun gegen Gift	Immunité au poison
+Immunity: burning effects	Імунітет до горіння	Imunita vůči účinkům hoření	Immun gegen Brandeffekte	Immunité aux effets de brûlure
+Normal attack: 	Звичайна атака: 	Běžný útok: 	Normaler Angriff: 	Attaque normale : 
+Bombardment: 	Бомбардування: 	Bombardování: 	Beschuss: 	Bombardement : 
+Against living, non-mechanical soldiers: 	Проти живих бійців, крім механізмів: 	Proti živým bojovníkům, vyjma strojů: 	Gegen lebende, nichtmechanische Kämpfer: 	Contre les combattants vivants non mécaniques : 
+Against all affected enemies: 	Проти всіх уражених ворогів: 	Proti všem zasaženým nepřátelům: 	Gegen alle getroffenen Feinde: 	Contre tous les ennemis touchés : 
+On a melee attack: 	Під час атаки в ближньому бою: 	Při útoku zblízka: 	Bei einem Nahkampfangriff: 	Lors d’une attaque de mêlée : 
+damage	шкоди	poškození	Schaden	points de dégâts
+magic damage	магічної шкоди	magického poškození	Magieschaden	points de dégâts magiques
+fire damage	вогняної шкоди	poškození ohněm	Feuerschaden	points de dégâts de feu
+siege damage	облогової шкоди	obléhacího poškození	Belagerungsschaden	points de dégâts de siège
+melee damage	шкоди в ближньому бою	poškození zblízka	Nahkampfschaden	points de dégâts de mêlée
+ranged damage	шкоди від стрільби	poškození na dálku	Fernkampfschaden	points de dégâts à distance
+khaldunite damage	халдунітової шкоди	khaldunitového poškození	Khaldunitschaden	points de dégâts de khaldunite
+resist damage	отримувану шкоду	utrpěné poškození	erlittenen Schaden	les dégâts subis
+resist magic damage	отримувану магічну шкоду	utrpěné magické poškození	erlittenen Magieschaden	les dégâts magiques subis
+resist fire damage	отримувану вогняну шкоду	utrpěné poškození ohněm	erlittenen Feuerschaden	les dégâts de feu subis
+resist siege damage	отримувану облогову шкоду	utrpěné obléhací poškození	erlittenen Belagerungsschaden	les dégâts de siège subis
+resist melee damage	отримувану шкоду в ближньому бою	utrpěné poškození zblízka	erlittenen Nahkampfschaden	les dégâts de mêlée subis
+resist ranged damage	отримувану шкоду від стрільби	utrpěné poškození na dálku	erlittenen Fernkampfschaden	les dégâts à distance subis
+resist khaldunite damage	отримувану халдунітову шкоду	utrpěné khaldunitové poškození	erlittenen Khaldunitschaden	les dégâts de khaldunite subis
+resist holy damage	отримувану святу шкоду	utrpěné svaté poškození	erlittenen heiligen Schaden	les dégâts sacrés subis
+resist unholy damage	отримувану нечестиву шкоду	utrpěné nesvaté poškození	erlittenen unheiligen Schaden	les dégâts impies subis
+against all affected enemies	усім ураженим ворогам	všem zasaženým nepřátelům	gegen alle getroffenen Feinde	à tous les ennemis touchés
+against affected enemy soldiers	ураженим ворожим бійцям	zasaženým nepřátelským bojovníkům	gegen getroffene feindliche Kämpfer	aux combattants ennemis touchés
+against buildings	спорудам	budovám	gegen Gebäude	aux bâtiments
+against walls	стінам	zdem	gegen Mauern	aux murs
+against the ability targets	цілям здібності	cílům schopnosti	gegen die Ziele der Fähigkeit	aux cibles de la capacité
+for allied targets	союзним цілям	spojeneckým cílům	bei verbündeten Zielen	aux cibles alliées
+to self	собі	sobě	bei sich selbst	au lanceur
+heals against walls	стінам	zdem	an Mauern	aux murs
+heals against the ability targets	цілям здібності	cílům schopnosti	bei den Zielen der Fähigkeit	aux cibles de la capacité
+morale against all affected enemies	в усіх уражених ворогів	všem zasaženým nepřátelům	aller getroffenen Feinde	chez tous les ennemis touchés
+morale against affected enemy soldiers	в уражених ворожих бійців	zasaženým nepřátelským bojovníkům	getroffener feindlicher Kämpfer	chez les combattants ennemis touchés
