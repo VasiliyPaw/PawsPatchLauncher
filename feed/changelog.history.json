@@ -1748,6 +1748,31 @@
   ],
   "beta": [
     {
+      "category": "patch",
+      "mods": [
+        "arcane-wars"
+      ],
+      "channel": "beta",
+      "version": "0.6.0-beta.8",
+      "publishedAt": "2026-12-06",
+      "title": {
+        "ru": "Paw’s Patch 0.6.0-beta.8 — Arcane Wars",
+        "en": "Paw’s Patch 0.6.0-beta.8 — Arcane Wars",
+        "uk": "Paw’s Patch 0.6.0-beta.8 — Arcane Wars",
+        "cs": "Paw’s Patch 0.6.0-beta.8 — Arcane Wars",
+        "de": "Paw’s Patch 0.6.0-beta.8 — Arcane Wars",
+        "fr": "Paw’s Patch 0.6.0-beta.8 — Arcane Wars"
+      },
+      "body": {
+        "ru": "- У святилищ после захвата видно, какой бонус они дают постройкам или бойцам.\n- Захваченные технологические здания показывают карточки доступных для найма бойцов. При наведении открывается подсказка, как в окне найма.\n- Обновлены подсказки зданий, бойцов и героев. Добавлены пояснения способностей и эффектов на всех шести языках лаунчера.\n- У катапульт, баллист и других осадных машин огонь появляется при 60% и усиливается при 30% здоровья. Он виден при разрушении и гаснет при ремонте.",
+        "en": "- Captured shrines show the bonus they grant to buildings or units.\n- Captured technology buildings show cards for the units you can recruit. Hover over a card for its recruitment tooltip.\n- Building, unit and hero tooltips now explain abilities and effects in all six launcher languages.\n- Catapults, ballistae and other siege engines catch fire at 60% health and burn more fiercely at 30%. The fire remains visible during destruction and goes out with repairs.",
+        "uk": "- Після захоплення святилища показують, який бонус вони дають спорудам або бійцям.\n- Захоплені технологічні споруди показують картки бійців, яких можна найняти. Наведення на картку відкриває підказку з вікна найму.\n- Підказки споруд, бійців і героїв тепер пояснюють здібності та ефекти всіма шістьма мовами лаунчера.\n- Катапульти, балісти й інші облогові машини загоряються при 60% здоров’я. При 30% вогонь посилюється, залишається під час руйнування та згасає після ремонту.",
+        "cs": "- Obsazené svatyně zobrazují bonus, který poskytují budovám nebo jednotkám.\n- Obsazené technologické budovy ukazují karty jednotek dostupných k náboru. Po najetí na kartu se zobrazí stejná nápověda jako při náboru.\n- Nápověda budov, jednotek a hrdinů vysvětluje schopnosti a účinky ve všech šesti jazycích launcheru.\n- Katapulty, balisty a další obléhací stroje vzplanou při 60 % zdraví a při 30 % hoří silněji. Oheň je vidět i při zničení a při opravě uhasne.",
+        "de": "- Eroberte Schreine zeigen ihren Bonus für Gebäude oder Einheiten an.\n- Eroberte Technologiegebäude zeigen Karten für die verfügbaren Einheiten. Beim Überfahren einer Karte erscheint derselbe Tooltip wie bei der Rekrutierung.\n- Die Tooltips für Gebäude, Einheiten und Helden erklären Fähigkeiten und Effekte in allen sechs Sprachen des Launchers.\n- Katapulte, Ballisten und andere Belagerungsmaschinen fangen bei 60 % Trefferpunkten Feuer. Bei 30 % werden die Flammen stärker. Sie bleiben bei der Zerstörung sichtbar und erlöschen bei der Reparatur.",
+        "fr": "- Une fois capturés, les sanctuaires affichent le bonus accordé aux bâtiments ou aux unités.\n- Les bâtiments technologiques capturés affichent les cartes des unités disponibles. Survolez une carte pour retrouver son infobulle de recrutement.\n- Les infobulles des bâtiments, des unités et des héros expliquent les capacités et les effets dans les six langues du lanceur.\n- Les catapultes, les balistes et les autres engins de siège prennent feu à 60 % de santé. Les flammes s’intensifient à 30 %, restent visibles pendant la destruction et s’éteignent lors des réparations."
+      }
+    },
+    {
       "category": "launcher",
       "version": "1.0.25",
       "publishedAt": "2026-12-01",
