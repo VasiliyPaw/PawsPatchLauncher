@@ -1753,6 +1753,31 @@
         "arcane-wars"
       ],
       "channel": "beta",
+      "version": "0.6.0-beta.8-launch.1",
+      "publishedAt": "2026-12-06",
+      "title": {
+        "ru": "Arcane Wars 0.6.0-beta.8",
+        "en": "Arcane Wars 0.6.0-beta.8",
+        "uk": "Arcane Wars 0.6.0-beta.8",
+        "cs": "Arcane Wars 0.6.0-beta.8",
+        "de": "Arcane Wars 0.6.0-beta.8",
+        "fr": "Arcane Wars 0.6.0-beta.8"
+      },
+      "body": {
+        "ru": "Исправлен запуск Arcane Wars после обновления до 0.6.0-beta.8. Лаунчер загрузит только небольшое исправление.",
+        "en": "Fixed Arcane Wars startup after updating to 0.6.0-beta.8. The launcher downloads only the small fix.",
+        "uk": "Виправлено запуск Arcane Wars після оновлення до 0.6.0-beta.8. Лаунчер завантажить лише невелике виправлення.",
+        "cs": "Opraveno spuštění Arcane Wars po aktualizaci na 0.6.0-beta.8. Launcher stáhne pouze malou opravu.",
+        "de": "Der Start von Arcane Wars nach dem Update auf 0.6.0-beta.8 wurde korrigiert. Der Launcher lädt nur die kleine Korrektur herunter.",
+        "fr": "Le lancement d’Arcane Wars après la mise à jour 0.6.0-beta.8 est corrigé. Le lanceur télécharge uniquement le petit correctif."
+      }
+    },
+    {
+      "category": "patch",
+      "mods": [
+        "arcane-wars"
+      ],
+      "channel": "beta",
       "version": "0.6.0-beta.8",
       "publishedAt": "2026-12-06",
       "title": {
