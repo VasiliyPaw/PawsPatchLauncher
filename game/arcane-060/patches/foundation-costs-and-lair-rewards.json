@@ -1,0 +1,201 @@
+{
+  "baseVersion": "0.6.0-beta.10",
+  "changes": [
+    {
+      "path": "data/buildings/haroun/haroun_aw_windriders_camp.tgi",
+      "kind": "foundation-upkeep",
+      "race": "haroun",
+      "originalSha256": "27C4C374AD0179769645D16FD0FA8F172A9E0519A71784F0AC7FBC12E88F850C",
+      "sha256": "A4E8C07B53462226CED3342A669150538171851CE4038C7DCD8985C4DA984C92",
+      "upgrade": false,
+      "before": 2,
+      "after": 0
+    },
+    {
+      "path": "data/buildings/haroun/haroun_aw_windriders_camp1.tgi",
+      "kind": "foundation-upkeep",
+      "race": "haroun",
+      "originalSha256": "D0DA528ABCA6341DE3567A230831D37B0BD6B5DA72ED5EE98CAF22C377B8D7F9",
+      "sha256": "3DFF6EC0A740178D07AAFE3E64E84D6A9EF44310B8201A70DC57CA42468C686F",
+      "upgrade": true,
+      "before": 2,
+      "after": 0
+    },
+    {
+      "path": "data/structures/drauga/drauga_aw_labor_camp.tgi",
+      "kind": "foundation-upkeep",
+      "race": "drauga",
+      "originalSha256": "A48603666F7A97E94A314C5BEC193F4193E5A9A90F3384B1220329BA068AF4CC",
+      "sha256": "E3E42125369A2D076CC584C92303684ADE26EDCCB8F0CF7F1A2BF47268E732B5",
+      "upgrade": false,
+      "before": 2,
+      "after": 0
+    },
+    {
+      "path": "data/structures/drauga/drauga_aw_marauder_camp.tgi",
+      "kind": "foundation-upkeep",
+      "race": "drauga",
+      "originalSha256": "37E4FB38E53CBC3DE8ADDA83FD43201D2C3467BFCE07E80D5027A069189F1FD9",
+      "sha256": "DC9FD7F1060B36F24F713DE0464BB625B3C2741101CC9E96FB80D6BE048BE123",
+      "upgrade": false,
+      "before": 2,
+      "after": 0
+    },
+    {
+      "path": "data/structures/gauri/gauri_aw_kingdom_mining_post.tgi",
+      "kind": "foundation-upkeep",
+      "race": "gauri",
+      "originalSha256": "4ABE231486903923E37A04FAA63A8F87AFAC3F62F39577F6E266BE3D30C5A7B3",
+      "sha256": "4960CE397DA06834737404D3D49FC7D7615E4583D43EC6A4D2A4958819134477",
+      "upgrade": false,
+      "before": 2,
+      "after": 0
+    },
+    {
+      "path": "data/structures/gauri/gauri_aw_kingdom_mining_town.tgi",
+      "kind": "foundation-upkeep",
+      "race": "gauri",
+      "originalSha256": "36EFCE9D750BFCDDEE02D3323EE598ACF5E5C9F6C9D19976B57593F54840D6BB",
+      "sha256": "B4DB9D430164CCF342FC55DF35C868BAB869B03F76906C833CDC93F432361291",
+      "upgrade": true,
+      "before": 2,
+      "after": 0
+    },
+    {
+      "path": "data/structures/gauri/gauri_aw_stonehold_fortress.tgi",
+      "kind": "foundation-upkeep",
+      "race": "gauri",
+      "originalSha256": "298CB246C554493FFF452A4DC505433300299D267828B99200EB50CA2E732821",
+      "sha256": "B8DEE798EFA28F1D0F4E2D1B968311FA9E939317963F15DFC74FAC5A59A5BA98",
+      "upgrade": false,
+      "before": 2,
+      "after": 0
+    },
+    {
+      "path": "data/structures/gauri/gauri_aw_stonehold_fortress_militia.tgi",
+      "kind": "foundation-upkeep",
+      "race": "gauri",
+      "originalSha256": "8C807BAFDB7AB9249F71EB6B067510835E4584EDCD7BB1C305CC98FBB6BE2426",
+      "sha256": "110A0FF744259A287532812B372142436D733942867C72CB28B8AF2DC9DB0C44",
+      "upgrade": true,
+      "before": 2,
+      "after": 0
+    },
+    {
+      "path": "data/structures/haroun/haroun_aw_garden_garden_of_gifts.tgi",
+      "kind": "foundation-upkeep",
+      "race": "haroun",
+      "originalSha256": "5BA94BC158E05408DFEDC8A2E7A884E3E8631CBDA894558E504642E54735303D",
+      "sha256": "8F278D1263DD4E64BEA3EFC8F7CECE0354C678C66077CDBBA460BD2C6AE6ABB0",
+      "upgrade": false,
+      "before": 2,
+      "after": 0
+    },
+    {
+      "path": "data/structures/human/human_aw_border_keep.tgi",
+      "kind": "foundation-upkeep",
+      "race": "human",
+      "originalSha256": "BB444F37CE3A829A71D0173D9FFBF6986FBC562BD43E4EF52A35EAF6A5CA6DE3",
+      "sha256": "6E876AE83E867ABCA68FC9B5A1131F20B6C85B57F0291D84C82A07DD4701E6C5",
+      "upgrade": false,
+      "before": 2,
+      "after": 0
+    },
+    {
+      "path": "data/structures/human/human_aw_border_keep2.tgi",
+      "kind": "foundation-upkeep",
+      "race": "human",
+      "originalSha256": "C668A258B79E5A7E4444C1331F8603524814B4C87550B510EF49BB7CE1AFF03B",
+      "sha256": "EEC0531CC464F40E31147D0314E0233CFBDCFD75F6C0B9FE25CC87E82C4E142D",
+      "upgrade": true,
+      "before": 2,
+      "after": 0
+    },
+    {
+      "path": "data/structures/human/human_aw_merchant_guild_post.tgi",
+      "kind": "foundation-upkeep",
+      "race": "human",
+      "originalSha256": "A371902F0C7DA2A65479810A696865DD59321918195D873B4B768E91D65AC74E",
+      "sha256": "6E07B4B44209FDA97AF5CBE1F0E399C083A0D32D9C070E25294715CD9CEA8530",
+      "upgrade": false,
+      "before": 2,
+      "after": 0
+    },
+    {
+      "path": "data/structures/shadow/shadow_aw_slavery_ground.tgi",
+      "kind": "foundation-upkeep",
+      "race": "shadow",
+      "originalSha256": "7977FAFDF973B51499AF52AD8C8759F637D7460628627BB04C7117EF181C4C07",
+      "sha256": "BBF1502DBEE073D8AD244BE4A328668729AE2D4270E9A9E43D6B3250D67D7D01",
+      "upgrade": false,
+      "before": 2,
+      "after": 0
+    },
+    {
+      "path": "data/structures/undead/undead_aw_graveyard_center.tgi",
+      "kind": "foundation-upkeep",
+      "race": "undead",
+      "originalSha256": "D826DB0E51F935DE28DF56CDDA188983A1C111233E48163E9F2D24FBD0958731",
+      "sha256": "FF4711E74AFF346FE72985915D526A7338630DB777D13B6C40E3C8EFE864A82F",
+      "upgrade": false,
+      "before": 2,
+      "after": 0
+    },
+    {
+      "path": "data/buildings/lairsmonster/aw_direwolf_den.tgi",
+      "kind": "lair-reward",
+      "originalSha256": "D8EC3D688E4044EEBF6789985B4AAC90ADBE08EB8863A470D1BF373777D72B9A",
+      "sha256": "D69E253617D7A6E53C3A3D3016200C30C93695A64E74ED3E4D6B8842703561AF",
+      "before": [
+        60,
+        90
+      ],
+      "after": [
+        100,
+        130
+      ]
+    },
+    {
+      "path": "data/buildings/lairsmonster/dark_rift.tgi",
+      "kind": "lair-reward",
+      "originalSha256": "3A694F74BF7B82ECC812800C79EF9FAC6A4CA128B2F5E265ADE93930C569E86B",
+      "sha256": "3041FE9593A9C5D9A3F17F4AFA85C1BF7BBC7F4C4EAF7A4DBD8F25DC1CB3BC76",
+      "before": [
+        150,
+        300
+      ],
+      "after": [
+        250,
+        300
+      ]
+    },
+    {
+      "path": "data/buildings/lairsmonster/aw_wyvern_nest.tgi",
+      "kind": "lair-reward",
+      "originalSha256": "010307E8FAE6D1D0620353C79B177A0EDB042AE4D263D38231C99FE10E9EF79E",
+      "sha256": "797A5789145B6E29764CAAD82403E8CEEAFF873E70F0C5CE5F993BCD21C9409C",
+      "before": [
+        150,
+        300
+      ],
+      "after": [
+        150,
+        250
+      ]
+    },
+    {
+      "path": "data/buildings/lairsmonster/aw_branch_thing_dwelling.tgi",
+      "kind": "lair-reward",
+      "originalSha256": "6B2A0397935F8BF4FCB107004967C46975305A58740F3AD5BB54043B7AF3D655",
+      "sha256": "2271973B2D8A0582C4EAA9E8CDB0921A2B22B683EC024F71C677ED7C914ABD6A",
+      "before": [
+        150,
+        300
+      ],
+      "after": [
+        200,
+        300
+      ]
+    }
+  ]
+}
