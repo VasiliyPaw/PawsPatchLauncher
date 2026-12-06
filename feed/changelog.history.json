@@ -1753,6 +1753,31 @@
         "arcane-wars"
       ],
       "channel": "beta",
+      "version": "0.6.0-beta.10",
+      "publishedAt": "2026-12-06",
+      "title": {
+        "ru": "Paw’s Patch 0.6.0-beta.10 — Arcane Wars",
+        "en": "Paw’s Patch 0.6.0-beta.10 — Arcane Wars",
+        "uk": "Paw’s Patch 0.6.0-beta.10 — Arcane Wars",
+        "cs": "Paw’s Patch 0.6.0-beta.10 — Arcane Wars",
+        "de": "Paw’s Patch 0.6.0-beta.10 — Arcane Wars",
+        "fr": "Paw’s Patch 0.6.0-beta.10 — Arcane Wars"
+      },
+      "body": {
+        "ru": "- Скорость снабжения Багровой катапульты приведена к уровню других катапульт.\n- Роты точнее обходят непроходимый край при съезде с моста по приказам движения и атаки.\n- Боты больше не создают ложные мосты на суше. Такие объекты удаляются при загрузке партии.\n- В лобби доступна палитра из 23 различимых цветов из Kohan Reborn.",
+        "en": "- Crimson Catapult resupply now matches other catapults.\n- Companies take better routes around blocked edges when leaving bridges on move and attack orders.\n- AI no longer places false bridges on dry land. Invalid bridges are removed when loading a game.\n- The lobby uses the 23 distinct player colors from Kohan Reborn.",
+        "uk": "- Швидкість постачання Багряної катапульти зрівняно з іншими катапультами.\n- Роти краще оминають непрохідні краї біля виїзду з мосту за наказом руху чи атаки.\n- Боти більше не ставлять хибні мости на суші. Такі об’єкти прибираються під час завантаження гри.\n- У лобі використано 23 виразні кольори гравців із Kohan Reborn.",
+        "cs": "- Rychlost zásobování Karmínového katapultu odpovídá ostatním katapultům.\n- Roty při pohybu i útoku lépe objíždějí neprůchodné okraje na konci mostu.\n- Počítačoví hráči už nestaví falešné mosty na souši. Při načtení hry se tyto objekty odstraní.\n- V lobby je 23 snadno rozlišitelných barev hráčů z Kohan Reborn.",
+        "de": "- Das Nachschubtempo des Purpur-Katapults entspricht jetzt dem anderer Katapulte.\n- Kompanien umgehen blockierte Brückenränder beim Verlassen der Brücke mit Bewegungs- oder Angriffsbefehl zuverlässiger.\n- Die KI setzt keine falschen Brücken mehr auf trockenem Land. Solche Objekte werden beim Laden entfernt.\n- Die Lobby verwendet 23 gut unterscheidbare Spielerfarben aus Kohan Reborn.",
+        "fr": "- Le ravitaillement de la catapulte écarlate est aligné sur celui des autres catapultes.\n- Les compagnies évitent mieux les bords infranchissables en quittant un pont lors d’un déplacement ou d’une attaque.\n- L’IA ne place plus de faux ponts sur la terre ferme. Ces objets sont retirés au chargement d’une partie.\n- Le salon utilise les 23 couleurs distinctes de Kohan Reborn."
+      }
+    },
+    {
+      "category": "patch",
+      "mods": [
+        "arcane-wars"
+      ],
+      "channel": "beta",
       "version": "0.6.0-beta.9",
       "publishedAt": "2026-12-06",
       "title": {

@@ -1,7 +1,15 @@
 {
   "schemaVersion": 1,
-  "version": "0.6.0-beta.9",
+  "version": "0.6.0-beta.10",
   "entries": [
+    {
+      "id": "arcane-060-beta10",
+      "category": "always",
+      "titleRu": "Мосты, снабжение и цвета",
+      "titleEn": "Bridges, resupply and colors",
+      "bodyRu": "- Скорость снабжения Багровой катапульты приведена к уровню других катапульт.\n- Роты точнее обходят непроходимый край при съезде с моста по приказам движения и атаки.\n- Боты больше не создают ложные мосты на суше. Такие объекты удаляются при загрузке партии.\n- В лобби доступна палитра из 23 различимых цветов из Kohan Reborn.",
+      "bodyEn": "- Crimson Catapult resupply now matches other catapults.\n- Companies take better routes around blocked edges when leaving bridges on move and attack orders.\n- AI no longer places false bridges on dry land. Invalid bridges are removed when loading a game.\n- The lobby uses the 23 distinct player colors from Kohan Reborn."
+    },
     {
       "id": "arcane-tooltips-060-beta9",
       "category": "always",
