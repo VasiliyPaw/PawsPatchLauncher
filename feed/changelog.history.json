@@ -1753,6 +1753,31 @@
         "arcane-wars"
       ],
       "channel": "beta",
+      "version": "0.6.0-beta.9",
+      "publishedAt": "2026-12-06",
+      "title": {
+        "ru": "Paw’s Patch 0.6.0-beta.9 — Arcane Wars",
+        "en": "Paw’s Patch 0.6.0-beta.9 — Arcane Wars",
+        "uk": "Paw’s Patch 0.6.0-beta.9 — Arcane Wars",
+        "cs": "Paw’s Patch 0.6.0-beta.9 — Arcane Wars",
+        "de": "Paw’s Patch 0.6.0-beta.9 — Arcane Wars",
+        "fr": "Paw’s Patch 0.6.0-beta.9 — Arcane Wars"
+      },
+      "body": {
+        "ru": "- Исправлен вылет при обработке подсказок с недоступным шрифтом. Игра подставляет штатный шрифт, сохраняя оформление.\n- Мосты Теней полупрозрачны при строительстве. После завершения возвращается обычный вид.\n- Роты сохраняют приказ атаки через мост после загрузки партии.\n- Боты активнее ищут переправы и строят мосты по обычной цене.",
+        "en": "- Fixed a crash when a tooltip font is unavailable. The game uses a built-in font and keeps the tooltip layout.\n- Shadow bridges are translucent during construction and return to their usual appearance when finished.\n- Companies keep their attack orders across bridges after loading a game.\n- AI engineers search for crossings more actively and build bridges at the normal price.",
+        "uk": "- Виправлено виліт під час обробки підказок із недоступним шрифтом. Гра підставляє штатний шрифт і зберігає оформлення.\n- Мости Тіней напівпрозорі під час будівництва. Після завершення повертається звичайний вигляд.\n- Роти зберігають наказ атаки через міст після завантаження гри.\n- Боти активніше шукають переправи й будують мости за звичайною ціною.",
+        "cs": "- Opravena chyba, při které hra spadla kvůli nedostupnému písmu nápovědy. Hra použije vlastní náhradní písmo a zachová rozvržení.\n- Mosty Stínů jsou při stavbě průsvitné. Po dokončení se vrátí jejich běžný vzhled.\n- Roty si po načtení hry zachovají rozkaz k útoku přes most.\n- Počítačoví hráči častěji hledají místa k překročení řeky a staví mosty za běžnou cenu.",
+        "de": "- Ein Absturz bei fehlender Tooltip-Schrift wurde behoben. Das Spiel verwendet eine integrierte Ersatzschrift und behält das Layout bei.\n- Schattenbrücken sind während des Baus durchscheinend und sehen nach der Fertigstellung wieder wie gewohnt aus.\n- Kompanien behalten nach dem Laden eines Spiels ihren Angriffsbefehl über eine Brücke.\n- Die KI sucht aktiver nach Flussübergängen und baut Brücken zum normalen Preis.",
+        "fr": "- Correction d’un plantage lorsqu’une police d’infobulle est indisponible. Le jeu utilise une police intégrée et conserve la mise en page.\n- Les ponts des Ombres sont translucides pendant leur construction et reprennent leur aspect habituel une fois terminés.\n- Les compagnies conservent leur ordre d’attaque par le pont après le chargement d’une partie.\n- Les joueurs contrôlés par l’IA cherchent plus activement des points de passage et construisent des ponts au coût habituel."
+      }
+    },
+    {
+      "category": "patch",
+      "mods": [
+        "arcane-wars"
+      ],
+      "channel": "beta",
       "version": "0.6.0-beta.8-bridges.1",
       "publishedAt": "2026-12-06",
       "title": {

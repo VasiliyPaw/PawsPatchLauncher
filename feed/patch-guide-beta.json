@@ -1,7 +1,15 @@
 {
   "schemaVersion": 1,
-  "version": "0.6.0-beta.8",
+  "version": "0.6.0-beta.9",
   "entries": [
+    {
+      "id": "arcane-tooltips-060-beta9",
+      "category": "always",
+      "titleRu": "Подсказки и мосты",
+      "titleEn": "Tooltips and bridges",
+      "bodyRu": "- Исправлен вылет при обработке подсказок с недоступным шрифтом. Игра подставляет штатный шрифт, сохраняя оформление.\n- Мосты Теней полупрозрачны при строительстве. После завершения возвращается обычный вид.\n- Роты сохраняют приказ атаки через мост после загрузки партии.\n- Боты активнее ищут переправы и строят мосты по обычной цене.",
+      "bodyEn": "- Fixed a crash when a tooltip font is unavailable. The game uses a built-in font and keeps the tooltip layout.\n- Shadow bridges are translucent during construction and return to their usual appearance when finished.\n- Companies keep their attack orders across bridges after loading a game.\n- AI engineers search for crossings more actively and build bridges at the normal price."
+    },
     {
       "id": "bridge-water-20261126",
       "category": "always",
