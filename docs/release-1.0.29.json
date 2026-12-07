@@ -1,0 +1,21 @@
+{
+  "category": "launcher",
+  "version": "1.0.29",
+  "publishedAt": "2026-12-07",
+  "title": {
+    "ru": "Paw’s Launcher 1.0.29",
+    "en": "Paw’s Launcher 1.0.29",
+    "uk": "Paw’s Launcher 1.0.29",
+    "cs": "Paw’s Launcher 1.0.29",
+    "de": "Paw’s Launcher 1.0.29",
+    "fr": "Paw’s Launcher 1.0.29"
+  },
+  "body": {
+    "ru": "- Обновлены игровые настройки в профилях и при обмене конфигурациями.\n- Убраны устаревшие пункты и исправлен импорт настроек.\n- Исправлено сравнение настроек разных модов.",
+    "en": "- Updated gameplay settings in player profiles and configuration sharing.\n- Removed outdated options and fixed settings imports.\n- Fixed settings comparisons between different mods.",
+    "uk": "- Оновлено ігрові налаштування у профілях і під час обміну конфігураціями.\n- Прибрано застарілі пункти та виправлено імпорт налаштувань.\n- Виправлено порівняння налаштувань різних модів.",
+    "cs": "- Aktualizována herní nastavení v profilech hráčů a při sdílení konfigurací.\n- Odstraněny zastaralé volby a opraven import nastavení.\n- Opraveno porovnávání nastavení různých modů.",
+    "de": "- Spieleinstellungen in Spielerprofilen und beim Teilen von Konfigurationen wurden aktualisiert.\n- Veraltete Optionen wurden entfernt und der Import von Einstellungen korrigiert.\n- Der Vergleich von Einstellungen verschiedener Mods wurde korrigiert.",
+    "fr": "- Mise à jour des paramètres de jeu dans les profils et le partage de configurations.\n- Suppression des options obsolètes et correction de l’import des paramètres.\n- Correction de la comparaison des paramètres de différents mods."
+  }
+}
