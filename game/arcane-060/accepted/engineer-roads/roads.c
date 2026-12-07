@@ -23,6 +23,9 @@ typedef struct {U id,kingdom,lastCell,moved;float x,y,lastWork,lastMove; U count
 typedef struct {U id;float x0,x1,y0,y1,level;U opened,originalCount,originalPoints[256],originalVariants[256];float ux,uy,half;} BridgeSpan;
 #include "../engineer-bridges/ai_types.h"
 #endif
+#ifdef PAWS_BRIDGE_MULTIPLAYER
+#include "../engineer-bridges/fog_vote_types.h"
+#endif
 typedef struct {
  U image,call,language,world,tick,completed,painted,rejected;
  U read,write,requests[QUEUE],button,label,uiStatus,uiId,vt[54];
@@ -52,6 +55,8 @@ typedef struct {
  BridgeAI ai;
 #ifdef PAWS_BRIDGE_MULTIPLAYER
  U netWorld,netJobs[JOBS],netSent,netReceived,netRejected,netCancelled,netRestored;
+ FogVote fogVote;
+ FogVoteView fogVoteView;
 #endif
 #endif
 } Roads;
@@ -186,6 +191,9 @@ static void clear(Roads*d){U i;for(i=0;i<JOBS;i++)d->jobs[i].id=0;d->armed=d->dr
 EXPORT void roads_tick(Roads*d,U world){U i,a,u;float now,dt;int dirty=0;d->tick++;
 #ifdef PAWS_INSTALLED_RIVERS
  current=d;d->gameInterface=game_interface(d);
+#endif
+#ifdef PAWS_BRIDGE_MULTIPLAYER
+ fog_vote_tick(d,allowed(d)?world:0);
 #endif
  if(!world||!allowed(d)){clear(d);d->world=0;return;}now=F(world,0xe8);if(!finite(now))return;
  dt=d->world==world&&now>=d->lastTime?now-d->lastTime:0;

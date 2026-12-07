@@ -44,6 +44,12 @@ internal sealed class CityPlanner
         internal Candidate Candidate;
         internal string Reason;
     }
+    private struct Score
+    {
+        internal Candidate Candidate;
+        internal bool Market;
+        internal double Gain, Relief;
+    }
     private readonly Random random;
     private readonly List<uint> queue = new List<uint>();
     private readonly Dictionary<uint, float> backoff = new Dictionary<uint, float>();
@@ -137,69 +143,91 @@ internal sealed class CityPlanner
             && !InProgress(s,c) && policy.Allows(c)).ToArray();
         // Filter irreversible market branches BEFORE affordability. A cheaper
         // weaker branch must not replace the best one while saving for it.
-        Candidate[] eligible = available.Where(c => BestMarketBranch(c, available)
-            && Protects(c, s.Income, projected, policy)
-            && (!IsMarket(c) || NetGoldGain(c, goals, s.ShortageCost) > .0001)).ToArray();
+        var bestMarketGold = new Dictionary<ulong, float>();
+        foreach (Candidate c in available)
+        {
+            if (c.Kind != 21 || !IsMarket(c)) continue;
+            ulong key = ((ulong)c.City << 32) | c.Actor;
+            float best;
+            if (!bestMarketGold.TryGetValue(key, out best) || c.Delta[0] > best)
+                bestMarketGold[key] = c.Delta[0];
+        }
+        var eligible = new List<Score>(available.Length);
+        foreach (Candidate c in available)
+        {
+            bool market = IsMarket(c);
+            if (market && c.Kind == 21 && (c.Delta[0] <= 0 || c.Delta[0] < bestMarketGold[((ulong)c.City << 32) | c.Actor])) continue;
+            if (!Protects(c, s.Income, projected, policy)) continue;
+            double net = NetGoldGain(c, goals, s.ShortageCost);
+            if (market && net <= .0001) continue;
+            eligible.Add(new Score { Candidate = c, Market = market, Gain = net, Relief = Relief(c, goals, policy) });
+        }
         // Lack of cash is temporary, not an unavailable development path.
         // Rank every legal action first; cheaper lower priorities must not
         // consume the savings needed for a center, resource target or market.
         // Resource targets precede ordinary gold development. Only a market
         // may replace the selected resource action when its net return wins.
         // All accepted construction is included in goals at every stage.
-        double gain = eligible.Length == 0 ? 0 : eligible.Max(c => NetGoldGain(c, goals, s.ShortageCost));
-        Candidate[] resources = eligible.Where(c => !IsMarket(c) && Relief(c, goals, policy) > .0001).ToArray();
-        Candidate[] priority;
-        var finalCenters=eligible.Where(c=>c.Kind==21 && c.IsCityCenter && c.IsFinalCityUpgrade).ToArray();
-        if(finalCenters.Length>0) { priority=finalCenters; Explanation="final_city_upgrade"; }
+        double gain = eligible.Count == 0 ? 0 : eligible.Max(c => c.Gain);
+        Score[] resources = eligible.Where(c => !c.Market && c.Relief > .0001).ToArray();
+        IEnumerable<Score> ranked;
+        var finalCenters = eligible.Where(c => c.Candidate.Kind == 21 && c.Candidate.IsCityCenter && c.Candidate.IsFinalCityUpgrade).ToArray();
+        if (finalCenters.Length > 0) { ranked = finalCenters; Explanation = "final_city_upgrade"; }
         else if (resources.Length > 0)
         {
-            double relief = resources.Max(c => Relief(c, goals, policy));
-            priority = resources.Where(c => Relief(c, goals, policy) >= relief - .0001).ToArray();
-            double resourceGain = priority.Max(c => NetGoldGain(c, goals, s.ShortageCost));
-            priority = priority.Where(c => NetGoldGain(c, goals, s.ShortageCost) >= resourceGain - .0001).ToArray();
+            double relief = resources.Max(c => c.Relief);
+            Score[] leading = resources.Where(c => c.Relief >= relief - .0001).ToArray();
+            double resourceGain = leading.Max(c => c.Gain);
+            ranked = leading.Where(c => c.Gain >= resourceGain - .0001);
             Explanation = "resources";
-            Candidate[] markets = eligible.Where(IsMarket).ToArray();
-            double marketGain = markets.Length == 0 ? 0 : markets.Max(c => NetGoldGain(c, goals, s.ShortageCost));
+            Score[] markets = eligible.Where(c => c.Market).ToArray();
+            double marketGain = markets.Length == 0 ? 0 : markets.Max(c => c.Gain);
             // Equal returns keep resource progress. No other gold building is
             // allowed into this comparison, even if it earns more than either.
             if (marketGain > .0001 && marketGain > resourceGain + .0001)
             {
-                priority = markets.Where(c => NetGoldGain(c, goals, s.ShortageCost) >= marketGain - .0001).ToArray();
+                ranked = markets.Where(c => c.Gain >= marketGain - .0001);
                 Explanation = "market_over_resources";
             }
         }
         else if (gain > .0001)
         {
-            priority = eligible.Where(c => NetGoldGain(c, goals, s.ShortageCost) >= gain - .0001).ToArray();
+            Score[] leading = eligible.Where(c => c.Gain >= gain - .0001).ToArray();
             // Equal economic returns may still move income towards the targets.
-            double tieRelief = priority.Max(c => Relief(c, goals, policy));
-            priority = priority.Where(c => Relief(c, goals, policy) >= tieRelief - .0001).ToArray();
+            double tieRelief = leading.Max(c => c.Relief);
+            ranked = leading.Where(c => c.Relief >= tieRelief - .0001);
             Explanation = "net_gold";
         }
         else
         {
-            float gold = eligible.Length == 0 ? 0 : eligible.Max(c => c.Delta[0]);
-            if (gold > .0001f) { priority = eligible.Where(c => c.Delta[0] >= gold - .0001f).ToArray(); Explanation = "gold"; }
+            float gold = eligible.Count == 0 ? 0 : eligible.Max(c => c.Candidate.Delta[0]);
+            if (gold > .0001f) { ranked = eligible.Where(c => c.Candidate.Delta[0] >= gold - .0001f); Explanation = "gold"; }
             else
             {
-                double best=eligible.Length==0?0:eligible.Max(c=>GoldPreparation(c,available,goals,goals,policy));
-                priority=best>.0001?eligible.Where(c=>GoldPreparation(c,available,goals,goals,policy)>=best-.0001).ToArray():new Candidate[0];
-                Explanation="prepare_gold";
-                if(priority.Length==0)
+                Candidate[] blockedGold = available.Where(c => c.Delta[0] > .0001f && !Protects(c, goals, goals, policy)).ToArray();
+                double[] preparation = blockedGold.Length == 0 ? new double[0] : eligible.Select(c => GoldPreparation(c.Candidate, blockedGold, goals, policy)).ToArray();
+                double best = preparation.Length == 0 ? 0 : preparation.Max();
+                if (best > .0001)
+                {
+                    ranked = eligible.Where((c,i) => preparation[i] >= best - .0001);
+                    Explanation = "prepare_gold";
+                }
+                else
                 {
                     // The engine still validates each order. This includes
                     // non-economic buildings, centers and surplus mine upgrades.
                     // Unreachable income targets must not freeze development.
                     // Forecasts, exclusions and protection were already
                     // checked; queued work is never scheduled twice.
-                    priority=eligible;
-                    Explanation="random";
+                    ranked = eligible;
+                    Explanation = "random";
                 }
             }
         }
         // Equally useful actions in this selected priority may start in another
         // city now. Otherwise retain a waiting intention from this priority and
         // save for it. Fresh snapshots still invalidate changed/fulfilled goals.
+        Candidate[] priority = ranked.Select(c => c.Candidate).ToArray();
         Candidate[] affordable = priority.Where(c => (double)s.Gold >= (double)s.Reserve + c.Cost).ToArray();
         if (affordable.Length > 0) priority = affordable;
         for (int visited = 0; visited < queue.Count; visited++)
@@ -241,13 +269,6 @@ internal sealed class CityPlanner
         return c!=null && ((c.Family??"").EndsWith("_market",StringComparison.Ordinal)
             || (c.Target??"").EndsWith("_market",StringComparison.Ordinal));
     }
-    internal static bool BestMarketBranch(Candidate c, Candidate[] available)
-    {
-        if (c.Kind != 21 || !IsMarket(c)) return true;
-        return c.Delta[0] > 0 && !available.Any(other => other.Kind == 21
-            && other.City == c.City && other.Actor == c.Actor && IsMarket(other)
-            && other.Delta[0] > c.Delta[0]);
-    }
     internal static double NetGoldGain(Candidate c, float[] income, float[] shortageCost)
     {
         double gain = c.Delta[0];
@@ -259,19 +280,19 @@ internal sealed class CityPlanner
         }
         return gain;
     }
-    private static double GoldPreparation(Candidate provider,Candidate[] available,float[] current,float[] forecast,CityPolicy policy)
+    private static double GoldPreparation(Candidate provider,Candidate[] blockedGold,float[] current,CityPolicy policy)
     {
         if(provider.Kind!=21 || provider.IsCityCenter) return 0;
         double best=0;
-        foreach(var gold in available)
+        foreach(var gold in blockedGold)
         {
-            if(gold.Delta[0]<=.0001f || gold.Actor==provider.Actor || Protects(gold,current,forecast,policy)) continue;
+            if(gold.Actor==provider.Actor) continue;
             // Avoid spending a branch for an economically losing exchange.
             if(gold.Delta[0]+provider.Delta[0]<=.0001f) continue;
             double before=0,after=0;
             for(int i=1;i<Math.Min(5,current.Length);i++)
             {
-                float income=Math.Min(current[i],forecast[i]);
+                float income=current[i];
                 before+=Math.Max(0,policy.Floor(i)-(income+gold.Delta[i]));
                 after+=Math.Max(0,policy.Floor(i)-(income+provider.Delta[i]+gold.Delta[i]));
             }

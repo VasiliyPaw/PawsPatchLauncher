@@ -240,7 +240,9 @@ internal static partial class PawAssistantRuntime
         uint serial = BitConverter.ToUInt32(snapshot, 0);
         uint cities = BitConverter.ToUInt32(snapshot, 0x1c), candidates = BitConverter.ToUInt32(snapshot, 0x20);
         uint workCount = BitConverter.ToUInt32(snapshot, 0x2c);
-        if ((serial & 1) == 0 && BitConverter.ToUInt32(snapshot, 0x28) == 1 && cities <= 256 && candidates <= 512 && workCount <= 512)
+        // The native publisher keeps this snapshot until the next sample. The UI
+        // and settings above still run every poll, but the records are read once.
+        if (serial != lastSnapshotSerial && (serial & 1) == 0 && BitConverter.ToUInt32(snapshot, 0x28) == 1 && cities <= 256 && candidates <= 512 && workCount <= 512)
         {
             byte[] records = memory.Read(state + 0x8000, (int)candidates * 128);
             byte[] cityRecords = memory.Read(state + 0x19000, (int)cities * 8);
@@ -265,12 +267,9 @@ internal static partial class PawAssistantRuntime
                             + " cost=" + BitConverter.ToSingle(records, o + 16) + " delta=" + string.Join(",", Enumerable.Range(0, (int)BitConverter.ToUInt32(snapshot, 0x18)).Select(r => BitConverter.ToSingle(records, o + 20 + r * 4).ToString()).ToArray()));
                     }
                 }
-                if (serial != lastSnapshotSerial)
-                {
-                    lastSnapshotSerial = serial;
-                    if (militiaValid) PlanMilitia(snapshot,cityRecords,militia);
-                    Plan(snapshot, ui, records, cityRecords, construction, forecast);
-                }
+                lastSnapshotSerial = serial;
+                if (militiaValid) PlanMilitia(snapshot,cityRecords,militia);
+                Plan(snapshot, ui, records, cityRecords, construction, forecast);
             }
         }
         // An explicitly requested local QA mode tests only presentation, not a

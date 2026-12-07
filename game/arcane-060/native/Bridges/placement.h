@@ -68,26 +68,47 @@ EXPORT U FAST bridge_work_range(U ai,U unused,U target){Roads*d=current;U n,axis
  }return d?m1(d,0x275a71,ai,target):0;
 }
 static int bridge_wet(Roads*d,int x,int y){return bridge_channel(d,x,y); }
+/* A placement probe can visit one cell from several rays and nearby centers.
+ * Cache only within that read-only search. Terrain edits, completed bridges,
+ * and a new preview or AI decision always start a fresh query. */
+#define BRIDGE_PROBE_REACH (3+20)
+#define BRIDGE_PROBE_SIDE (2*BRIDGE_PROBE_REACH+1)
+#define BRIDGE_PROBE_WORDS (BRIDGE_PROBE_SIDE*2)
+typedef struct {int left,top;U known[BRIDGE_PROBE_WORDS],water[BRIDGE_PROBE_WORDS];} BridgeProbe;
+static int bridge_probe_wet(Roads*d,BridgeProbe*probe,int x,int y){
+ U dx=(U)x-(U)probe->left,dy=(U)y-(U)probe->top,word,mask;
+ if(dx>=BRIDGE_PROBE_SIDE||dy>=BRIDGE_PROBE_SIDE)return bridge_wet(d,x,y);
+ word=dy*2+(dx>>5);mask=1u<<(dx&31);
+ if(!(probe->known[word]&mask)){
+  if(bridge_wet(d,x,y))probe->water[word]|=mask;
+  probe->known[word]|=mask;
+ }
+ return (probe->water[word]&mask)!=0;
+}
 /* Reject stale flagged ground before the angle search. Real channels have
  * higher dry banks in at least two directions. This keeps failed AI scans
  * bounded without assuming an absolute water level or native waterbody ID. */
-static int bridge_channel_shores(Roads*d,int x,int y){int direction,step,shores=0;float bed=bridge_height(d,x,y);
+static int bridge_channel_shores(Roads*d,BridgeProbe*probe,int x,int y){int direction,step,shores=0;float bed=bridge_height(d,x,y);
  if(!finite(bed))return 0;for(direction=0;direction<8;direction++){int dx=direction==0||direction==4||direction==7?1:direction==2||direction==5||direction==6?-1:0,dy=direction==1||direction==4||direction==5?1:direction==3||direction==6||direction==7?-1:0;
-  for(step=1;step<=20;step++){int xx=x+dx*step,yy=y+dy*step;U c=tile(d,xx,yy);if(!c)break;if(bridge_wet(d,xx,yy))continue;
+  for(step=1;step<=20;step++){int xx=x+dx*step,yy=y+dy*step;U c;
+   if(bridge_probe_wet(d,probe,xx,yy))continue;
+   c=tile(d,xx,yy);if(!c)break;
    if(!(P(c,0x20)&0x100)&&(P(c,0x20)&0x70)!=0x20&&bridge_height(d,xx,yy)>=bed+.35f)shores++;break;
   }if(shores>=2)return 1;
  }return 0;
 }
 /* Estimate the local river normal from wet-cell covariance, then test nearby
  * angles. Endpoints and the native model use exactly the same straight span. */
-static U bridge_auto(Roads*d,int mx,int my,U*points){int dx,dy,radius,best=0x7fffffff;U count=0;
+static U bridge_auto(Roads*d,int mx,int my,U*points){int dx,dy,radius,best=0x7fffffff;U count=0,i;BridgeProbe probe;
  if(!bridge_hm(d))return 0;
- for(radius=0;radius<=18;radius++)for(dy=-3;dy<=3;dy++)for(dx=-3;dx<=3;dx++){
+ probe.left=mx-BRIDGE_PROBE_REACH;probe.top=my-BRIDGE_PROBE_REACH;
+ for(i=0;i<BRIDGE_PROBE_WORDS;i++)probe.known[i]=probe.water[i]=0;
+ for(radius=0;radius<=18&&radius*128<best;radius++)for(dy=-3;dy<=3;dy++)for(dx=-3;dx<=3;dx++){
   int x=mx+dx,y=my+dy,xx,yy,k;float sx=0,sy=0,xxs=0,yys=0,xys=0,total=0,A,D,Bv,lambda,ux,uy,length;
   /* The score lower bound permits closest-first pruning without changing
    * the selected geometry, instead of repeating 49 costly angle searches. */
-  if(dx*dx+dy*dy!=radius||radius*128>=best||!bridge_wet(d,x,y)||!bridge_channel_shores(d,x,y))continue;
-  for(yy=-7;yy<=7;yy++)for(xx=-7;xx<=7;xx++)if(xx*xx+yy*yy<=49&&bridge_wet(d,x+xx,y+yy)){sx+=xx;sy+=yy;xxs+=xx*xx;yys+=yy*yy;xys+=xx*yy;total++;}
+  if(dx*dx+dy*dy!=radius||!bridge_probe_wet(d,&probe,x,y)||!bridge_channel_shores(d,&probe,x,y))continue;
+  for(yy=-7;yy<=7;yy++)for(xx=-7;xx<=7;xx++)if(xx*xx+yy*yy<=49&&bridge_probe_wet(d,&probe,x+xx,y+yy)){sx+=xx;sy+=yy;xxs+=xx*xx;yys+=yy*yy;xys+=xx*yy;total++;}
   A=xxs-sx*sx/total;D=yys-sy*sy/total;Bv=xys-sx*sy/total;
   lambda=(A+D-bg_sqrt((A-D)*(A-D)+4*Bv*Bv))*.5f;
   if(bg_abs(Bv)>.001f){ux=Bv;uy=lambda-A;}else{ux=A<D?1:0;uy=A<D?0:1;}
@@ -99,8 +120,8 @@ static U bridge_auto(Roads*d,int mx,int my,U*points){int dx,dy,radius,best=0x7ff
    if(k==5||k==6){c=.7071068f;s=k==5?.7071068f:-.7071068f;}
    vx=ux*c-uy*s;vy=ux*s+uy*c;
    if(k==7){vx=1;vy=0;}if(k==8){vx=0;vy=1;}if(k==9){vx=.7071068f;vy=.7071068f;}if(k==10){vx=.7071068f;vy=-.7071068f;}
-   for(step=1;step<=36;step++){left=step*.5f;if(!bridge_wet(d,bg_round(x-vx*left),bg_round(y-vy*left)))break;}if(step>36)continue;
-   for(step=1;step<=36;step++){right=step*.5f;if(!bridge_wet(d,bg_round(x+vx*right),bg_round(y+vy*right)))break;}if(step>36||left+right>18)continue;
+   for(step=1;step<=36;step++){left=step*.5f;if(!bridge_probe_wet(d,&probe,bg_round(x-vx*left),bg_round(y-vy*left)))break;}if(step>36)continue;
+   for(step=1;step<=36;step++){right=step*.5f;if(!bridge_probe_wet(d,&probe,bg_round(x+vx*right),bg_round(y+vy*right)))break;}if(step>36||left+right>18)continue;
    landing=2+2*bg_abs(vx*vy);
    n=bg_line(bg_round(x-vx*(left+landing)),bg_round(y-vy*(left+landing)),bg_round(x+vx*(right+landing)),bg_round(y+vy*(right+landing)),candidate);if(n<5)continue;
    g=bg_points(candidate,n);score=(dx*dx+dy*dy)*128+integer(g.half*4);
@@ -109,6 +130,9 @@ static U bridge_auto(Roads*d,int mx,int my,U*points){int dx,dy,radius,best=0x7ff
   }
  }return count;
 }
+#undef BRIDGE_PROBE_WORDS
+#undef BRIDGE_PROBE_SIDE
+#undef BRIDGE_PROBE_REACH
 EXPORT U bridge_auto_check(Roads*d,int x,int y,U*points){return bridge_auto(d,x,y,points);}
 EXPORT void FAST bridge_preview_tick(U self,U unused){Roads*d=current;U a,n,def;int x,y;float level[2];
  if(!d||!bridge_brush(d,self)){if(d)m0(d,0x11d95d,self);return;}
