@@ -1,7 +1,15 @@
 {
   "schemaVersion": 1,
-  "version": "0.6.0-beta.12",
+  "version": "0.6.0-beta.13",
   "entries": [
+    {
+      "id": "arcane-060-beta13",
+      "category": "always",
+      "titleRu": "Запуск без вступительных роликов",
+      "titleEn": "Startup without intro videos",
+      "bodyRu": "- Убраны вступительные видеоролики при запуске Arcane Wars.",
+      "bodyEn": "- Intro videos no longer play when starting Arcane Wars."
+    },
     {
       "id": "arcane-060-beta12",
       "category": "always",

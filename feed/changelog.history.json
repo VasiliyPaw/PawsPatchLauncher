@@ -1811,6 +1811,31 @@
   ],
   "beta": [
     {
+      "category": "patch",
+      "mods": [
+        "arcane-wars"
+      ],
+      "channel": "beta",
+      "version": "0.6.0-beta.13",
+      "publishedAt": "2026-12-07",
+      "title": {
+        "ru": "Paw’s Patch 0.6.0-beta.13 — Arcane Wars",
+        "en": "Paw’s Patch 0.6.0-beta.13 — Arcane Wars",
+        "uk": "Paw’s Patch 0.6.0-beta.13 — Arcane Wars",
+        "cs": "Paw’s Patch 0.6.0-beta.13 — Arcane Wars",
+        "de": "Paw’s Patch 0.6.0-beta.13 — Arcane Wars",
+        "fr": "Paw’s Patch 0.6.0-beta.13 — Arcane Wars"
+      },
+      "body": {
+        "ru": "- Убраны вступительные видеоролики при запуске Arcane Wars.",
+        "en": "- Intro videos no longer play when starting Arcane Wars.",
+        "uk": "- При запуску Arcane Wars вступні відеоролики більше не відтворюються.",
+        "cs": "- Při spuštění Arcane Wars se už nepřehrávají úvodní videa.",
+        "de": "- Beim Start von Arcane Wars werden die Intro-Videos übersprungen.",
+        "fr": "- Les vidéos d’introduction sont désormais ignorées au lancement d’Arcane Wars."
+      }
+    },
+    {
       "category": "launcher",
       "version": "1.0.29",
       "publishedAt": "2026-12-07",
