@@ -157,20 +157,21 @@ public partial class MainWindow
         }
         string Value(string value) => value switch { "MISSING" => T("Отсутствует", "Missing"), "NOT_LISTED" => T("Не указан", "Not listed"), "ERROR" => T("Ошибка проверки", "Verification error"), _ => value };
         string Kind(string kind) => kind switch { "file" => T("Файл", "File"), "module" => T("Компонент", "Component"), "integrity" => T("Проверка", "Integrity"), _ => T("Настройка", "Setting") };
-        string Name(string name) => name switch {
+        string Name(string name) => PawComponentPolicy.Enabled ? ConfigurationChanges.LocalizeName(name,_text.Language) : name switch {
             "Channel" => T("Канал", "Channel"), "Independent hostility" => T("Вражда независимых", name),
             "Roaming spawn" => T("Частота блуждающих рот", name), "New roaming companies" => T("Новые блуждающие роты", name),
             "Siege balance" => T("Баланс осадных машин", name), "Large maps" => T("Большие карты", name),
             "Russian localization" => T("Русская локализация", name), "Player colors" => T("Цвета игроков", name),
-            "Desync handling" => T("Обработка рассинхрона", name), "Disable Powers and Shards" => T("Отключение Powers и Shards", name), _ => name };
+            "Desync handling" => T("Обработка рассинхрона", name), "Disable Powers and Shards" => T("Отключение Powers и Shards", name), _ => UiLanguages.English(_text.Language,name) };
         string DisplayValue(MultiplayerDifference row, string value)
         {
             if (row.Kind != "setting") return Value(value);
-            if (row.Name == "Channel") return ChannelPresentation.Name(value, _text.Language);
+            if (PawComponentPolicy.Enabled) return ConfigurationChanges.LocalizeValue(value,_text.Language);
+            if (row.Name == "Channel" && value is "stable" or "beta") return ChannelPresentation.Name(value, _text.Language);
             if (value is "SP1" or "SP2" or "SP4") return value == "SP1" ? T("Стандартно", "Standard") : value == "SP2" ? "×2" : "×4";
             if (value is "OOS0" or "OOS1") return value == "OOS0" ? T("Остановить игру", "Stop game") : T("Продолжать", "Continue");
             if (value.Length == 3 && value[..2] is "IW" or "RM" or "SG" or "LM" or "RU" or "CL" or "PS") return value.EndsWith('1') ? T("Включено", "Enabled") : T("Выключено", "Disabled");
-            return value;
+            return UiLanguages.English(_text.Language,value);
         }
         var rows = _detailedComparison.Differences.Select(x => new { Kind = Kind(x.Kind), Name = Name(x.Name), Local = DisplayValue(x, x.Local), Peer = DisplayValue(x, x.Peer) }).ToList();
         table.ItemsSource = rows;

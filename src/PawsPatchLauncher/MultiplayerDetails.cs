@@ -119,9 +119,17 @@ public static class MultiplayerDetails
         void Field(string name, string a, string b) { if (a != b) rows.Add(new("setting", name, a, b)); }
         Field("Steam build", local.GameBuild, peer.GameBuild);
         Field("EXE", local.Executable, peer.Executable);
+        if (PawComponentPolicy.Enabled)
+        {
+            foreach (var change in ConfigurationChanges.Compare(ConfigurationCode.Parse(local.Configuration), ConfigurationCode.Parse(peer.Configuration), "en"))
+                Field(change.Name, change.Before, change.After);
+        }
+        else
+        {
         var aConfig = local.Configuration.Split('-'); var bConfig = peer.Configuration.Split('-');
         string[] names = ["", "Channel", "Independent hostility", "Roaming spawn", "New roaming companies", "Siege balance", "Large maps", "Russian localization", "Player colors", "Desync handling", "Disable Powers and Shards"];
         for (var i = 1; i < names.Length; i++) Field(names[i], i < aConfig.Length ? aConfig[i] : "PS1", i < bConfig.Length ? bConfig[i] : "PS1");
+        }
         var aModules = local.Modules.ToDictionary(x => x.Id, StringComparer.OrdinalIgnoreCase);
         var bModules = peer.Modules.ToDictionary(x => x.Id, StringComparer.OrdinalIgnoreCase);
         string Module(MultiplayerModule? m) => m is null ? "-" : $"{m.Version} | {(m.Enabled ? "ON" : "OFF")} | {m.Priority} | {m.Sha256.ToUpperInvariant()}";
@@ -140,6 +148,6 @@ public static class MultiplayerDetails
         }
         foreach (var error in local.IntegrityErrors) rows.Add(new("integrity", error, "ERROR", "-"));
         foreach (var error in peer.IntegrityErrors) rows.Add(new("integrity", error, "-", "ERROR"));
-        return new(rows.Count == 0 && local.Fingerprint == peer.Fingerprint, rows);
+        return new(rows.Count == 0 && (PawComponentPolicy.Enabled || local.Fingerprint == peer.Fingerprint), rows);
     }
 }

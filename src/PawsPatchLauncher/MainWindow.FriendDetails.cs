@@ -171,19 +171,22 @@ public partial class MainWindow
             using var data = JsonDocument.Parse(player.Components);
             var values = exact ? FriendConfiguration.Components(settings) : data.RootElement.EnumerateObject()
                 .Where(p => p.Value.ValueKind is JsonValueKind.True or JsonValueKind.False).ToDictionary(p => p.Name, p => p.Value.GetBoolean());
-            // Use the actual Components tab labels and its visual order, not JSON property order.
-            foreach (var (name, title) in new[] {
-                ("core", CoreTitleText), ("colors", ColorsTitleText),
-                ("desync", OosTitleText), ("hostility", IndependentTitleText), ("roaming", RoamingSpawnTitleText),
-                ("additional_roaming", AdditionalRoamingTitleText), ("siege", SiegeBalanceTitleText),
-                ("ignore_zero_morale", IgnoreZeroMoraleTitleText), ("improved_ai", ImprovedAiTitleText), ("lair_recovery", PureLairTitleText),
-                ("powers_shards", PowersShardsTitleText) })
+            // The profile uses the peer's settings, independently of our selected mod/tab.
+            var rows = PawComponentPolicy.Enabled ? GameplayOptions.Rows(values, _text.Language, exact ? settings : null)
+                : new[] {
+                    ("core", CoreTitleText), ("colors", ColorsTitleText), ("desync", OosTitleText),
+                    ("hostility", IndependentTitleText), ("roaming", RoamingSpawnTitleText),
+                    ("additional_roaming", AdditionalRoamingTitleText), ("siege", SiegeBalanceTitleText),
+                    ("ignore_zero_morale", IgnoreZeroMoraleTitleText), ("improved_ai", ImprovedAiTitleText),
+                    ("lair_recovery", PureLairTitleText), ("powers_shards", PowersShardsTitleText) }
+                .Where(o => values.ContainsKey(o.Item1)).Select(o => new GameplayOption(o.Item1,
+                    o.Item1 == "core" ? T("Павс патч", "Paw's Patch") : o.Item2.Text,
+                    exact && o.Item1 == "roaming" ? settings.RoamingSpawnMode switch { "x2" => "×2", "x4" => "×4", _ => "×1" }
+                        : T(values[o.Item1] ? "Вкл." : "Выкл.", values[o.Item1] ? "On" : "Off"), values[o.Item1])).ToArray();
+            foreach (var option in rows)
             {
-                if (PawComponentPolicy.Enabled && exact && !settings.DataOnly && name == "additional_roaming") continue;
-                if (!values.TryGetValue(name, out var enabled)) continue;
-                var label = name == "core" ? T("Павс патч", "Paw's Patch") : title.Text;
-                var value = exact && name == "roaming" ? settings.RoamingSpawnMode switch { "x2" => "×2", "x4" => "×4", _ => "×1" } : T(enabled ? "Вкл." : "Выкл.", enabled ? "On" : "Off");
-                var row = new Grid { Margin = new Thickness(0, 0, 0, 4) };
+                var label = option.Name; var value = option.Value; var enabled = option.Enabled;
+                var row = new Grid { Tag = option.Id, Margin = new Thickness(0, 0, 0, 4) };
                 row.ColumnDefinitions.Add(new ColumnDefinition());
                 row.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
                 // One continuous surface connects each label with its value without adding height.

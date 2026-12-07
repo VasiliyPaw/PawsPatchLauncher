@@ -36,7 +36,7 @@ internal static class FriendConfigurationCardChecks
                     Versions = new(SelfUpdater.CurrentVersion.ToString(), mod, "beta", new('A', 64), "0.3.0-beta.1") };
                 Set("_socialPlayers", (IReadOnlyList<SocialPlayer>)[player]); Call("RenderSocialDetails", player);
                 Check(C<TextBlock>("SocialDetailsChannel").Text.StartsWith(GameMod.Name(mod)), "Mod name missing");
-                Check(C<StackPanel>("SocialDetailsComponents").Children.Count == 3, "Wrong component rows");
+                Check(C<StackPanel>("SocialDetailsComponents").Children.Count == (PawComponentPolicy.Enabled ? 1 : 3), "Wrong component rows");
                 Check(C<TextBlock>("SocialDetailsCopyHint").Text.Length == 0, "Valid current configuration blocked");
                 Check(C<Button>("SocialDetailsCopyButton").IsEnabled, "Copy button blocked");
                 if (mod == "vanilla") Save("ready");
@@ -47,6 +47,32 @@ internal static class FriendConfigurationCardChecks
                 Check(C<TextBlock>("SocialDetailsCopyHint").Text.Length > 20, "Missing explanation");
                 if (language is not ("ru" or "en")) Check(!C<TextBlock>("SocialDetailsCopyHint").Text.StartsWith("The player's"), "Missing translation");
                 if (mod == "vanilla") Save("unknown");
+            }
+            if (PawComponentPolicy.Enabled)
+            foreach(var mod in new[]{GameMod.ArcaneWars,GameMod.Vanilla,GameMod.Immortals})
+            {
+                var settings=new UserSettings{Mod=mod,Channel="beta",PureBetaFeatures=true,IndependentHostility=false,AdditionalRoamingCompanies=true,RoamingSpawnMode="x4"};
+                GameMod.SetPawPatch(settings,true);
+                var pure=GameMod.PureComponents(settings);pure.IndependentHostility=false;pure.AdditionalRoamingCompanies=true;pure.RoamingSpawnMode="x4";
+                Field<Dictionary<string, FriendVersionCatalog>>("_friendVersionCatalogs")["beta"] = new(SelfUpdater.CurrentVersion.ToString(), "beta",
+                    new Dictionary<string, string> { [mod] = new('A', 64) }, new Dictionary<string, string?> { [mod] = "0.6.0-beta.11" }, DateTimeOffset.UtcNow);
+                var player=peer with {Presence="online",Channel="beta",Configuration=FriendConfiguration.Create(settings),
+                    Versions=new(SelfUpdater.CurrentVersion.ToString(),mod,"beta",new('A',64),"0.6.0-beta.11")};
+                Set("_socialPlayers",(IReadOnlyList<SocialPlayer>)[player]);Call("RenderSocialDetails",player);
+                var rows=C<StackPanel>("SocialDetailsComponents").Children.OfType<Grid>().ToArray();
+                Check(rows.All(r=>r.Tag is not ("colors" or "desync" or "additional_roaming")),"Retired settings in profile");
+                Check(rows.Count(r=>r.Tag as string=="hostility")==1,"Missing/duplicate rework");
+                var rework=rows.Single(r=>r.Tag as string=="hostility");
+                Check(rework.Children.OfType<TextBlock>().Single().Text==new PawsPatchLauncher.Localization(language)["modules.independent"],"Profile label differs from components tab");
+                var before=ConfigurationCode.Parse(player.Configuration!);var after=ConfigurationCode.Parse(player.Configuration!);PawComponentPolicy.SetIndependentRework(after,false);
+                Call("RenderConfigurationChanges",before,after,null);
+                var changes=C<StackPanel>("ConfirmationChangesPanel");
+                Check(changes.Children.OfType<Border>().Count()==1,"Copy preview has duplicate changes");
+                Check(changes.Children.OfType<Border>().Single().Child is Grid {Tag:ConfigurationChange change} && change.Name==new PawsPatchLauncher.Localization(language)["modules.independent"],"Copy preview name differs");
+                Save("profile-"+mod);
+                player=player with {Configuration=null,Components="{\"core\":true,\"colors\":false,\"desync\":false,\"hostility\":false,\"additional_roaming\":true}"};
+                Set("_socialPlayers",(IReadOnlyList<SocialPlayer>)[player]);Call("RenderSocialDetails",player);
+                Check(C<StackPanel>("SocialDetailsComponents").Children.Count==2,"Partial old profile not migrated");
             }
             void Save(string state)
             {

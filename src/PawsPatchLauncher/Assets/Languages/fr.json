@@ -1441,5 +1441,7 @@
   "Detailed descriptions are available in the Guide, with additional options in the component cards. Multiplayer participants must use matching mods, versions and gameplay settings.": "Les descriptions détaillées se trouvent dans le guide et les options supplémentaires dans les cartes des composants. Tous les participants multijoueurs doivent utiliser les mêmes mod, version et paramètres de jeu.",
 "Fixes for company badge colors, company-limit display and terrain initialization.": "Des corrections des couleurs des icônes de compagnies, de l’affichage de leur limite et de l’initialisation du terrain.",
   "Shared race, faction and difficulty selection for AI players in the lobby.": "Le choix commun de la race, de la faction et de la difficulté des joueurs IA dans le salon.",
-  "Surviving lair defenders can return to battle without waiting for full health.": "Les défenseurs survivants des repaires peuvent reprendre le combat sans attendre d’être entièrement soignés."
+  "Surviving lair defenders can return to battle without waiting for full health.": "Les défenseurs survivants des repaires peuvent reprendre le combat sans attendre d’être entièrement soignés.",
+  "On": "Activé",
+  "Off": "Désactivé"
 }

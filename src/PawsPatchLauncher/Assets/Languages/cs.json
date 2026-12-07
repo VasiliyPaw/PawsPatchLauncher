@@ -1441,5 +1441,7 @@
   "Detailed descriptions are available in the Guide, with additional options in the component cards. Multiplayer participants must use matching mods, versions and gameplay settings.": "Podrobné popisy najdete v nápovědě a další nastavení na kartách komponent. Účastníci síťové hry musí mít stejný mod, verzi a herní nastavení.",
 "Fixes for company badge colors, company-limit display and terrain initialization.": "Opravy barev ikon rot, zobrazení limitu rot a inicializace terénu.",
   "Shared race, faction and difficulty selection for AI players in the lobby.": "Společná volba rasy, frakce a obtížnosti počítačových hráčů v lobby.",
-  "Surviving lair defenders can return to battle without waiting for full health.": "Přeživší obránci doupat se mohou vrátit do boje bez čekání na úplné uzdravení."
+  "Surviving lair defenders can return to battle without waiting for full health.": "Přeživší obránci doupat se mohou vrátit do boje bez čekání na úplné uzdravení.",
+  "On": "Zap.",
+  "Off": "Vyp."
 }

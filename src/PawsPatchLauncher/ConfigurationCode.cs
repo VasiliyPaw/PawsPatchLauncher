@@ -131,6 +131,7 @@ public static class ConfigurationCode
             return;
         }
         GameMod.SetPawPatch(target, source.PawPatchEnabled);
+        target.DataOnly = source.DataOnly;
         target.CustomPlayerColors = source.CustomPlayerColors;
         target.DesyncMode = source.DesyncMode;
         target.IndependentHostility = source.IndependentHostility;

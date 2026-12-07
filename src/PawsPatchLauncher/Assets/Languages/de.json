@@ -1441,5 +1441,7 @@
   "Detailed descriptions are available in the Guide, with additional options in the component cards. Multiplayer participants must use matching mods, versions and gameplay settings.": "Ausführliche Beschreibungen stehen in der Hilfe, weitere Optionen in den Komponentenkarten. Für Mehrspielerpartien müssen Mod, Version und Spieleinstellungen bei allen Teilnehmern übereinstimmen.",
 "Fixes for company badge colors, company-limit display and terrain initialization.": "Korrekturen an Kompaniesymbolfarben, der Anzeige des Kompanielimits und der Geländeinrichtung.",
   "Shared race, faction and difficulty selection for AI players in the lobby.": "Gemeinsame Auswahl von Volk, Fraktion und Schwierigkeit der KI-Spieler in der Lobby.",
-  "Surviving lair defenders can return to battle without waiting for full health.": "Überlebende Lagerverteidiger können ohne vollständige Heilung wieder in den Kampf ziehen."
+  "Surviving lair defenders can return to battle without waiting for full health.": "Überlebende Lagerverteidiger können ohne vollständige Heilung wieder in den Kampf ziehen.",
+  "On": "An",
+  "Off": "Aus"
 }
