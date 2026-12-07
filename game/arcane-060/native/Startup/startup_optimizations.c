@@ -7,6 +7,7 @@
 #define FC __attribute__((fastcall))
 typedef struct {unsigned api;uintptr_t exeBase;const wchar_t*gameDir,*modsDir;void(__cdecl*log)(const char*,const char*,...);} Host;
 static uintptr_t base;
+#include "startup_intro.h"
 #include "startup_memory.h"
 #include "startup_trim.h"
 #include "startup_tokens.h"
@@ -31,6 +32,8 @@ __declspec(dllexport) int __cdecl K2Plugin_Start(const Host*h){
  if(!h||h->api!=1||wcslen(h->gameDir)>MAX_PATH-40)return 1;
  swprintf(marker,L"%ls\\startup-optimizations.enabled",h->gameDir);if(GetFileAttributesW(marker)==INVALID_FILE_ATTRIBUTES)return 1;
  base=h->exeBase;
+ if(skip_intro_queue())h->log("startup-intro","SKIP_QUEUE_READY");
+ else h->log("startup-intro","GUARD_REJECT");
  for(i=0;i<8;i++)if(*(unsigned char*)(base+sites[i])!=0xe8||sites[i]+5+*(int*)(base+sites[i]+1)!=targets[i]){h->log("startup-optimizations","GUARD_REJECT site=%x",sites[i]);return 1;}
  if(memcmp((void*)(base+0x497cd),"\x53\x56\x57\x8b\xf9\x33\xf6",7)||memcmp((void*)(base+0x4981b),"\x56\x57\x8b\x7c\x24\x0c",6))return 1;
  if(memcmp((void*)(base+0x4bef4),"\x51\x8b\x54\x24\x10\x53\x55",7)||memcmp((void*)(base+0x1bf227),"\x51\x53\x56\x8b\xf1",5))return 1;

@@ -1,0 +1,15 @@
+{
+  "path": "data/avars_version.tgi",
+  "originalSha256": "E02C96F4BCEDBF17D7C635443C42AFD55254A6EAFB7AF978FE693BC2FA6A347C",
+  "sha256": "D593547A062D0A72EFA0359F1164312457D55E8C50E6653DBCCA61EDB80B93C2",
+  "removed": [
+    {
+      "index": 1,
+      "line": "\tstring\tIntroVideo1 = Video/TimeGate.bik"
+    },
+    {
+      "index": 2,
+      "line": "\tstring\tIntroVideo2 = Video/GlobalStar.bik"
+    }
+  ]
+}
