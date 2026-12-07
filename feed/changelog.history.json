@@ -1816,6 +1816,31 @@
         "arcane-wars"
       ],
       "channel": "beta",
+      "version": "0.6.0-beta.14",
+      "publishedAt": "2026-12-07",
+      "title": {
+        "ru": "Paw’s Patch 0.6.0-beta.14 — Arcane Wars",
+        "en": "Paw’s Patch 0.6.0-beta.14 — Arcane Wars",
+        "uk": "Paw’s Patch 0.6.0-beta.14 — Arcane Wars",
+        "cs": "Paw’s Patch 0.6.0-beta.14 — Arcane Wars",
+        "de": "Paw’s Patch 0.6.0-beta.14 — Arcane Wars",
+        "fr": "Paw’s Patch 0.6.0-beta.14 — Arcane Wars"
+      },
+      "body": {
+        "ru": "- В F5 одна кнопка: нажмите, чтобы проголосовать за раскрытие карты, и нажмите снова, чтобы отозвать голос. Все игроки видят уведомления. Карта открывается единогласно.\n- Обновлено оформление панели F5 и исправлена кнопка закрытия.\n- Строители для площадок с фундаментом больше не требуют очков королевства.",
+        "en": "- F5 has one button. Click to vote to reveal the map and click again to withdraw. Everyone is notified. Revealing the map requires a unanimous vote.\n- Updated the F5 panel and fixed its close button.\n- Builders for foundation sites no longer cost Kingdom Points.",
+        "uk": "- У F5 одна кнопка. Натисніть, щоб проголосувати за відкриття карти, і натисніть знову, щоб відкликати голос. Повідомлення бачать усі. Карта відкривається одностайно.\n- Оновлено панель F5 та виправлено кнопку закриття.\n- Будівельники для майданчиків із фундаментом більше не потребують очок королівства.",
+        "cs": "- V nabídce F5 je jediné tlačítko. Kliknutím hlasujete pro odhalení mapy, dalším kliknutím hlas odvoláte. Zprávu vidí všichni. Mapa se odhalí až po jednomyslném hlasování.\n- Panel F5 má nový vzhled a opravené tlačítko pro zavření.\n- Stavitelé pro stavební místa se základy už nestojí body království.",
+        "de": "- Im F5-Menü gibt es eine Schaltfläche. Ein Klick stimmt für die Aufdeckung der Karte, ein weiterer zieht die Stimme zurück. Alle werden benachrichtigt. Die Karte wird nur einstimmig aufgedeckt.\n- Das F5-Fenster wurde überarbeitet und seine Schließen-Schaltfläche repariert.\n- Bautrupps für Fundamentplätze kosten keine Königreichspunkte mehr.",
+        "fr": "- Le panneau F5 propose un seul bouton. Cliquez pour voter pour la révélation de la carte, puis recliquez pour retirer votre vote. Tous les joueurs sont avertis. La carte est révélée à l’unanimité.\n- Le panneau F5 a été remanié et son bouton de fermeture corrigé.\n- Les bâtisseurs des sites avec fondations ne coûtent plus de points de royaume."
+      }
+    },
+    {
+      "category": "patch",
+      "mods": [
+        "arcane-wars"
+      ],
+      "channel": "beta",
       "version": "0.6.0-beta.13",
       "publishedAt": "2026-12-07",
       "title": {

@@ -1,7 +1,15 @@
 {
   "schemaVersion": 1,
-  "version": "0.6.0-beta.13",
+  "version": "0.6.0-beta.14",
   "entries": [
+    {
+      "id": "arcane-060-beta14",
+      "category": "always",
+      "titleRu": "Раскрытие карты и строители",
+      "titleEn": "Map voting and builders",
+      "bodyRu": "- В F5 одна кнопка: нажмите, чтобы проголосовать за раскрытие карты, и нажмите снова, чтобы отозвать голос. Все игроки видят уведомления. Карта открывается единогласно.\n- Обновлено оформление панели F5 и исправлена кнопка закрытия.\n- Строители для площадок с фундаментом больше не требуют очков королевства.",
+      "bodyEn": "- F5 has one button. Click to vote to reveal the map and click again to withdraw. Everyone is notified. Revealing the map requires a unanimous vote.\n- Updated the F5 panel and fixed its close button.\n- Builders for foundation sites no longer cost Kingdom Points."
+    },
     {
       "id": "arcane-060-beta13",
       "category": "always",
