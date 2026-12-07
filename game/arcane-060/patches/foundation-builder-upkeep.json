@@ -1,0 +1,68 @@
+[
+  {
+    "path": "data/units/drauga/aw_kingdom_laborers.tgi",
+    "actor": "company_kingdom_settler",
+    "race": "drauga",
+    "before": 2,
+    "after": 0,
+    "gold": 100,
+    "stone": 6,
+    "originalSha256": "DD3ED26B0B4622F45B165F2FF1604FB957E7765EC745E625F7699FA966027FE6",
+    "sha256": "EF524F848C915301536DBEC5055AE60F5CDDD4511C39B7C39AC083204AC51C73"
+  },
+  {
+    "path": "data/units/gauri/aw_kingdom_builders.tgi",
+    "actor": "company_kingdom_builders",
+    "race": "gauri",
+    "before": 2,
+    "after": 0,
+    "gold": 100,
+    "stone": 6,
+    "originalSha256": "7F5A24A3183F829BD6B874860928EA9C431B35514119EE19A3F6372EA2743D77",
+    "sha256": "F1CA7EE62D1AEB1138F9A0E23CEE5A7F6619610301F83916BA6A406DE335047D"
+  },
+  {
+    "path": "data/units/haroun/aw_kingdom_builders.tgi",
+    "actor": "company_kingdom_tree_of_life",
+    "race": "haroun",
+    "before": 2,
+    "after": 0,
+    "gold": 100,
+    "stone": 6,
+    "originalSha256": "46ADD0AB30368AE32E1CD08F49DB9165999F5AB2021D7F1AF0060B86BC59B85C",
+    "sha256": "D822619AC17AD57A9D5308539920892B089E71EA0D4395BF5C1F7FA261E6DE34"
+  },
+  {
+    "path": "data/units/human/aw_kingdom_builders.tgi",
+    "actor": "company_kingdom_human",
+    "race": "human",
+    "before": 2,
+    "after": 0,
+    "gold": 100,
+    "stone": 6,
+    "originalSha256": "B811F852B6AC374CFE693807519049E4D7241B4A196BFA94922B909A52DCAA08",
+    "sha256": "E6E68AAC2D4A0B2FFAEEE881D3350DC9F772B6513645E505CCE95F52F21E8AC1"
+  },
+  {
+    "path": "data/units/shadow/aw_kingdom_slavery_ground.tgi",
+    "actor": "horde_kingdom_nightbringer",
+    "race": "shadow",
+    "before": 2,
+    "after": 0,
+    "gold": 100,
+    "stone": 6,
+    "originalSha256": "1294F4F29E64B6948E4F0DA8F4E1DBF54B4396B43315223E904BF5167E1F587F",
+    "sha256": "26D4E0EEB539484CC920E374BB409FE8342799C40A6377E46BD031E1F300CA53"
+  },
+  {
+    "path": "data/units/undead/aw_kingdom_boneweaver.tgi",
+    "actor": "company_kingdom_boneweaver",
+    "race": "undead",
+    "before": 2,
+    "after": 0,
+    "gold": 100,
+    "stone": 6,
+    "originalSha256": "20E1FDC44802323A0909A13893D4F5DE884C664E1531CBF4A1F3123375B8000E",
+    "sha256": "781D21D29022ECD13358681DFB5665785CC876049447BA5B4F9949E18674D6E5"
+  }
+]

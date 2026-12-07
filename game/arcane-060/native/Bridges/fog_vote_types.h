@@ -1,11 +1,13 @@
-enum { FOG_START=1, FOG_YES, FOG_NO, FOG_LIMIT=32 };
-enum { FOG_IDLE, FOG_OPEN, FOG_REJECTED, FOG_EXPIRED, FOG_ROSTER_CHANGED, FOG_APPROVED };
+enum { FOG_YES=1, FOG_WITHDRAW, FOG_LIMIT=32 };
+enum { FOG_OPEN=1, FOG_REVEALED=5 };
 
 typedef struct {
- U world,round,state,eligible,yes,ids[FOG_LIMIT],noticeState,previousFog;
- float nextStart,deadline,lastTime;
+ U world,revision,state,eligible,yes,ids[FOG_LIMIT];
+ float lastTime;
 } FogVote;
 
 typedef struct {
- U panel,title,status,labels[3],buttons[3],vtable[54],initializedLabels,textSignature;
+ U panel,title,count,description,button,label,close;
+ U voteVtable[54],closeVtable[54];
+ U staticLabels,textSignature;
 } FogVoteView;

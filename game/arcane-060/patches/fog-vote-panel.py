@@ -1,73 +1,49 @@
-"""Build the native F5 panel and the strings for the six launcher languages."""
+"""The F5 panel and its six launcher-language translations."""
 
 import re
-import struct
-from pathlib import Path
 
 
-LANGUAGES = ('en', 'ru', 'de', 'fr', 'cs', 'uk')
 STRINGS = (
-    ('Fog of war','Start and vote yes','Yes','No','All players must vote yes to reveal the map.',
-     'Yes votes: ','Vote was rejected.','Vote expired.','Players changed. The vote was cancelled.','Fog of war is off.',
-     'Seconds left: ','Next vote in seconds: '),
-    ('Туман войны','Начать и голосовать за','За','Против','Чтобы открыть карту, все игроки должны проголосовать за.',
-     'Голосов за: ','Предложение отклонено.','Время голосования истекло.','Состав игроков изменился. Голосование отменено.','Туман войны отключён.',
-     'Осталось секунд: ','До нового голосования, сек.: '),
-    ('Nebel des Krieges','Starten und zustimmen','Ja','Nein','Alle Spieler müssen der Kartenaufdeckung zustimmen.',
-     'Ja-Stimmen: ','Abstimmung abgelehnt.','Abstimmung abgelaufen.','Spielerliste geändert. Abstimmung abgebrochen.','Nebel des Krieges ist aus.',
-     'Verbleibende Sekunden: ','Nächste Abstimmung in Sekunden: '),
-    ('Brouillard de guerre','Lancer et voter oui','Oui','Non','Tous les joueurs doivent voter oui pour révéler la carte.',
-     'Votes oui : ','Proposition rejetée.','Le vote a expiré.','Les joueurs ont changé. Vote annulé.','Le brouillard de guerre est désactivé.',
-     'Secondes restantes : ','Prochain vote dans (s) : '),
-    ('Válečná mlha','Zahájit a hlasovat ano','Ano','Ne','Pro odkrytí mapy musí všichni hráči hlasovat ano.',
-     'Hlasy pro: ','Návrh zamítnut.','Hlasování vypršelo.','Seznam hráčů se změnil. Hlasování zrušeno.','Válečná mlha je vypnutá.',
-     'Zbývá sekund: ','Další hlasování za sekund: '),
-    ('Туман війни','Почати й голосувати за','За','Проти','Щоб відкрити карту, усі гравці мають проголосувати за.',
-     'Голосів за: ','Пропозицію відхилено.','Час голосування вичерпано.','Склад гравців змінився. Голосування скасовано.','Туман війни вимкнено.',
-     'Залишилось секунд: ','До нового голосування, сек.: '),
+    ('Reveal the map', 'The map is revealed when all players vote in favour.',
+     'Votes in favour  ', 'Vote to reveal', 'Withdraw your vote', 'Fog of war is off', 'Map revealed'),
+    ('Раскрытие карты', 'Карта откроется, когда все игроки проголосуют за.',
+     'Голосов за  ', 'Голосовать за', 'Отозвать голос', 'Туман войны снят', 'Карта раскрыта'),
+    ('Karte aufdecken', 'Die Karte wird aufgedeckt, wenn alle Spieler zustimmen.',
+     'Ja-Stimmen  ', 'Für Aufdeckung stimmen', 'Stimme zurückziehen', 'Kriegsnebel aufgehoben', 'Karte aufgedeckt'),
+    ('Révéler la carte', 'La carte se révèle lorsque tous les joueurs votent pour.',
+     'Votes pour  ', 'Voter pour', 'Retirer mon vote', 'Brouillard de guerre levé', 'Carte révélée'),
+    ('Odhalení mapy', 'Mapa se odhalí, jakmile budou všichni hráči hlasovat pro.',
+     'Hlasy pro  ', 'Hlasovat pro', 'Odvolat hlas', 'Válečná mlha vypnuta', 'Mapa odhalena'),
+    ('Відкриття карти', 'Карта відкриється, коли всі гравці проголосують за.',
+     'Голосів за  ', 'Голосувати за', 'Відкликати голос', 'Туман війни знято', 'Карту відкрито'),
 )
-START_NOTICE = (
-    'Vote to disable fog of war. Press F5 to vote.',
-    'Началось голосование за снятие тумана войны. Нажмите F5, чтобы проголосовать.',
-    'Abstimmung über den Nebel des Krieges. Mit F5 abstimmen.',
-    'Vote sur le brouillard de guerre. Appuyez sur F5 pour voter.',
-    'Hlasuje se o vypnutí válečné mlhy. Hlasujte klávesou F5.',
-    'Почалось голосування за зняття туману війни. Натисніть F5, щоб проголосувати.',
+NOTICES = (
+    (' voted to reveal the map. Press F5 to vote.', ' withdrew their vote to reveal the map.',
+     'All players voted in favour. The map is revealed.', 'A player'),
+    (' голосует за раскрытие карты. Голосование в F5.', ' отзывает голос за раскрытие карты.',
+     'Все игроки проголосовали за. Карта раскрыта.', 'Игрок'),
+    (' stimmt für die Aufdeckung der Karte. Mit F5 abstimmen.', ' zieht die Stimme zur Kartenaufdeckung zurück.',
+     'Alle Spieler haben zugestimmt. Die Karte ist aufgedeckt.', 'Jemand'),
+    (' vote pour révéler la carte. Appuyez sur F5 pour voter.', ' retire son vote pour révéler la carte.',
+     'Tous les joueurs ont voté pour. La carte est révélée.', 'Un joueur'),
+    (' hlasuje pro odhalení mapy. Hlasujte klávesou F5.', ' odvolává hlas pro odhalení mapy.',
+     'Všichni hráči hlasovali pro. Mapa je odhalena.', 'Hráč'),
+    (' голосує за відкриття карти. Голосування у F5.', ' відкликає голос за відкриття карти.',
+     'Усі гравці проголосували за. Карту відкрито.', 'Гравець'),
 )
 
 
 def header():
-    def row(strings):
-        return '{'+','.join('L"'+''.join('\\x%04x'%ord(c) for c in value)+'"' for value in strings)+'}'
-    entries = ',\n'.join(map(row, STRINGS))
-    notices = ',\n'.join(row((message, *words[6:10])) for message,words in zip(START_NOTICE,STRINGS))
-    return 'static const wchar_t* fog_labels[6][12]={\n'+entries+'\n};\nstatic const wchar_t* fog_notices[6][5]={\n'+notices+'\n};\n'
+    def table(name, rows):
+        assert all(len(row) == len(rows[0]) for row in rows)
+        def wide(value):
+            return 'L"' + ''.join('\\x%04x' % ord(c) for c in value) + '"'
+        body = ',\n'.join('{' + ','.join(map(wide, row)) + '}' for row in rows)
+        return f'static const wchar_t* {name}[{len(rows)}][{len(rows[0])}]={{\n{body}\n}};\n'
+    return table('fog_labels', STRINGS) + table('fog_notices', NOTICES)
 
 
-def rwd_entry(path, name):
-    with path.open('rb') as stream:
-        magic,version,count = struct.unpack('<4sII',stream.read(12))
-        assert (magic,version)==(b'TGCK',2) and 3<=count<=32
-        stream.seek(-96*count,2)
-        sections = {}
-        for _ in range(count):
-            row=stream.read(96)
-            sections[row[:64].decode('utf-16le').split('\0')[0]]=struct.unpack_from('<QQ',row,64)
-        stream.seek(sections['Footer'][0])
-        entries,=struct.unpack('<I',stream.read(4))
-        assert entries<100000
-        for _ in range(entries):
-            units,=struct.unpack('<H',stream.read(2))
-            filename=stream.read(2*units).decode('utf-16le')
-            offset,size,flags,_=struct.unpack('<QQII',stream.read(24))
-            if filename.casefold()==name.casefold():
-                assert flags==0 and 0<size<64*1024 and offset+size<=sections['Files'][1]
-                stream.seek(sections['Files'][0]+offset)
-                return stream.read(size)
-    raise KeyError(name)
-
-
-def label(name,top,height,style,inset=18):
+def label(name, top, height, size, inset, color, multiline=False):
     return f'''[{name} Template=LabelWidget]
 {{
  [View Template=NoVE]
@@ -77,45 +53,57 @@ def label(name,top,height,style,inset=18):
   R = {inset}r
   B = +{height}
  }}
- [Label Template={style}]
+ [Label Template=Shared{size}CenteredLabelVE]
  {{
   text = ""
-  multiline = true
+  color = {color}
+  multiline = {str(multiline).lower()}
  }}
-}}
-'''
-
-
-def button(name,left,right,top):
-    client=label('Client',1,27,'SharedSmallCenteredLabelVE',1)
-    return f'''[{name} Template=SharedPushButtonWidgetBase]
-{{
- [View]
- {{
-  L = {left}
-  T = {top}
-  R = {right}
-  B = +30
- }}
-{client}
 }}
 '''
 
 
 def objectives(raw):
-    encoding='utf-16' if raw.startswith((b'\xff\xfe',b'\xfe\xff')) else 'ascii'
-    text=raw.decode(encoding).replace('\r\r\n','\n').replace('\r\n','\n')
-    text,n=re.subn(r'text = "#objectives_display_Child_text(?:_\d+)?"','text = ""',text)
-    assert n==3
-    text,n=re.subn(r'(?m)^\s*L = 18\n\s*T = (?:51|310)\n\s*R = 18r',
-        '\n            L = -4000\n            T = -4000\n            R = +240',text)
-    assert n==2
-    controls=label('PawFogVoteTitle',18,34,'SharedSmallCenteredLabelVE')
-    controls+=label('PawFogVoteStatus',65,72,'SharedSmallCenteredLabelVE')
-    controls+=button('PawFogVoteStart','18','18r',150)
-    controls+=button('PawFogVoteYes','18','48%',197)
-    controls+=button('PawFogVoteNo','52%','18r',197)
-    parent=text.rstrip()
+    encoding = 'utf-16' if raw.startswith((b'\xff\xfe', b'\xfe\xff')) else 'ascii'
+    text = raw.decode(encoding).replace('\r\r\n', '\n').replace('\r\n', '\n')
+    text, count = re.subn(
+        r'\[Child Template=SharedSmall(?:Centered|Left)LabelVE\]\s*\{[^{}]*'
+        r'text = "#objectives_display_Child_text(?:_\d+)?"\s*\}', '', text)
+    assert count == 3
+    text, count = re.subn(
+        r'(?m)^\s*L = 18\n\s*T = (?:51|310)\n\s*R = 18r',
+        '\n            L = -4000\n            T = -4000\n            R = +240', text)
+    assert count == 2
+    text, count = re.subn(r'(\[View\]\s*\{)', r'\1\n\t\tB = +204', text, count=1)
+    assert count == 1
+    controls = '''[ButtonClose]
+{
+ [View]
+ {
+  L = 41r
+  T = 12
+  R = +25
+  B = +25
+ }
+}
+'''
+    controls += label('PawFogVoteTitle', 15, 29, 'Medium', 58, '1,.88,.60')
+    controls += label('PawFogVoteCount', 58, 25, 'Medium', 24, '1,.88,.60')
+    controls += label('PawFogVoteDescription', 91, 39, 'Small', 28, '.85,.88,.93', True)
+    client = label('Client', 8, 24, 'Small', 4, '1,1,1')
+    controls += f'''[PawFogVoteToggle Template=SharedPushButtonWidgetBase]
+{{
+ [View]
+ {{
+  L = 20%
+  T = 140
+  R = 80%
+  B = +42
+ }}
+{client}
+}}
+'''
+    parent = text.rstrip()
     assert parent.endswith('\n}')
-    nested=''.join('\t'+line+'\n' for line in controls.splitlines())
-    return (parent[:-1]+nested+'}\n').encode('utf-16')
+    nested = ''.join('\t' + line + '\n' for line in controls.splitlines())
+    return (parent[:-1] + nested + '}\n').encode('utf-16')

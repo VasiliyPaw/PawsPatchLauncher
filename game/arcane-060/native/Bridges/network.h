@@ -39,12 +39,13 @@ static int bridge_net_job_owned(Roads*d,U i,U a){return bridge_networked(d)&&i<J
 /* Called after native player/actor validation, on the common order stream. */
 EXPORT U FAST bridge_net_process(U cmd,U unused,U a){Roads*d=current;U def=cmd?P(cmd,8):0;Job*q;
  if(!d)return 0;
- if(def&&(P(def,0xc)==FOG_COMPANY_CARRIER||P(def,0xc)==FOG_CITY_CARRIER)&&
-    (P(cmd,0xc)&BRIDGE_NET_TAG)&&(P(cmd,0x28)&0xffff0000u)==FOG_MAGIC){
-  if(bridge_networked(d)&&a&&actor(d,P(a,0x14))==a&&P(a,0xe8)){
-   U key=P(cmd,0x28);fog_accept(d,P(P(a,0xe8),0x14),key&3,(key>>2)&FOG_ROUND_MASK);
+ if(def&&(P(def,0xc)==FOG_COMPANY_CARRIER||P(def,0xc)==FOG_CITY_CARRIER)&&(P(cmd,0xc)&BRIDGE_NET_TAG)){
+  U key=P(cmd,0x28),type=key&0xffff0000u;
+  if(type==FOG_MAGIC||type==FOG_LEGACY_MAGIC){
+   if(type==FOG_MAGIC&&bridge_networked(d)&&a&&actor(d,P(a,0x14))==a&&P(a,0xe8))
+    fog_accept(d,P(a,0xe8),key&0xffffu);
+   return 1; /* A vote can never become a move or a rally-point change. */
   }
-  return 1; /* A vote can never become a move or replace a bridge order. */
  }
  if(bridge_networked(d)&&allowed(d)&&a&&actor(d,P(a,0x14))==a){
   q=job(d,P(a,0x14));
