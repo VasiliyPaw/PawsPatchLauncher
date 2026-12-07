@@ -386,6 +386,9 @@ if a.multiplayer:
  for loc in (0xd341e,0xd34c0,0xd3dc7,0x23d34c):
   assert RAW[loc:loc+5]==b'\xe8'+struct.pack('<i',0x22f651-loc-5)
   hooks.append(dict(site=loc,entry=exports['bridge_net_process'],kind='call',before=RAW[loc:loc+5].hex()))
+ loc=0xe3430
+ assert RAW[loc:loc+5]==b'\xe8'+struct.pack('<i',0x2b7486-loc-5)
+ hooks.append(dict(site=loc,entry=exports['fog_objectives_attach'],kind='call',before=RAW[loc:loc+5].hex()))
 (a.out/'prototype.bin').write_bytes(code)
 (a.out/'prototype.json').write_text(json.dumps(dict(size=state+(524288 if a.bridges else 65536 if a.roads else 4096),state=state,uiState=state+256 if a.menu else 0,roadState=state+0x300 if a.roads else 0,bridges=a.bridges,installed=a.installed,multiplayer=a.multiplayer,styles=styles,entry=wrapper,adapter=adapter,hook=site,opcode=0xe8,before=RAW[site:site+5].hex(),fixups=fix,exports=exports,hooks=hooks),indent=2))
 print('Built local prototype',len(code),'bytes; state',hex(state))
