@@ -1,7 +1,15 @@
 {
   "schemaVersion": 1,
-  "version": "0.6.0-beta.11",
+  "version": "0.6.0-beta.12",
   "entries": [
+    {
+      "id": "arcane-060-beta12",
+      "category": "always",
+      "titleRu": "Голосование и улучшения миникарты",
+      "titleEn": "Voting and minimap improvements",
+      "bodyRu": "- В F5 теперь можно предложить убрать туман войны. Карта откроется у всех, если все игроки проголосуют за. Между запусками голосования — две минуты.\n- Ускорены автопостройка городов из F1, поиск переправ ботами и отрисовка миникарты.\n- Мосты на миникарте обозначены узкими полосами под углом пролёта.",
+      "bodyEn": "- Press F5 to propose removing fog of war. The map is revealed for everyone if all players vote yes. Votes can be started every two minutes.\n- Faster F1 city automation, AI bridge site searches and minimap rendering.\n- Bridges on the minimap are narrow markers aligned with their spans."
+    },
     {
       "id": "arcane-060-beta11",
       "category": "always",

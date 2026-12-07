@@ -1790,6 +1790,31 @@
   ],
   "beta": [
     {
+      "category": "patch",
+      "mods": [
+        "arcane-wars"
+      ],
+      "channel": "beta",
+      "version": "0.6.0-beta.12",
+      "publishedAt": "2026-12-07",
+      "title": {
+        "ru": "Paw’s Patch 0.6.0-beta.12 — Arcane Wars",
+        "en": "Paw’s Patch 0.6.0-beta.12 — Arcane Wars",
+        "uk": "Paw’s Patch 0.6.0-beta.12 — Arcane Wars",
+        "cs": "Paw’s Patch 0.6.0-beta.12 — Arcane Wars",
+        "de": "Paw’s Patch 0.6.0-beta.12 — Arcane Wars",
+        "fr": "Paw’s Patch 0.6.0-beta.12 — Arcane Wars"
+      },
+      "body": {
+        "ru": "- В F5 теперь можно предложить убрать туман войны. Карта откроется у всех, если все игроки проголосуют за. Между запусками голосования — две минуты.\n- Ускорены автопостройка городов из F1, поиск переправ ботами и отрисовка миникарты.\n- Мосты на миникарте обозначены узкими полосами под углом пролёта.",
+        "en": "- Press F5 to propose removing fog of war. The map is revealed for everyone if all players vote yes. Votes can be started every two minutes.\n- Faster F1 city automation, AI bridge site searches and minimap rendering.\n- Bridges on the minimap are narrow markers aligned with their spans.",
+        "uk": "- У F5 можна запропонувати прибрати туман війни. Карта відкриється для всіх, якщо всі гравці проголосують за. Між початками голосувань минає дві хвилини.\n- Прискорено автобудівництво міст із F1, пошук переправ ботами й відображення мінікарти.\n- Мости на мінікарті позначені вузькими смугами під кутом прольоту.",
+        "cs": "- Přes F5 lze navrhnout vypnutí válečné mlhy. Mapa se odkryje všem, pokud všichni hráči hlasují ano. Nové hlasování lze zahájit za dvě minuty.\n- Zrychlili jsme automatickou výstavbu měst z F1, hledání přechodů umělou inteligencí a vykreslování minimapy.\n- Mosty na minimapě mají úzké značky orientované podle skutečného směru mostu.",
+        "de": "- Über F5 kann vorgeschlagen werden, den Nebel des Krieges auszuschalten. Stimmen alle Spieler mit Ja, wird die Karte für alle aufgedeckt. Eine neue Abstimmung ist nach zwei Minuten möglich.\n- Schnellerer automatischer Städtebau über F1, schnellere Brückenplatzsuche der KI und schnellere Minikarte.\n- Schmale Markierungen auf der Minikarte zeigen die Ausrichtung der Brücken.",
+        "fr": "- Appuyez sur F5 pour proposer de lever le brouillard de guerre. La carte est révélée à tous si tous les joueurs votent oui. Deux minutes séparent le lancement de deux votes.\n- La construction automatique des villes via F1, la recherche de passages par l’IA et le rendu de la minicarte ont été accélérés.\n- Sur la minicarte, les ponts sont signalés par des repères fins dans leur axe."
+      }
+    },
+    {
       "category": "launcher",
       "version": "1.0.28",
       "publishedAt": "2026-12-07",
