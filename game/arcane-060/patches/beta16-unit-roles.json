@@ -1,0 +1,219 @@
+{
+  "base": "Arcane Wars 0.6.0-beta.15",
+  "settlerActors": 52,
+  "settlerCompanies": 19,
+  "flaggedUnits": 2,
+  "fixedBanners": 2,
+  "changes": [
+    {
+      "path": "data/units/drauga/aw_kingdom_laborers.tgi",
+      "beforeSha256": "ef524f848c915301536dbec5055ae60f5cddd4511c39b7c39ac083204ac51c73",
+      "sha256": "19041baf1a85f347b87768e2e1ce581016abe0a239f1f44ed4da6d15855aba0d",
+      "actors": {
+        "kingdom_crafter": "role_settler",
+        "kingdom_settler": "role_settler",
+        "leader_settler": "role_settler"
+      }
+    },
+    {
+      "path": "data/units/drauga/awnat_sovereign_settler.tgi",
+      "beforeSha256": "382e08841cdeb8ab22992cfb318f15adc56c77a581707f5b6d7d58540e06aafd",
+      "sha256": "4d4b40b2d1b7c0a5b4fb387ab65686007de7f59adc2c151e090946186e05b8fd",
+      "actors": {
+        "leadernat_crafter": "role_settler",
+        "sovereignnat_crafter": "role_settler",
+        "sovereignnat_settler": "role_settler"
+      }
+    },
+    {
+      "path": "data/units/drauga/awroy_sovereign_settler.tgi",
+      "beforeSha256": "e55f630b4336fb0a8aa172f042dc25d58ce60a047882291c1623be3c21c6feff",
+      "sha256": "84d97631f043801c89b530aa0809fb5f242c2c37866438baa15c39fd22651a9b",
+      "actors": {
+        "leaderroy_crafter": "role_settler",
+        "sovereignroy_crafter": "role_settler",
+        "sovereignroy_settler": "role_settler"
+      }
+    },
+    {
+      "path": "data/units/gauri/aw_kingdom_builders.tgi",
+      "beforeSha256": "f1ca7ee62d1aeb1138f9a0e23cee5a7f6619610301f83916ba6a406de335047d",
+      "sha256": "77b9e97cf8d4a5e985092c8e6ab67377d0b5e5a845c270dbb2ad23246ae12bb6",
+      "actors": {
+        "kingdom_forge": "role_settler",
+        "kingdom_founder": "role_settler",
+        "kingdom_leader_founder": "role_settler"
+      }
+    },
+    {
+      "path": "data/units/gauri/awcou_sovereign_founder.tgi",
+      "beforeSha256": "9f02ead98dcd815f553fb515c2d2d55e58409d4e601f0f29db1aac9cb8d7ca25",
+      "sha256": "bbffca7635ef6fcc6da4a9feb91bbfd3db57bae15dc2988c4f08283837149cd6",
+      "actors": {
+        "leadercou_forge": "role_settler",
+        "sovereigncou_forge": "role_settler",
+        "sovereigncou_founder": "role_settler"
+      }
+    },
+    {
+      "path": "data/units/gauri/awnat_sovereign_founder.tgi",
+      "beforeSha256": "d54b79845152c5e46e25da416224cfdf84cc3dfaa1d8835da10299180010aecf",
+      "sha256": "42524238d4bbbd051dd356de97a46e3830ceb97c11554bd75df07328b336bc38",
+      "actors": {
+        "leadernat_forge": "role_settler",
+        "sovereignnat_forge": "role_settler",
+        "sovereignnat_founder": "role_settler"
+      }
+    },
+    {
+      "path": "data/units/haroun/aw_kingdom_builders.tgi",
+      "beforeSha256": "d822619ac17ad57a9d5308539920892b089e71ea0d4395bf5c1f7fa261e6de34",
+      "sha256": "fe82ac9479c5bf523e24f83ea052aad899346285bce771b622f805977c3b78b1",
+      "actors": {
+        "guide_caretaker": "role_settler",
+        "kingdom_caretaker": "role_settler",
+        "kingdom_nature_spirit": "role_settler",
+        "kingdom_pilgrim": "role_settler"
+      }
+    },
+    {
+      "path": "data/units/haroun/awcou_sovereign_pilgrim.tgi",
+      "beforeSha256": "56efa25771d8e19ca421eee545c677d6c10d2746d273c5d8fd43ab46fd56b5c0",
+      "sha256": "a833a491a96ccb3be4521f795fa130c84fd140d564afac31d8fc58024f0b58a9",
+      "actors": {
+        "guidecou_pilgrim": "role_settler",
+        "sovereigncou_caretaker": "role_settler",
+        "sovereigncou_pilgrim": "role_settler"
+      }
+    },
+    {
+      "path": "data/units/haroun/awroy_sovereign_pilgrim.tgi",
+      "beforeSha256": "29e059da761890755b0f1681589f7f7adfae47be7f8a754883f228bc3883b71b",
+      "sha256": "0e3cae658ef12dd84622f89d6ab411eff8361315bb979bee86a9616214f5d02d",
+      "actors": {
+        "guideroy_pilgrim": "role_settler",
+        "sovereignroy_caretaker": "role_settler",
+        "sovereignroy_pilgrim": "role_settler"
+      }
+    },
+    {
+      "path": "data/units/human/aw_kingdom_builders.tgi",
+      "beforeSha256": "e6e68aac2d4a0b2ffaeee881d3350dc9f772b6513645e505cce95f52f21e8ac1",
+      "sha256": "db316f0d74c731fb68904ef8516ea7a56cd29492a5d6690c73ea21b403986b53",
+      "actors": {
+        "captain_pioneer": "role_settler",
+        "kingdom_engineer": "role_settler",
+        "kingdom_pioneer": "role_settler"
+      }
+    },
+    {
+      "path": "data/units/human/awcey_sovereign_pioneer.tgi",
+      "beforeSha256": "18816691f91159f54ac3459990ef4747364c81384065ed9bde940383f6d90dd0",
+      "sha256": "7e8dbb7a51c54417355acb6449ee555812e82747471498810721c24fcbce266f",
+      "actors": {
+        "captaincey_engineer": "role_settler",
+        "sovereigncey_engineer": "role_settler",
+        "sovereigncey_pioneer": "role_settler"
+      }
+    },
+    {
+      "path": "data/units/human/awcou_sovereign_pioneer.tgi",
+      "beforeSha256": "7f81f44974368b8b7f64b1324898b5c215b4ce84994e51ce2ea9dd368cfc92f7",
+      "sha256": "9e8c8b0aa02fe5fa1d54698bd98667eab2aeab21f02bd3594380890fad7a5f91",
+      "actors": {
+        "captaincou_engineer": "role_settler",
+        "sovereigncou_engineer": "role_settler",
+        "sovereigncou_pioneer": "role_settler"
+      }
+    },
+    {
+      "path": "data/units/human/awnat_sovereign_pioneer.tgi",
+      "beforeSha256": "dd58f630006dbd2cdcc936e519154c58737531cb307e1b4404e00691b1ec4efb",
+      "sha256": "8531a946765ae5befa3ce636b81ec90f018ce03ab722bc9c52a3914d451689f7",
+      "actors": {
+        "captainnat_engineer": "role_settler",
+        "sovereignnat_engineer": "role_settler",
+        "sovereignnat_pioneer": "role_settler"
+      }
+    },
+    {
+      "path": "data/units/human/awroy_sovereign_pioneer.tgi",
+      "beforeSha256": "062d207307b9a9e9cedcf740a6e258c67fb8acb1bb4f4a9b0cc8bd5156cc34d6",
+      "sha256": "16d61cdec0f823f3e492da21edd8639056079135aa941daf61404617694984ad",
+      "actors": {
+        "captainroy_engineer": "role_settler",
+        "sovereignroy_engineer": "role_settler",
+        "sovereignroy_pioneer": "role_settler"
+      }
+    },
+    {
+      "path": "data/units/rhakshaaw/aw_rhaksha_ceyahdev.tgi",
+      "beforeSha256": "1ddc03cb9c9eae9da1ede8a89d0719b91e67c50496aaee522580c55bed519022",
+      "sha256": "09a9a69541985b12ea2f67e11a0ddb4032f178b0f0a33d2b98825ca2d9809c4e",
+      "actors": {
+        "rhaksha_ceyahdev": "role_siege"
+      }
+    },
+    {
+      "path": "data/units/shadow/aw_bloodsoaker.tgi",
+      "beforeSha256": "434a71523816a503aa23c261bfb159782a23c86555e4cc64ba3f012e2fe977b3",
+      "sha256": "d7b35e1fc53fe567bed6d1ba8641e2fb8c5587403293207610206f2a1120083b",
+      "actors": {
+        "bloodsoaker": "role_infantry"
+      }
+    },
+    {
+      "path": "data/units/shadow/aw_kingdom_slavery_ground.tgi",
+      "beforeSha256": "26d4e0eeb539484cc920e374bb409fe8342799c40a6377e46bd031e1f300ca53",
+      "sha256": "041402580b90b0f4b24aee7679c681a184e24aa229778dc82d81103245faa26e",
+      "actors": {
+        "kingdom_captain_nightbringer": "role_settler",
+        "kingdom_nightbringer": "role_settler",
+        "kingdom_thaumaturgist": "role_settler"
+      }
+    },
+    {
+      "path": "data/units/shadow/aw_sovereign_nightbringer.tgi",
+      "beforeSha256": "48c12d0691cd396073800a7c670393a9fb8aa4f0b9625810b662690bb5a85427",
+      "sha256": "5a6463a7f191ab05ed22130b86ccd8dd60e94fbc3bd86e709577e5f6eb840bb1",
+      "actors": {
+        "captain_thaumaturgist": "role_settler",
+        "sovereign_nightbringer": "role_settler",
+        "sovereign_thaumaturgist": "role_settler"
+      }
+    },
+    {
+      "path": "data/units/tech/saiyar.tgi",
+      "beforeSha256": "4e295670a922dfa126060f77d7c9664915c856cc7cfde6786c11a5ccac49e926",
+      "sha256": "83b2e19ca46587aa8963e04ebea881a39e5035d5453f96a74913a44c8480259d",
+      "actors": {
+        "company_saiyar_human": "ArcherIcon",
+        "company_saiyar_undead": "ArcherIcon"
+      }
+    },
+    {
+      "path": "data/units/undead/aw_kingdom_boneweaver.tgi",
+      "beforeSha256": "781d21d29022ecd13358681dfb5665785cc876049447ba5b4f9949e18674d6e5",
+      "sha256": "6c4fe7c80a0110e72fa0a5f353ae4f9bd39dece07d798f1427ac72ebe59cf1b1",
+      "actors": {
+        "kingdom_boneweaver": "role_settler"
+      }
+    },
+    {
+      "path": "data/units/undead/awcey_sovereign_boneweaver.tgi",
+      "beforeSha256": "cf3e5058945c10422f926d5cd44d8fd7e2c75fe6946968bf86d2d09c5dce428c",
+      "sha256": "ba91f9d4885335f9fe00c3dc81aaa348c69f3b131d8ae45bd5898d4dd2452f4e",
+      "actors": {
+        "sovereigncey_boneweaver": "role_settler"
+      }
+    },
+    {
+      "path": "data/units/undead/awfal_sovereign_boneweaver.tgi",
+      "beforeSha256": "e191cd1a7f08c0e5261ffa490c313ac058a5ec2644644f931c67ef888988da6a",
+      "sha256": "f303d350c3caca979a11cb31e80737da340a16a6bdcded3d1763de7c051b03fa",
+      "actors": {
+        "sovereignfal_boneweaver": "role_settler"
+      }
+    }
+  ]
+}

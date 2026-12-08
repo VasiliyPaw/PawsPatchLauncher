@@ -2,6 +2,7 @@
  * run before styling; existing costs, upkeep and combat values are retained. */
 #include <windows.h>
 #include <stdint.h>
+#include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
 #include <wchar.h>
@@ -9,6 +10,10 @@
 #include "tooltip_text.h"
 #include "font_readiness.h"
 #include "recruit_tooltip_layout.h"
+#include "smooth_scroll.h"
+#include "recruit_page_bounds.h"
+#define RECRUIT_TEXT_CAP 65536
+#include "summon_cards.h"
 #define U unsigned
 #define FC __attribute__((fastcall))
 #define P(a,o) (*(U*)((U)(a)+(o)))
@@ -21,8 +26,8 @@ typedef float(FC*F0)(U,U);typedef float(FC*F1)(U,U,U);
 typedef U(__cdecl*C2)(U,U);typedef U(__cdecl*Measure)(U,U,U,U,U,U,U,U);
 typedef struct{U at,n;unsigned char before[16];void*trampoline;}Hook;
 static const Host*host;static U base,thread,busy,current_def,depth,portrait_count,style_count;
-static Hook hooks[6];
-static struct{U tip,portrait;}portraits[8];
+static Hook hooks[8];
+static struct{U tip,portrait,texture;}portraits[8];
 static struct{wchar_t title[160];U def,texture,ambiguous;}titles[2048];static U title_count,actor_registry_seen;
 static wchar_t name_cache[NAME_HINT_COUNT][160];static U text_manager_seen;
 static const wchar_t*description_cache[NAME_HINT_COUNT];
@@ -30,7 +35,16 @@ static wchar_t context_names[CONTEXT_HINT_COUNT][160];
 static const wchar_t*context_descriptions[CONTEXT_HINT_COUNT];
 static U context_manager_seen,context_count;
 static U last_title_builder,last_title_actor;
+static int summon_preview_building;
+#define SUMMON_MARKER L"<PawSummon="
+static void create_summon_widgets(U panel,int locked);
+static void expand_summon_markers(wchar_t*target,const wchar_t*text);
 static wchar_t output[65536],copy[65536],plain[1024],temporary[4096];
+static HWND wheel_window;
+static WNDPROC previous_wndproc;
+static U live_tooltip;
+static const UINT_PTR tooltip_timer=0x50415731;
+static void tooltip_ui_update(void);
 #define TITLE_COLOR L"<Color=0.99,0.85,0.57>"
 #define DETAIL_COLOR L"<Color=0.79,0.84,0.92>"
 #define BODY_COLOR L"<Color=1,1,1>"
@@ -56,15 +70,44 @@ static int font_ready(const wchar_t*id){
 }
 static int equal(const wchar_t*a,const wchar_t*b){return a&&b&&wcscmp(a,b)==0;}
 static int equal_id(const wchar_t*a,const wchar_t*b){if(!a||!b)return 0;while(*a&&*b){U x=*a++,y=*b++;if(x>='A'&&x<='Z')x+=32;if(y>='A'&&y<='Z')y+=32;if(x!=y)return 0;}return *a==*b;}
+static void append_summon_cards(U builder,U ability,U caster){
+ const wchar_t*id,*owner;
+ wchar_t marker[64];
+ U i,index=sizeof(summon_rows)/sizeof(*summon_rows);
+ if(summon_preview_building||!readable(ability,0x14))return;
+ id=(wchar_t*)P(ability,8);
+ owner=readable(caster,0x14)?(wchar_t*)P(caster,8):0;
+ if(!id||!*id)return;
+ for(i=0;i<sizeof(summon_rows)/sizeof(*summon_rows);i++){
+  if(!equal_id(id,summon_rows[i].ability))continue;
+  if(equal_id(owner,summon_rows[i].caster)){index=i;break;}
+  if(!*summon_rows[i].caster)index=i;
+ }
+ if(index>=sizeof(summon_rows)/sizeof(*summon_rows))return;
+ swprintf(marker,L"<PawSummon=%u>",index);
+ append(builder,marker);
+}
 static int in_game(void){U w=P(base,0x5f3fb8),s=P(base,0x5f3fe4);return w&&s&&P(s,0xf0)==2;}
 static const wchar_t*tr(const wchar_t*key){U text=0,p,manager=P(base,0x5f3fd8);const wchar_t*result=L"";if(!manager)return result;assign((U)&text,key);p=m2(0x71800,manager,(U)&text,base+0x6029c4);if(p&&P(p,0))result=(const wchar_t*)P(p,0);release(text);return result;}
 static U portrait_for(U tip){U i;for(i=0;i<portrait_count;i++)if(portraits[i].tip==tip)return portraits[i].portrait;return 0;}
-static U FC create_tip(U self,U unused){U result=((M0)hooks[0].trampoline)(self,0),name=0,picture;(void)unused;
- if(GetCurrentThreadId()!=thread||!equal((wchar_t*)P(self,0x1c),L"ToolTipGame"))return result;
+static U portrait_texture(U tip,U texture,int update){
+ U i;
+ for(i=0;i<portrait_count;i++)if(portraits[i].tip==tip){
+  if(update)portraits[i].texture=texture;
+  return portraits[i].texture;
+ }
+ return 0;
+}
+static U FC create_tip(U self,U unused){U result=((M0)hooks[0].trampoline)(self,0),name=0,picture;const wchar_t*panel=(wchar_t*)P(self,0x1c);(void)unused;
+ if(GetCurrentThreadId()!=thread||(!equal(panel,L"ToolTipGame")&&
+    !equal(panel,L"PawPinnedTooltip")&&!equal(panel,L"PawSummonPreview")))return result;
  assign((U)&name,L"PawTooltipPortrait");picture=((C2)(base+0x9a864))((U)&name,0);release(name);
  if(picture){U i;for(i=0;i<portrait_count;i++)if(portraits[i].tip==self)break;if(i==portrait_count&&portrait_count<8)portrait_count++;
   if(i<8){U font=font_definition(L"paws_tip_title");portraits[i].tip=self;portraits[i].portrait=picture;m2(0x2b7486,self,picture,0);m1(0x2b7271,picture,0);host->log("tooltip-style","PORTRAIT_CREATED tip=%08x picture=%08x titleFont=%08x size=%u handle=%08x",self,picture,font,font?P(font,0x18):0,font?P(font,0x1c):0);}
- }return result;
+ }
+ if(equal(panel,L"PawPinnedTooltip")||equal(panel,L"ToolTipGame"))
+  create_summon_widgets(self,equal(panel,L"PawPinnedTooltip"));
+ return result;
 }
 static U FC title(U builder,U unused,U def){U result=((M1)hooks[1].trampoline)(builder,0,def),registry,known,i;const wchar_t*name;(void)unused;
  if(builder==last_title_builder)last_title_actor=0;
@@ -107,9 +150,9 @@ static const wchar_t*hint(U def,U owner,U*timing){U i;const wchar_t*id=(wchar_t*
  for(i=0;i<NAME_HINT_COUNT;i++)if(equal(name,name_cache[i])){if(!name_hints[i].timing){*timing=0;break;}*timing=1;}
  return unique_local_hint(name,name_cache,description_cache,NAME_HINT_COUNT);
 }
-static U FC ability(U builder,U unused,U actor_ability,U flag){U def=actor_ability?P(actor_ability,4):0,result,timing=0;const wchar_t*description=L"";float range,cooldown,radius,mana;TooltipFonts fonts={0};(void)unused;
+static U FC ability(U builder,U unused,U actor_ability,U flag){U def=actor_ability?P(actor_ability,4):0,result,timing=0,owner=0;const wchar_t*description=L"";float range,cooldown,radius,mana;TooltipFonts fonts={0};(void)unused;
  if(GetCurrentThreadId()==thread&&in_game()&&def&&(fonts=tooltip_fonts(font_ready)).body){
-  U owner=current_def;
+  owner=current_def;
   if(!owner&&builder==last_title_builder&&last_title_actor&&P(builder,0)){
    const wchar_t*s=(wchar_t*)P(builder,0),*end=wcschr(s,'\n'),*name=(wchar_t*)P(last_title_actor,0x10),*found=name?wcsstr(s,name):0;
    if(found&&(!end||found<end))owner=last_title_actor;
@@ -121,7 +164,7 @@ static U FC ability(U builder,U unused,U actor_ability,U flag){U def=actor_abili
   append(builder,fonts.native);append(builder,BODY_COLOR);
  }
  result=((M2)hooks[2].trampoline)(builder,0,actor_ability,flag);
- if(!*description)return result;
+ if(!*description){if(fonts.body)append_summon_cards(builder,def,owner);return result;}
  append(builder,L"\n");append(builder,fonts.detail);append(builder,DETAIL_COLOR);append(builder,description);
  range=((F1)(base+0x1fb6b9))(actor_ability,0,0);cooldown=((F1)(base+0x1fb5bd))(actor_ability,0,0);radius=F(def,0x38);mana=F(def,0x40);
  append(builder,L"\n");
@@ -130,7 +173,9 @@ static U FC ability(U builder,U unused,U actor_ability,U flag){U def=actor_abili
  if(timing&&cooldown>0&&cooldown<100000){swprintf(temporary,L"\n%ls: %.3g %ls",tr(L"paws_tip_cooldown"),(double)cooldown,tr(L"paws_tip_s"));append(builder,temporary);}
  if(mana>0&&mana<100000){swprintf(temporary,L"  %ls: %.3g",tr(L"paws_tip_mana"),(double)mana);append(builder,temporary);}
  if(P(def,0x50)&&P(def,0x50)<1000){swprintf(temporary,L"  %ls: %u",tr(L"paws_tip_maxTargets"),P(def,0x50));append(builder,temporary);}
- append(builder,fonts.native);append(builder,BODY_COLOR L"\n");return result;
+ append(builder,fonts.native);append(builder,BODY_COLOR L"\n");
+ append_summon_cards(builder,def,owner);
+ return result;
 }
 static U FC ability_list(U builder,U unused,U def,U context){U before=current_def,result,i,shown=0;const wchar_t*id;TooltipFonts fonts;(void)unused;
  if(GetCurrentThreadId()!=thread||!in_game()||!(fonts=tooltip_fonts(font_ready)).body)return((M2)hooks[5].trampoline)(builder,0,def,context);
@@ -155,7 +200,7 @@ static void format(U self,U def){const wchar_t*raw=(wchar_t*)P(self,0x8c),*line,
  if(plain[0]=='('&&(end=wcschr(plain,')'))&&end[1]&&(U)(end-plain)<127){wcsncpy(hotkey,plain+1,end-plain-1);hotkey[end-plain-1]=0;memmove(plain,end+1,(wcslen(end+1)+1)*sizeof(wchar_t));}
  if(!def){cache_actor_titles();for(i=0;i<title_count;i++)if(!titles[i].ambiguous&&equal(titles[i].title,plain)){def=titles[i].def;break;}}
  if(picture&&def&&P(def,0xf0)){m2(0x2b8d4b,picture,P(def,0xf0),0);has_picture=1;}
- if(picture)m1(0x2b7271,picture,has_picture);
+ if(picture){m1(0x2b7271,picture,has_picture);portrait_texture(self,has_picture?P(def,0xf0):0,1);}
  output[0]=0;cat(MARK);cat(fonts.title);
  if(has_picture){scale=((F0)(base+0x2bcff6))(P(base,0x5f3fc0),0);if(!(scale>0&&scale<10))scale=1;swprintf(temporary,L"<SetX=%u>",(U)(44*scale));cat(temporary);}
  cat(plain);cat(fonts.body);cat(BODY_COLOR L"\n");if(has_picture)cat(L" \n \n");else cat(L"\n");
@@ -175,7 +220,10 @@ static void format(U self,U def){const wchar_t*raw=(wchar_t*)P(self,0x8c),*line,
   if(native_icon(*line)){wchar_t icon[2]={*line,0};cat(fonts.native);cat(icon);cat(fonts.body);line++;continue;}
   end=line+1;while(*end&&*end!='<'&&!native_icon(*end))end++;{size_t n=end-line,have=wcslen(output);if(have+n>=65535)break;memcpy(output+have,line,n*sizeof(wchar_t));output[have+n]=0;}line=end;
  }
- assign(self+0x8c,output);
+ if(wcsstr(output,SUMMON_MARKER)){
+  expand_summon_markers(copy,output);
+  assign(self+0x8c,copy);
+ }else assign(self+0x8c,output);
  if(style_count++<1000)host->log("tooltip-style","STYLED tip=%08x source=%08x def=%08x chars=%u picture=%u title=%ls body=%ls detail=%ls",self,P(self,0x74),def,(U)wcslen(output),has_picture,fonts.title,fonts.body,fonts.detail);
 }
 static U FC set_text(U self,U unused,U rectangle,U text,U context){U before=current_def,result;(void)unused;
@@ -187,14 +235,75 @@ static U FC set_text(U self,U unused,U rectangle,U text,U context){U before=curr
 static void measured(U self,float width,float*size){U label=P(self,0x88),ve=label?P(label,0x6c):0,font=ve?P(ve,0xcc):0;union{float f;U u;}w;
  size[0]=size[1]=0;if(!readable(font,0x2c4))return;w.f=width-2*F(self,0xb4);((Measure)(base+0x1b0f17))(self+0x8c,(U)size,font,0,0,w.u,0,0);
 }
-static int recruit_source(U self){
- U widget=P(self,0x74),i;
+static U recruit_editor(U widget){
+ U i;
  /* Both organization-editor definitions are constructed by the same native class. */
  for(i=0;i<16&&readable(widget,12);i++){
-  if(P(widget,0)==base+0x4a4f3c)return 1;
+  if(P(widget,0)==base+0x4a4f3c)return widget;
   widget=P(widget,8);
  }
  return 0;
+}
+static int recruit_source(U self){return recruit_editor(P(self,0x74))!=0;}
+static U float_arg(float value){union{float f;U u;}bits;bits.f=value;return bits.u;}
+#include "pinned_tooltip.h"
+#include "summon_card_widgets.h"
+static CandidatePage read_candidate_page(U bank){
+ return (CandidatePage){P(bank,0x18),P(bank,4),P(bank,0x10)};
+}
+static U FC refresh_candidate_page(U panel,U unused){
+ U result=((M0)hooks[6].trampoline)(panel,0);
+ CandidatePage regular=read_candidate_page(panel+0x74),builders=read_candidate_page(panel+0x94);
+ int more=candidate_page_has_next(regular)||candidate_page_has_next(builders);
+ (void)unused;
+ if(P(panel,0xb8))m1(0x2b7271,P(panel,0xb8),more);
+ return result;
+}
+static U FC next_candidate_page(U panel,U unused){
+ CandidatePage regular=read_candidate_page(panel+0x74),builders=read_candidate_page(panel+0x94);
+ (void)unused;
+ advance_candidate_pages(&regular,&builders);
+ if(P(panel,0x8c)==regular.first&&P(panel,0xac)==builders.first)return 0;
+ P(panel,0x8c)=regular.first;
+ P(panel,0xac)=builders.first;
+ return m0(0x115baf,panel);
+}
+static LRESULT CALLBACK tooltip_window_proc(HWND hwnd,UINT message,WPARAM wp,LPARAM lp){
+ WNDPROC previous=previous_wndproc;
+ if(message==WM_TIMER&&wp==tooltip_timer){
+  tooltip_ui_update();
+  return 0;
+ }
+ if(GetForegroundWindow()==hwnd){
+  if(message==WM_MBUTTONDOWN&&pin_middle_click(hwnd,lp))return 0;
+  if(message==WM_MBUTTONUP&&pin_middle_release())return 0;
+  if(message==WM_LBUTTONDOWN||message==WM_RBUTTONDOWN||
+     message==WM_LBUTTONDBLCLK||message==WM_RBUTTONDBLCLK)pin_outside_click(hwnd,lp);
+  if(message==WM_MOUSEWHEEL){
+   int delta=(short)HIWORD(wp);
+   if(pin_mouse_wheel(hwnd,lp,delta))return 0;
+  }
+ }
+ if(message==WM_NCDESTROY){
+  KillTimer(hwnd,tooltip_timer);
+  wheel_window=0;
+  previous_wndproc=0;
+ }
+ return CallWindowProcW(previous,hwnd,message,wp,lp);
+}
+static void bind_tooltip_wheel(void){
+ HWND hwnd=GetActiveWindow();
+ DWORD pid;
+ if(wheel_window||!hwnd||GetWindowThreadProcessId(hwnd,&pid)!=thread||pid!=GetCurrentProcessId())return;
+ previous_wndproc=(WNDPROC)SetWindowLongPtrW(hwnd,GWLP_WNDPROC,(LONG_PTR)tooltip_window_proc);
+ if(previous_wndproc){
+  wheel_window=hwnd;
+  if(!SetTimer(hwnd,tooltip_timer,16,0)){
+   SetWindowLongPtrW(hwnd,GWLP_WNDPROC,(LONG_PTR)previous_wndproc);
+   wheel_window=0;
+   previous_wndproc=0;
+  }
+ }
 }
 static float recruit_height(void*context,float width){
  U self=(U)context;
@@ -202,7 +311,6 @@ static float recruit_height(void*context,float width){
  measured(self,width,size);
  return size[1]>0?size[1]+2*F(self,0xb8)+.5f:0;
 }
-static U float_arg(float value){union{float f;U u;}bits;bits.f=value;return bits.u;}
 static void recruit_layout(U self,U owner){
  U viewport=P(base,0x5f94d0),wr,hr,frame=P(self,0x10),label=P(self,0x88),view,clip,flags;
  float pad_x=F(self,0xb4),pad_y=F(self,0xb8),width,height;
@@ -235,9 +343,21 @@ static U FC layout(U self,U unused){
  U manager=P(base,0x5f3fc0),ref=manager?P(manager,0x8c):0,owner=ref?P(ref,0):0,result;
  (void)unused;
  result=native_layout(self,owner);
+ if(GetCurrentThreadId()==thread&&in_game()&&P(self,0x74)&&P(self,0x8c)&&
+    starts((wchar_t*)P(self,0x8c),MARK))live_tooltip=self;
  if(owner&&in_game()&&P(self,0x8c)&&starts((wchar_t*)P(self,0x8c),MARK)&&
     recruit_source(self)&&tooltip_fonts(font_ready).body)recruit_layout(self,owner);
+ if(GetCurrentThreadId()==thread&&in_game()&&equal((wchar_t*)P(self,0x1c),L"ToolTipGame"))
+  queue_hover_summon_cards(self);
  return result;
+}
+static int updating_tooltips;
+static void tooltip_ui_update(void){
+ if(updating_tooltips||GetCurrentThreadId()!=thread)return;
+ updating_tooltips=1;
+ update_hover_summon_cards();
+ pin_tick();
+ updating_tooltips=0;
 }
 static int write(U at,const void*bytes,U count){DWORD old,restore;if(!VirtualProtect((void*)at,count,PAGE_EXECUTE_READWRITE,&old))return 0;memcpy((void*)at,bytes,count);VirtualProtect((void*)at,count,old,&restore);FlushInstructionCache(GetCurrentProcess(),(void*)at,count);return 1;}
 static int prepare(U i,U rva,U n,U callback,int handler){unsigned char*memory;U at=base+rva;unsigned char expected[6];hooks[i].at=at;hooks[i].n=n;
@@ -245,13 +365,18 @@ static int prepare(U i,U rva,U n,U callback,int handler){unsigned char*memory;U 
  memcpy(hooks[i].before,(void*)at,n);memory=VirtualAlloc(0,32,MEM_COMMIT|MEM_RESERVE,PAGE_EXECUTE_READWRITE);if(!memory)return 0;memcpy(memory,(void*)at,n);memory[n]=0xe9;*(int*)(memory+n+1)=at+n-((U)memory+n+5);hooks[i].trampoline=memory;
  (void)callback;return 1;
 }
-__declspec(dllexport)int __cdecl K2Plugin_Start(const Host*h){wchar_t marker[MAX_PATH];U i;U callbacks[6]={(U)create_tip,(U)title,(U)ability,(U)set_text,(U)layout,(U)ability_list};unsigned char bytes[16];
+__declspec(dllexport)int __cdecl K2Plugin_Start(const Host*h){wchar_t marker[MAX_PATH];U i;U callbacks[8]={(U)create_tip,(U)title,(U)ability,(U)set_text,(U)layout,(U)ability_list,(U)refresh_candidate_page,(U)next_candidate_page};unsigned char bytes[16];
  if(!h||h->api!=1||wcslen(h->gameDir)>MAX_PATH-50)return 1;swprintf(marker,L"%ls\\paws-unified-tooltips.enabled",h->gameDir);if(GetFileAttributesW(marker)==INVALID_FILE_ATTRIBUTES)return 1;
  host=h;base=h->exeBase;thread=GetCurrentThreadId();
  if(memcmp((void*)(base+0xe77e1),"\x8b\x44\x24\x04\x85\xc0",6)||memcmp((void*)(base+0x2aa7d4),"\x55\x8b\xec\x83\xe4\xf0",6))return 1;
  if(memcmp((void*)(base+0x18279a),"\x8b\x89\xc4\x03\x00\x00\xe8\x14\xc6\xea\xff\x85\xc0\x74\x03\x8b\x40\x1c\xc2\x04\x00",21))return 1;
- if(!prepare(0,0x2aa6b1,5,callbacks[0],0x4440e9)||!prepare(1,0xe77e1,6,callbacks[1],0)||!prepare(2,0xe99aa,5,callbacks[2],0x424410)||!prepare(3,0x2aa15b,5,callbacks[3],0x444086)||!prepare(4,0x2aa7d4,6,callbacks[4],0)||!prepare(5,0xe989b,5,callbacks[5],0x4243e7))return 1;
- for(i=0;i<6;i++){memset(bytes,0x90,hooks[i].n);bytes[0]=0xe9;*(int*)(bytes+1)=callbacks[i]-(hooks[i].at+5);if(!write(hooks[i].at,bytes,hooks[i].n)){while(i-- >0)write(hooks[i].at,hooks[i].before,hooks[i].n);return 1;}}
- host->log("tooltip-style","READY six guarded native UI hooks; hints=%u traits=%u; no simulation changes",HINT_COUNT,TRAIT_HINT_COUNT);return 0;
+ if(memcmp((void*)(base+0x115baf),"\x55\x8b\xec\x51\x53",5)||
+    memcmp((void*)(base+0x115b91),"\x56\x8b\xf1\x8d\x4e\x74",6))return 1;
+ if(!prepare(0,0x2aa6b1,5,callbacks[0],0x4440e9)||!prepare(1,0xe77e1,6,callbacks[1],0)||!prepare(2,0xe99aa,5,callbacks[2],0x424410)||!prepare(3,0x2aa15b,5,callbacks[3],0x444086)||!prepare(4,0x2aa7d4,6,callbacks[4],0)||!prepare(5,0xe989b,5,callbacks[5],0x4243e7)||!prepare(6,0x115baf,5,callbacks[6],0)||!prepare(7,0x115b91,6,callbacks[7],0))return 1;
+ for(i=0;i<8;i++){memset(bytes,0x90,hooks[i].n);bytes[0]=0xe9;*(int*)(bytes+1)=callbacks[i]-(hooks[i].at+5);if(!write(hooks[i].at,bytes,hooks[i].n)){while(i-- >0)write(hooks[i].at,hooks[i].before,hooks[i].n);return 1;}}
+ host->log("tooltip-style","READY native tooltip and candidate page guards; hints=%u traits=%u; no simulation changes",HINT_COUNT,TRAIT_HINT_COUNT);return 0;
 }
-__declspec(dllexport)void __cdecl K2Plugin_Tick(void){}
+__declspec(dllexport)void __cdecl K2Plugin_Tick(void){
+ if(GetCurrentThreadId()!=thread)return;
+ if(!wheel_window&&in_game()&&P(base,0x5f92f4)==4)bind_tooltip_wheel();
+}
