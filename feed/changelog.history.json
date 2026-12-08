@@ -1816,6 +1816,31 @@
         "arcane-wars"
       ],
       "channel": "beta",
+      "version": "0.6.0-beta.15",
+      "publishedAt": "2026-12-08",
+      "title": {
+        "ru": "Paw’s Patch 0.6.0-beta.15 — Arcane Wars",
+        "en": "Paw’s Patch 0.6.0-beta.15 — Arcane Wars",
+        "uk": "Paw’s Patch 0.6.0-beta.15 — Arcane Wars",
+        "cs": "Paw’s Patch 0.6.0-beta.15 — Arcane Wars",
+        "de": "Paw’s Patch 0.6.0-beta.15 — Arcane Wars",
+        "fr": "Paw’s Patch 0.6.0-beta.15 — Arcane Wars"
+      },
+      "body": {
+        "ru": "- Панель F5 снова доходит до нижней полосы интерфейса. Текст на кнопке голосования выровнен по центру.\n- Длинные подсказки бойцов в окне создания рот могут расширяться и смещаться, чтобы текст помещался на экране.",
+        "en": "- The F5 panel extends to the bottom HUD again. The vote button label is vertically centred.\n- Long unit tooltips in the company editor can expand and move to fit on screen.",
+        "uk": "- Панель F5 знову доходить до нижньої смуги інтерфейсу. Текст на кнопці голосування вирівняно по центру.\n- Довгі підказки бійців у вікні створення рот розширюються та зміщуються, щоб текст поміщався на екрані.",
+        "cs": "- Panel F5 opět sahá ke spodní liště. Text hlasovacího tlačítka je svisle vycentrovaný.\n- Dlouhé popisy jednotek v editoru rot se rozšíří a posunou, aby se vešly na obrazovku.",
+        "de": "- Das F5-Fenster reicht wieder bis zur unteren Bedienleiste. Die Beschriftung der Abstimmungsschaltfläche ist vertikal zentriert.\n- Lange Einheiten-Tooltips im Kompanieeditor können breiter werden und sich verschieben, damit sie auf den Bildschirm passen.",
+        "fr": "- Le panneau F5 descend de nouveau jusqu’à la barre inférieure. Le texte du bouton de vote est centré verticalement.\n- Dans l’éditeur de compagnies, les longues infobulles peuvent s’élargir et se déplacer pour tenir à l’écran."
+      }
+    },
+    {
+      "category": "patch",
+      "mods": [
+        "arcane-wars"
+      ],
+      "channel": "beta",
       "version": "0.6.0-beta.14",
       "publishedAt": "2026-12-07",
       "title": {

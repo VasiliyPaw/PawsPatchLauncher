@@ -1,7 +1,15 @@
 {
   "schemaVersion": 1,
-  "version": "0.6.0-beta.14",
+  "version": "0.6.0-beta.15",
   "entries": [
+    {
+      "id": "arcane-060-beta15",
+      "category": "always",
+      "titleRu": "Панель F5 и подсказки найма",
+      "titleEn": "F5 panel and recruitment tooltips",
+      "bodyRu": "- Панель F5 снова доходит до нижней полосы интерфейса. Текст на кнопке голосования выровнен по центру.\n- Длинные подсказки бойцов в окне создания рот могут расширяться и смещаться, чтобы текст помещался на экране.",
+      "bodyEn": "- The F5 panel extends to the bottom HUD again. The vote button label is vertically centred.\n- Long unit tooltips in the company editor can expand and move to fit on screen."
+    },
     {
       "id": "arcane-060-beta14",
       "category": "always",
