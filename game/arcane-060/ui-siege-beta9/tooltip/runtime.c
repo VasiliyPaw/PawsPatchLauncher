@@ -8,6 +8,7 @@
 #include <math.h>
 #include "tooltip_text.h"
 #include "font_readiness.h"
+#include "recruit_tooltip_layout.h"
 #define U unsigned
 #define FC __attribute__((fastcall))
 #define P(a,o) (*(U*)((U)(a)+(o)))
@@ -186,12 +187,56 @@ static U FC set_text(U self,U unused,U rectangle,U text,U context){U before=curr
 static void measured(U self,float width,float*size){U label=P(self,0x88),ve=label?P(label,0x6c):0,font=ve?P(ve,0xcc):0;union{float f;U u;}w;
  size[0]=size[1]=0;if(!readable(font,0x2c4))return;w.f=width-2*F(self,0xb4);((Measure)(base+0x1b0f17))(self+0x8c,(U)size,font,0,0,w.u,0,0);
 }
-static U FC layout(U self,U unused){U manager=P(base,0x5f3fc0),ref=manager?P(manager,0x8c):0,owner=ref?P(ref,0):0,result,i;float old_width,width=360,size[2],available,max_width;static const float widths[]={360,440,520,640,760,900};(void)unused;
+static int recruit_source(U self){
+ U widget=P(self,0x74),i;
+ /* Both organization-editor definitions are constructed by the same native class. */
+ for(i=0;i<16&&readable(widget,12);i++){
+  if(P(widget,0)==base+0x4a4f3c)return 1;
+  widget=P(widget,8);
+ }
+ return 0;
+}
+static float recruit_height(void*context,float width){
+ U self=(U)context;
+ float size[2];
+ measured(self,width,size);
+ return size[1]>0?size[1]+2*F(self,0xb8)+.5f:0;
+}
+static U float_arg(float value){union{float f;U u;}bits;bits.f=value;return bits.u;}
+static void recruit_layout(U self,U owner){
+ U viewport=P(base,0x5f94d0),wr,hr,frame=P(self,0x10),label=P(self,0x88),view,clip,flags;
+ float pad_x=F(self,0xb4),pad_y=F(self,0xb8),width,height;
+ TooltipRect original,box;
+ if(!readable(viewport,0x90)||!readable(frame,0x20)||!readable(label,0x70))return;
+ wr=P(viewport,0x88);hr=P(viewport,0x8c);
+ if(!readable(wr,4)||!readable(hr,4))return;
+ width=F(wr,0);height=F(hr,0);
+ original=(TooltipRect){F(frame,0x10),F(frame,0x14),F(frame,0x18),F(frame,0x1c)};
+ if(!recruit_tooltip_fit(original,width,height,B(owner,0x90)&&B(owner,0xa4),
+                         recruit_height,(void*)self,&box))return;
+ view=P(label,0x6c);clip=readable(view,0xb4)?P(view,0xb0):0;flags=readable(clip,4)?P(clip,0):0;
+ if(!readable(flags,0x99))return;
+ B(flags,0x98)=1;
+ m2(0x2b701c,self,float_arg(box.x),float_arg(box.y));
+ m2(0x2b70ee,self,float_arg(box.width),float_arg(box.height));
+ m2(0x2b701c,label,float_arg(pad_x),float_arg(pad_y));
+ m2(0x2b70ee,label,float_arg(box.width-2*pad_x),float_arg(box.height-2*pad_y));
+ ((M1)P(P(label,0),0xc8))(label,0,self+0x8c);
+}
+static U native_layout(U self,U owner){U result,i;float old_width,width=360,size[2],available,max_width;static const float widths[]={360,440,520,640,760,900};
  if(!owner||!in_game()||!B(owner,0x90)||!P(self,0x8c)||!starts((wchar_t*)P(self,0x8c),MARK)||!tooltip_fonts(font_ready).body)return((M0)hooks[4].trampoline)(self,0);
  old_width=F(owner,0x9c);available=F(owner,0x98)-12;max_width=F(owner,0x94)-8;
  for(i=0;i<6;i++){width=widths[i]<max_width?widths[i]:max_width;measured(self,width,size);if(size[1]+2*F(self,0xb8)<=available||width==max_width)break;}
  F(owner,0x9c)=width;result=((M0)hooks[4].trampoline)(self,0);F(owner,0x9c)=old_width;
  if(F(P(self,0x10),0x14)<0)host->log("tooltip-style","OVERSIZE tip=%08x width=%.2f measured=%.2f available=%.2f",self,(double)width,(double)size[1],(double)available);
+ return result;
+}
+static U FC layout(U self,U unused){
+ U manager=P(base,0x5f3fc0),ref=manager?P(manager,0x8c):0,owner=ref?P(ref,0):0,result;
+ (void)unused;
+ result=native_layout(self,owner);
+ if(owner&&in_game()&&P(self,0x8c)&&starts((wchar_t*)P(self,0x8c),MARK)&&
+    recruit_source(self)&&tooltip_fonts(font_ready).body)recruit_layout(self,owner);
  return result;
 }
 static int write(U at,const void*bytes,U count){DWORD old,restore;if(!VirtualProtect((void*)at,count,PAGE_EXECUTE_READWRITE,&old))return 0;memcpy((void*)at,bytes,count);VirtualProtect((void*)at,count,old,&restore);FlushInstructionCache(GetCurrentProcess(),(void*)at,count);return 1;}

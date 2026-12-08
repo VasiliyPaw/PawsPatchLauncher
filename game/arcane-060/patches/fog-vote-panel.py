@@ -74,8 +74,6 @@ def objectives(raw):
         r'(?m)^\s*L = 18\n\s*T = (?:51|310)\n\s*R = 18r',
         '\n            L = -4000\n            T = -4000\n            R = +240', text)
     assert count == 2
-    text, count = re.subn(r'(\[View\]\s*\{)', r'\1\n\t\tB = +204', text, count=1)
-    assert count == 1
     controls = '''[ButtonClose]
 {
  [View]
@@ -90,7 +88,7 @@ def objectives(raw):
     controls += label('PawFogVoteTitle', 15, 29, 'Medium', 58, '1,.88,.60')
     controls += label('PawFogVoteCount', 58, 25, 'Medium', 24, '1,.88,.60')
     controls += label('PawFogVoteDescription', 91, 39, 'Small', 28, '.85,.88,.93', True)
-    client = label('Client', 8, 24, 'Small', 4, '1,1,1')
+    client = label('Client', 14, 24, 'Small', 4, '1,1,1')
     controls += f'''[PawFogVoteToggle Template=SharedPushButtonWidgetBase]
 {{
  [View]
