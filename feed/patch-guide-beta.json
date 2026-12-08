@@ -1,7 +1,15 @@
 {
   "schemaVersion": 1,
-  "version": "0.6.0-beta.15",
+  "version": "0.6.0-beta.16",
   "entries": [
+    {
+      "id": "arcane-060-beta16",
+      "category": "always",
+      "titleRu": "Подсказки, призыв и роли бойцов",
+      "titleEn": "Tooltips, summons and unit roles",
+      "bodyRu": "- Подсказки можно закрепить нажатием колёсика и прокрутить. При закреплении окно сохраняет размер и положение.\n- Иконки призванных существ видны в описании способности. В закреплённой подсказке наведите на иконку, чтобы увидеть характеристики существа.\n- Захватываемые здания заранее показывают всех бойцов, которых могут открыть для найма. Недоступные карточки выделены серым, а подсказки к ним видны при наведении.\n- Уточнено, какие врождённые свойства меняют получаемый и наносимый урон.\n- Исправлены роли поселенцев, Кровососа и Сейядева, а также значки рот Сайяр. Списки найма больше не дублируют бойцов на последней странице.",
+      "bodyEn": "- Middle-click to pin a tooltip and use the mouse wheel to scroll it. Pinning keeps the tooltip's size and position.\n- Summoned creatures have icons in ability descriptions. Hover over an icon in a pinned tooltip to see the creature's stats.\n- Capturable buildings preview every unit they can unlock. Unavailable cards are greyed out and still show tooltips on hover.\n- Innate trait descriptions now clarify whether they modify damage taken or dealt.\n- Corrected settler, Bloodsoaker and Ceyahdev roles and Saiyar company icons. Recruitment lists no longer repeat units on the last page."
+    },
     {
       "id": "arcane-060-beta15",
       "category": "always",

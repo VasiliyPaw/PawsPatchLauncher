@@ -1816,6 +1816,31 @@
         "arcane-wars"
       ],
       "channel": "beta",
+      "version": "0.6.0-beta.16",
+      "publishedAt": "2026-12-08",
+      "title": {
+        "ru": "Paw’s Patch 0.6.0-beta.16 — Arcane Wars",
+        "en": "Paw’s Patch 0.6.0-beta.16 — Arcane Wars",
+        "uk": "Paw’s Patch 0.6.0-beta.16 — Arcane Wars",
+        "cs": "Paw’s Patch 0.6.0-beta.16 — Arcane Wars",
+        "de": "Paw’s Patch 0.6.0-beta.16 — Arcane Wars",
+        "fr": "Paw’s Patch 0.6.0-beta.16 — Arcane Wars"
+      },
+      "body": {
+        "ru": "- Подсказки можно закрепить нажатием колёсика и прокрутить. При закреплении окно сохраняет размер и положение.\n- Иконки призванных существ видны в описании способности. В закреплённой подсказке наведите на иконку, чтобы увидеть характеристики существа.\n- Захватываемые здания заранее показывают всех бойцов, которых могут открыть для найма. Недоступные карточки выделены серым, а подсказки к ним видны при наведении.\n- Уточнено, какие врождённые свойства меняют получаемый и наносимый урон.\n- Исправлены роли поселенцев, Кровососа и Сейядева, а также значки рот Сайяр. Списки найма больше не дублируют бойцов на последней странице.",
+        "en": "- Middle-click to pin a tooltip and use the mouse wheel to scroll it. Pinning keeps the tooltip's size and position.\n- Summoned creatures have icons in ability descriptions. Hover over an icon in a pinned tooltip to see the creature's stats.\n- Capturable buildings preview every unit they can unlock. Unavailable cards are greyed out and still show tooltips on hover.\n- Innate trait descriptions now clarify whether they modify damage taken or dealt.\n- Corrected settler, Bloodsoaker and Ceyahdev roles and Saiyar company icons. Recruitment lists no longer repeat units on the last page.",
+        "uk": "- Натисніть коліщатко, щоб закріпити підказку, і прокручуйте її коліщатком. Вікно зберігає розмір і положення.\n- В описах здібностей видно іконки прикликаних істот. Наведіть на іконку в закріпленій підказці, щоб побачити характеристики істоти.\n- Будівлі, які можна захопити, заздалегідь показують усіх бійців, яких відкривають для найму. Недоступні картки сірі, але підказки до них доступні.\n- В описах вроджених властивостей уточнено, чи вони змінюють отриману або завдану шкоду.\n- Виправлено ролі поселенців, Кровососа й Сейядева та іконки рот Сайяр. На останній сторінці найму бійці більше не повторюються.",
+        "cs": "- Kliknutím kolečkem připnete nápovědu a otáčením ji posunete. Připnuté okno si zachová velikost i polohu.\n- Popisy schopností zobrazují ikony vyvolaných tvorů. V připnuté nápovědě zobrazíte jejich statistiky najetím na ikonu.\n- Obsaditelné budovy předem ukazují všechny jednotky, které lze odemknout pro nábor. Nedostupné karty jsou šedé a stále mají nápovědu.\n- Popisy vrozených vlastností upřesňují, zda mění utržené, nebo způsobené poškození.\n- Opraveny role osadníků, Bloodsoakera a Ceyahdeva i ikony rot Saiyar. Poslední stránka náboru už neopakuje jednotky.",
+        "de": "- Ein Mittelklick heftet den Tooltip an. Mit dem Mausrad lässt sich sein Inhalt scrollen. Größe und Position bleiben gleich.\n- Fähigkeitsbeschreibungen zeigen Symbole beschworener Kreaturen. Im angehefteten Tooltip erscheinen ihre Werte beim Zeigen auf das Symbol.\n- Eroberbare Gebäude zeigen vorab alle Einheiten, die sie für die Rekrutierung freischalten. Nicht verfügbare Karten sind grau und zeigen weiterhin Tooltips.\n- Angeborene Eigenschaften geben jetzt an, ob sie erlittenen oder verursachten Schaden verändern.\n- Rollen von Siedlern, Bloodsoaker und Ceyahdev sowie Saiyar-Kompaniesymbole wurden korrigiert. Auf der letzten Rekrutierungsseite erscheinen keine Einheiten mehr doppelt.",
+        "fr": "- Un clic de molette épingle l’infobulle. La molette fait défiler son contenu. La taille et la position restent identiques.\n- Les descriptions de capacités affichent les icônes des créatures invoquées. Survolez leur icône dans l’infobulle épinglée pour voir leurs caractéristiques.\n- Les bâtiments capturables affichent à l’avance toutes les unités qu’ils déverrouillent au recrutement. Les cartes indisponibles restent consultables et apparaissent en gris.\n- Les descriptions des traits innés précisent si les dégâts modifiés sont subis ou infligés.\n- Les rôles des colons, de Bloodsoaker et de Ceyahdev ainsi que les icônes des compagnies Saiyar ont été corrigés. La dernière page de recrutement n’affiche plus d’unités en double."
+      }
+    },
+    {
+      "category": "patch",
+      "mods": [
+        "arcane-wars"
+      ],
+      "channel": "beta",
       "version": "0.6.0-beta.15",
       "publishedAt": "2026-12-08",
       "title": {
