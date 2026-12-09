@@ -1,7 +1,15 @@
 {
   "schemaVersion": 1,
-  "version": "0.6.0-beta.16",
+  "version": "0.6.0-beta.17",
   "entries": [
+    {
+      "id": "arcane-060-beta17",
+      "category": "always",
+      "titleRu": "Лимиты рек и подсказки лечения",
+      "titleEn": "River limits and healing tooltips",
+      "bodyRu": "- Максимум рек на случайных картах зависит от размера: 1 на 384–576, 2 на 640–960, 3 на 1024–1536 и 4 на более крупных картах. Настройка «Случайно» соблюдает эти лимиты.\n- Подсказки лечения указывают, кого лечит способность. Подсказки восстановления боевого духа объясняют, какая рота получает прибавку и когда она зависит от числа задетых бойцов.",
+      "bodyEn": "- Random maps allow up to 1 river at sizes 384–576, 2 at 640–960, 3 at 1024–1536 and 4 on larger maps. The Random setting respects the same limits.\n- Healing tooltips identify who is healed. Morale recovery tooltips show which company gains morale and when the gain depends on the number of affected units."
+    },
     {
       "id": "arcane-060-beta16",
       "category": "always",

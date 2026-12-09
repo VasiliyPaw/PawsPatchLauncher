@@ -1816,6 +1816,31 @@
         "arcane-wars"
       ],
       "channel": "beta",
+      "version": "0.6.0-beta.17",
+      "publishedAt": "2026-12-09",
+      "title": {
+        "ru": "Paw’s Patch 0.6.0-beta.17 — Arcane Wars",
+        "en": "Paw’s Patch 0.6.0-beta.17 — Arcane Wars",
+        "uk": "Paw’s Patch 0.6.0-beta.17 — Arcane Wars",
+        "cs": "Paw’s Patch 0.6.0-beta.17 — Arcane Wars",
+        "de": "Paw’s Patch 0.6.0-beta.17 — Arcane Wars",
+        "fr": "Paw’s Patch 0.6.0-beta.17 — Arcane Wars"
+      },
+      "body": {
+        "ru": "- Максимум рек на случайных картах зависит от размера: 1 на 384–576, 2 на 640–960, 3 на 1024–1536 и 4 на более крупных картах. Настройка «Случайно» соблюдает эти лимиты.\n- Подсказки лечения указывают, кого лечит способность. Подсказки восстановления боевого духа объясняют, какая рота получает прибавку и когда она зависит от числа задетых бойцов.",
+        "en": "- Random maps allow up to 1 river at sizes 384–576, 2 at 640–960, 3 at 1024–1536 and 4 on larger maps. The Random setting respects the same limits.\n- Healing tooltips identify who is healed. Morale recovery tooltips show which company gains morale and when the gain depends on the number of affected units.",
+        "uk": "- Максимум річок на випадкових мапах залежить від розміру: 1 на 384–576, 2 на 640–960, 3 на 1024–1536 і 4 на більших мапах. Налаштування «Випадково» враховує ці обмеження.\n- У підказках лікування вказано, кого лікує здібність. Підказки відновлення бойового духу пояснюють, яка рота отримує прибавку і коли вона залежить від кількості зачеплених бійців.",
+        "cs": "- Na náhodných mapách může být nejvýše 1 řeka při velikosti 384–576, 2 při 640–960, 3 při 1024–1536 a 4 na větších mapách. Stejné limity platí pro náhodný počet řek.\n- Nápovědy léčení uvádějí, koho schopnost léčí. Nápovědy obnovy morálky vysvětlují, která rota získá morálku a kdy její přírůstek závisí na počtu zasažených jednotek.",
+        "de": "- Auf Zufallskarten sind bei Größen von 384–576 bis zu 1 Fluss, bei 640–960 bis zu 2, bei 1024–1536 bis zu 3 und auf größeren Karten bis zu 4 Flüsse möglich. Dieselben Grenzwerte gelten für die zufällige Flusszahl.\n- Heilungs-Tooltips nennen die geheilten Einheiten. Tooltips zur Moralerholung zeigen, welche Kompanie Moral erhält und wann der Zuwachs von der Zahl betroffener Einheiten abhängt.",
+        "fr": "- Les cartes aléatoires peuvent avoir jusqu’à 1 rivière de 384 à 576, 2 de 640 à 960, 3 de 1024 à 1536 et 4 sur les cartes plus grandes. Les mêmes limites s’appliquent au nombre de rivières aléatoire.\n- Les infobulles de soin précisent qui est soigné. Les infobulles de récupération du moral indiquent quelle compagnie en bénéficie et quand le gain dépend du nombre d’unités touchées."
+      }
+    },
+    {
+      "category": "patch",
+      "mods": [
+        "arcane-wars"
+      ],
+      "channel": "beta",
       "version": "0.6.0-beta.16",
       "publishedAt": "2026-12-08",
       "title": {
