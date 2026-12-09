@@ -1,5 +1,6 @@
 /* Seeded river paths in terrain-cell coordinates. No simulation RNG or clocks. */
-static int river_limit(int w,int h){int n=(w<h?w:h)/100;return n<1?1:n>10?10:n;}
+#include "river_limits.h"
+static int river_limit(int w,int h){return river_limit_for_map_size(w*2,h*2);}
 static int river_count(int w,int h,U seed,int selected){int limit=river_limit(w,h);return selected<0?(int)(mix(seed^0x68bc21ebU)%(U)(limit+1)):selected>limit?limit:selected;}
 static U river_random(U*s){*s=mix(*s+0x9e3779b9U);return *s;}
 static int river_clamp(int v,int hi){return v<1?1:v>=hi-1?hi-2:v;}

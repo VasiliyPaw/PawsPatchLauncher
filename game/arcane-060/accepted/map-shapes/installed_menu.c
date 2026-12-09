@@ -1,5 +1,6 @@
 /* Add independent rules to the installed native map dialog. Its original
  * climate/profile list and mixed-biome configuration remain authoritative. */
+#include "river_limits.h"
 typedef unsigned int U;
 typedef unsigned short W;
 #define P(a,o) (*(U*)((U)(a)+(o)))
@@ -28,7 +29,7 @@ static Menu*context(Data*d,U menu){U i;for(i=0;i<4;i++)if(d->menus[i].menu==menu
 static U rule(U rules,const char*name){U i,items=P(rules,0xc),count=P(rules,0x10);if(!items||count>256)return 0;for(i=0;i<count;i++){U p=items+i*12,def=P(p,0);if(def&&same((W*)P(def,8),name))return p;}return 0;}
 static U maximum(Data*d,U menu,U*key){U drop=P(menu,0x138),item=drop?m0(d,0x2a22d2,P(drop,0x6c)):0,ptr;W*s;int w=0,h=0;
  if(item){ptr=((M0)P(P(item,0),8))(item,0);s=ptr?(W*)P(ptr,0):0;if(s){while(*s>='0'&&*s<='9')w=w*10+*s++-'0';while(*s&&(*s<'0'||*s>'9'))s++;while(*s>='0'&&*s<='9')h=h*10+*s++-'0';}}
- if(key)*key=0;if(w<128||h<128||w>4096||h>4096)return 1;if(key)*key=(U)w*4096+(U)h;w=(w<h?w:h)/200;return w>10?10:w<1?1:(U)w;
+ if(key)*key=0;if(w<128||h<128||w>4096||h>4096)return 1;if(key)*key=(U)w*4096+(U)h;return (U)river_limit_for_map_size(w,h);
 }
 static void populate(Menu*m,U widget,U record,U max,U random){Data*d=m->d;U def=P(record,0),values=P(def,0x34),i,index=P(record,8);
  if(index>max&&index!=random){index=max;m2(d,0x296c07,m->menu+0xfc,def,index);}
@@ -82,7 +83,7 @@ EXPORT U menu_launch_settings(Data*d){U session,info,prefs,r,key,value,maximum;i
  info=P(session,0x80);if(!info||!P(info,0x50)||!rule(info+0x20,"FogOfWar"))return 0;
  prefs=P(d->image,0x5f9a0c);if(prefs)m1(d,0x142fe0,prefs,info+0x20);
  w=map_integer(*(float*)(info+0x3c));h=map_integer(*(float*)(info+0x40));if(w<128||h<128||w>4096||h>4096)return 1;
- key=(U)w*4096+(U)h;maximum=(U)((w<h?w:h)/200);if(maximum<1)maximum=1;if(maximum>10)maximum=10;
+ key=(U)w*4096+(U)h;maximum=(U)river_limit_for_map_size(w,h);
  if(d->settingsGet){
   r=rule(info+0x20,"PawsRivers");if(r&&!*(unsigned char*)(r+4)){value=((C3)d->settingsGet)(0,key,P(r,8));if(value<=17){if(value!=17&&value>maximum)value=maximum;m2(d,0x296c07,info+0x20,P(r,0),value);}}
   r=rule(info+0x20,"PawsMapShape");if(r&&!*(unsigned char*)(r+4)){value=((C3)d->settingsGet)(1,0,P(r,8));if(value<=3)m2(d,0x296c07,info+0x20,P(r,0),value);}

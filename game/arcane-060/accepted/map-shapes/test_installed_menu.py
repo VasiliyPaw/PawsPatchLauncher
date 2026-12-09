@@ -35,7 +35,18 @@ for image,cave in [(BASE,0x10000000),(0x230000,0x19000000)]:
   uc.reg_write(UC_X86_REG_EAX,value);uc.reg_write(UC_X86_REG_EIP,r(sp));uc.reg_write(UC_X86_REG_ESP,sp+4+n*4)
  for off in (0x2a22d2,0x2a2a1e,0x2a294a,0x2a2a38,0x296c07):u.hook_add(UC_HOOK_CODE,native,begin=image+off,end=image+off)
  u.hook_add(UC_HOOK_CODE,native,begin=0x31000100,end=0x31000100)
- for width,height,index,maximum in [(256,256,17,1),(384,384,17,1),(512,512,2,2),(768,768,6,3),(1024,1024,17,5),(1280,1280,17,6),(2048,2048,17,10),(256,1024,8,1)]:
+ sizes = {
+   1: (384,448,512,576),
+   2: (640,704,768,832,896,960),
+   3: (1024,1152,1280,1408,1536),
+   4: (1664,1792,1920,2048),
+ }
+ cases = [(side,side,index,cap) for cap,sides in sizes.items() for side in sides for index in (0,10,17)]
+ cases += [(256,1024,8,1),(1792,640,8,2),(1536,2048,8,3),(1538,2048,8,4)]
+ for width,height,index,maximum in cases:
+  sp=0x3000f000;w(sp,0x31000f00);w(sp+4,width//2);w(sp+8,height//2);u.reg_write(UC_X86_REG_ESP,sp)
+  u.emu_start(cave+meta['exports']['river_maximum'],0x31000f00,count=1000)
+  assert u.reg_read(UC_X86_REG_EAX)==maximum and u.reg_read(UC_X86_REG_ESP)==sp+4;checks+=1
   ws(text,f'{width} x {height}');w(records+8,index);w(records+12+8,2);w(m+24,0);sp=0x3000f000;w(sp,0x31000f00);w(sp+4,data);w(sp+8,menu);u.reg_write(UC_X86_REG_ESP,sp)
   u.emu_start(cave+meta['exports']['menu_rivers_refresh'],0x31000f00,count=200000)
   assert u.reg_read(UC_X86_REG_ESP)==sp+4;checks+=1
@@ -62,12 +73,14 @@ for image,cave in [(BASE,0x10000000),(0x230000,0x19000000)]:
   sp=0x3000f000;u.mem_write(sp,struct.pack('<'+'I'*(len(values)+1),0x31000f00,*values));u.reg_write(UC_X86_REG_ESP,sp);u.emu_start(cave+meta['exports'][name],0x31000f00,count=200000);assert u.reg_read(UC_X86_REG_ESP)==sp+4
  call('menu_settings',[data,0x31000200,0x31000300]);w(m+36,0)
  ws(text,'512 x 512');w(records+8,2);w(records+20,3);call('menu_rivers_refresh',[data,menu]);call('menu_remember',[data,menu])
- assert prefs[0,512*4096+512]==2 and prefs[1,0]==3;checks+=1
+ assert prefs[0,512*4096+512]==1 and prefs[1,0]==3;checks+=1
  ws(text,'1280 x 1280');call('menu_rivers_refresh',[data,menu]);assert r(records+8)==17 and r(records+20)==3;checks+=1
- w(records+8,6);call('menu_remember',[data,menu]);ws(text,'512 x 512');call('menu_rivers_refresh',[data,menu]);assert r(records+8)==2;checks+=1
+ prefs[0,1280*4096+1280]=6
+ prefs[0,512*4096+512]=2
+ ws(text,'512 x 512');call('menu_rivers_refresh',[data,menu]);assert r(records+8)==1;checks+=1
  ws(text,'384 x 384');call('menu_rivers_refresh',[data,menu]);assert r(records+8)==17;call('menu_remember',[data,menu]);checks+=1
- w(records+8,0);call('menu_remember',[data,menu]);ws(text,'1280 x 1280');call('menu_rivers_refresh',[data,menu]);assert r(records+8)==6;checks+=1
- w(m+36,0);w(records+8,17);w(records+20,0);call('menu_rivers_refresh',[data,menu]);assert r(records+8)==6 and r(records+20)==3;checks+=1
+ w(records+8,0);call('menu_remember',[data,menu]);ws(text,'1280 x 1280');call('menu_rivers_refresh',[data,menu]);assert r(records+8)==3;checks+=1
+ w(m+36,0);w(records+8,17);w(records+20,0);call('menu_rivers_refresh',[data,menu]);assert r(records+8)==3 and r(records+20)==3;checks+=1
  ws(text,'384 x 384');call('menu_rivers_refresh',[data,menu]);assert r(records+8)==0;checks+=1
  # Launch directly from the lobby after a fresh process: the saved native
  # FogOfWar preference and custom rules reach the live session map settings
@@ -84,7 +97,7 @@ for image,cave in [(BASE,0x10000000),(0x230000,0x19000000)]:
   if bytes(uc.mem_read(launchRules+28,1))==b"\0":w(launchRules+32,0)
   uc.reg_write(UC_X86_REG_EIP,r(sp));uc.reg_write(UC_X86_REG_ESP,sp+8)
  u.hook_add(UC_HOOK_CODE,merge,begin=image+0x142fe0,end=image+0x142fe0)
- call('menu_launch_settings',[data]);assert r(launchRules+8)==6 and r(launchRules+20)==3 and r(launchRules+32)==0 and len(merges)==1;checks+=1
+ call('menu_launch_settings',[data]);assert r(launchRules+8)==3 and r(launchRules+20)==3 and r(launchRules+32)==0 and len(merges)==1;checks+=1
  for mode in [1,2,3,4,5]:
   w(session+0x64,mode);call('menu_launch_settings',[data]);assert len(merges)==1;checks+=1
  w(session+0x64,0);w(session+0xf0,3);call('menu_launch_settings',[data]);assert len(merges)==1;checks+=1
