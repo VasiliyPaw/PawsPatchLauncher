@@ -1862,6 +1862,31 @@
         "arcane-wars"
       ],
       "channel": "beta",
+      "version": "0.6.1-beta.2",
+      "publishedAt": "2026-12-13",
+      "title": {
+        "ru": "Paw’s Patch 0.6.1-beta.2 — Arcane Wars",
+        "en": "Paw’s Patch 0.6.1-beta.2 — Arcane Wars",
+        "uk": "Paw’s Patch 0.6.1-beta.2 — Arcane Wars",
+        "cs": "Paw’s Patch 0.6.1-beta.2 — Arcane Wars",
+        "de": "Paw’s Patch 0.6.1-beta.2 — Arcane Wars",
+        "fr": "Paw’s Patch 0.6.1-beta.2 — Arcane Wars"
+      },
+      "body": {
+        "ru": "- Исправлено зависание, которое могло возникнуть при попадании стрел и болтов в здания. Снаряды по-прежнему застревают в моделях.",
+        "en": "- Fixed a freeze that could occur when arrows or bolts hit buildings. Projectiles still stick in the models.",
+        "uk": "- Виправлено зависання, яке могло виникати під час влучання стріл і болтів у будівлі. Снаряди й далі застрягають у моделях.",
+        "cs": "- Opraveno zamrznutí hry, ke kterému mohlo dojít při zásahu budovy šípem nebo střelou z kuše. Střely se do modelů nadále zabodávají.",
+        "de": "- Ein möglicher Stillstand beim Einschlag von Pfeilen oder Bolzen in Gebäuden wurde behoben. Die Geschosse bleiben weiterhin in den Modellen stecken.",
+        "fr": "- Correction d’un blocage qui pouvait survenir lorsque des flèches ou des carreaux touchaient des bâtiments. Les projectiles continuent à se planter dans les modèles."
+      }
+    },
+    {
+      "category": "patch",
+      "mods": [
+        "arcane-wars"
+      ],
+      "channel": "beta",
       "version": "0.6.1-beta.1",
       "publishedAt": "2026-12-13",
       "title": {

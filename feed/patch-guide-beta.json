@@ -1,7 +1,15 @@
 {
   "schemaVersion": 1,
-  "version": "0.6.1-beta.1",
+  "version": "0.6.1-beta.2",
   "entries": [
+    {
+      "id": "arcane-0.6.1-beta.2",
+      "category": "always",
+      "titleRu": "Arcane Wars 0.6.1-beta.2",
+      "titleEn": "Arcane Wars 0.6.1-beta.2",
+      "bodyRu": "- Исправлено зависание, которое могло возникнуть при попадании стрел и болтов в здания. Снаряды по-прежнему застревают в моделях.",
+      "bodyEn": "- Fixed a freeze that could occur when arrows or bolts hit buildings. Projectiles still stick in the models."
+    },
     {
       "id": "arcane-061-beta1",
       "category": "always",
