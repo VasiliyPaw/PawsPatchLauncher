@@ -1857,6 +1857,31 @@
   ],
   "beta": [
     {
+      "category": "patch",
+      "mods": [
+        "arcane-wars"
+      ],
+      "channel": "beta",
+      "version": "0.6.1-beta.1",
+      "publishedAt": "2026-12-13",
+      "title": {
+        "ru": "Paw’s Patch 0.6.1-beta.1 — Arcane Wars",
+        "en": "Paw’s Patch 0.6.1-beta.1 — Arcane Wars",
+        "uk": "Paw’s Patch 0.6.1-beta.1 — Arcane Wars",
+        "cs": "Paw’s Patch 0.6.1-beta.1 — Arcane Wars",
+        "de": "Paw’s Patch 0.6.1-beta.1 — Arcane Wars",
+        "fr": "Paw’s Patch 0.6.1-beta.1 — Arcane Wars"
+      },
+      "body": {
+        "ru": "- В лаунчере можно включить Vulkan через DXVK 3.2.1. По умолчанию игра запускается на Direct3D 9. Улучшена производительность в крупных сражениях.\n- Роты ходят по широким мостам, а дальнобойные бойцы атакуют их со своей дистанции.\n- При продолжении сетевой партии сохраняются разведка окраины и настройки автопостройки каждого королевства.\n- Добавлены общее управление для союзников, динамический лимит героев и прокачка рот и героев за золото.",
+        "en": "- The launcher can enable Vulkan through DXVK 3.2.1. Direct3D 9 remains the default. Improved performance in large battles.\n- Companies cross wider bridges, and ranged units can attack them from their weapons’ range.\n- Resumed multiplayer games retain explored map edges and each kingdom’s automatic construction settings.\n- Added shared allied control, a dynamic hero limit and gold-funded company and hero training.",
+        "uk": "- У лаунчері можна ввімкнути Vulkan через DXVK 3.2.1. За замовчуванням гра запускається на Direct3D 9. Поліпшено продуктивність у великих боях.\n- Роти переходять ширші мости, а бійці дальнього бою атакують їх з відстані своєї зброї.\n- Під час продовження мережевої гри зберігаються розвідка окраїн мапи й налаштування автобудівництва кожного королівства.\n- Додано спільне керування союзників, динамічний ліміт героїв і навчання рот та героїв за золото.",
+        "cs": "- V launcheru lze zapnout Vulkan přes DXVK 3.2.1. Výchozí zůstává Direct3D 9. Zlepšil se výkon ve velkých bitvách.\n- Roty přecházejí širší mosty a jednotky na ně útočí z dostřelu svých zbraní.\n- Při pokračování hry více hráčů zůstávají prozkoumané okraje mapy i nastavení automatické výstavby každého království.\n- Přibylo sdílené ovládání spojenců, dynamický limit hrdinů a výcvik rot a hrdinů za zlato.",
+        "de": "- Im Launcher lässt sich Vulkan über DXVK 3.2.1 aktivieren. Direct3D 9 bleibt die Standardeinstellung. Die Leistung in großen Schlachten wurde verbessert.\n- Kompanien überqueren breitere Brücken. Fernkämpfer greifen sie aus der Reichweite ihrer Waffen an.\n- Beim Fortsetzen von Mehrspielerpartien bleiben erkundete Kartenränder und die automatischen Baueinstellungen jedes Königreichs erhalten.\n- Hinzu kommen gemeinsame Steuerung für Verbündete, ein dynamisches Heldenlimit und Ausbildung von Kompanien und Helden gegen Gold.",
+        "fr": "- Le lanceur permet d’activer Vulkan via DXVK 3.2.1. Direct3D 9 reste utilisé par défaut. Les performances dans les grandes batailles ont été améliorées.\n- Les compagnies traversent des ponts plus larges. Les unités à distance peuvent les attaquer à la portée de leurs armes.\n- La reprise d’une partie multijoueur conserve les abords explorés de la carte et les réglages de construction automatique de chaque royaume.\n- Ajout du contrôle partagé entre alliés, d’une limite dynamique de héros et de l’entraînement des compagnies et héros contre de l’or."
+      }
+    },
+    {
       "category": "launcher",
       "version": "1.0.30",
       "publishedAt": "2026-12-13",

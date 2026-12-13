@@ -1,7 +1,15 @@
 {
   "schemaVersion": 1,
-  "version": "0.6.0-beta.17",
+  "version": "0.6.1-beta.1",
   "entries": [
+    {
+      "id": "arcane-0.6.1-beta.1",
+      "category": "always",
+      "titleRu": "Arcane Wars 0.6.1-beta.1",
+      "titleEn": "Arcane Wars 0.6.1-beta.1",
+      "bodyRu": "- В лаунчере можно включить Vulkan через DXVK 3.2.1. По умолчанию игра запускается на Direct3D 9. Улучшена производительность в крупных сражениях.\n- Роты ходят по широким мостам, а дальнобойные бойцы атакуют их со своей дистанции.\n- При продолжении сетевой партии сохраняются разведка окраины и настройки автопостройки каждого королевства.\n- Добавлены общее управление для союзников, динамический лимит героев и прокачка рот и героев за золото.",
+      "bodyEn": "- The launcher can enable Vulkan through DXVK 3.2.1. Direct3D 9 remains the default. Improved performance in large battles.\n- Companies cross wider bridges, and ranged units can attack them from their weapons’ range.\n- Resumed multiplayer games retain explored map edges and each kingdom’s automatic construction settings.\n- Added shared allied control, a dynamic hero limit and gold-funded company and hero training."
+    },
     {
       "id": "arcane-060-beta17",
       "category": "always",
