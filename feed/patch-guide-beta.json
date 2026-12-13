@@ -1,7 +1,15 @@
 {
   "schemaVersion": 1,
-  "version": "0.6.1-beta.2",
+  "version": "0.6.1-beta.3",
   "entries": [
+    {
+      "id": "arcane-0.6.1-beta.3",
+      "category": "always",
+      "titleRu": "Arcane Wars 0.6.1-beta.3",
+      "titleEn": "Arcane Wars 0.6.1-beta.3",
+      "bodyRu": "- Погибшие бойцы сразу перестают давать обзор. Разведанная местность остаётся видна под туманом войны.\n- Эффекты на телах плавно исчезают за 5 секунд. Все виды горения, включая огонь на осадных машинах, затухают к концу второй минуты.",
+      "bodyEn": "- Fallen units stop granting vision immediately. Explored terrain remains visible under the fog of war.\n- Effects on corpses fade out over 5 seconds. All burning effects, including fire on siege engines, fade out by the two-minute mark."
+    },
     {
       "id": "arcane-0.6.1-beta.2",
       "category": "always",
