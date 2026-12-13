@@ -11,8 +11,10 @@ internal static class VulkanRendererTests
         var checks=0;
         void Check(bool v,string m){checks++;if(!v)throw new Exception("Vulkan renderer: "+m);}
         var repo=Directory.GetCurrentDirectory();
-        var envelope=JsonSerializer.Deserialize(File.ReadAllText(Path.Combine(repo,"feed/v3/beta.json")),LauncherJsonContext.Default.SignedFeedEnvelope)!;
+        var fixture=Environment.GetCommandLineArgs().FirstOrDefault(a=>a.StartsWith("--vulkan-feed="))?["--vulkan-feed=".Length..] ?? Path.Combine(repo,"feed/v3/beta.json");
+        var envelope=JsonSerializer.Deserialize(File.ReadAllText(fixture),LauncherJsonContext.Default.SignedFeedEnvelope)!;
         var feed=JsonSerializer.Deserialize(Convert.FromBase64String(envelope.Payload),LauncherJsonContext.Default.ChannelManifest)!;
+        feed.Packages.RemoveAll(p=>p.Id==VulkanRenderer.PackageId); // Isolate both pre-release and published catalogs.
         var overlay=new PackageRelease{Id=VulkanRenderer.PackageId,Version="0.6.1-beta.1",Priority=1900,Experimental=true,ExecutableIndependent=false,Mods=[GameMod.ArcaneWars],DependsOn=["pawpatch-core","arcane-runtime"]};
         var original=ModLibrary.ContentId(feed,GameMod.ArcaneWars);feed.Packages.Add(overlay);
         Check(ModLibrary.ContentId(feed,GameMod.ArcaneWars)==original,"local renderer changes gameplay identity");

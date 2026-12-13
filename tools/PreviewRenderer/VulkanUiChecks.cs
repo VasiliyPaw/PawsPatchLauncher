@@ -15,6 +15,7 @@ internal static class VulkanUiChecks
         if(!ActivityStore.IsSmokeTest||ActivityStore.LocalTestProfile is null)throw new InvalidOperationException("Isolated profile required");
         var envelope=JsonSerializer.Deserialize(File.ReadAllText(Path.Combine(repo,"feed/v3/beta.json")),LauncherJsonContext.Default.SignedFeedEnvelope)!;
         var feed=JsonSerializer.Deserialize(Convert.FromBase64String(envelope.Payload),LauncherJsonContext.Default.ChannelManifest)!;
+        feed.Packages.RemoveAll(p=>p.Id==VulkanRenderer.PackageId);
         var package=new PackageRelease{Id=VulkanRenderer.PackageId,Version="0.6.1-beta.1",Priority=1900,Mods=[GameMod.ArcaneWars],ExecutableIndependent=false};feed.Packages.Add(package);
         var w=new MainWindow(new LauncherConfiguration{FeedUrls=[],BetaFeedUrls=[]},null);
         const BindingFlags flags=BindingFlags.Instance|BindingFlags.NonPublic;
