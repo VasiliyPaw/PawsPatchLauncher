@@ -158,6 +158,8 @@ public static class Program
         if (communityChecks) { CommunityChecks.Run(language,Path.GetDirectoryName(Path.GetFullPath(args[0]))!); app.Shutdown(); return; }
         if (Environment.GetCommandLineArgs().FirstOrDefault(a => a.StartsWith("--paw-components-checks=")) is { } componentProbe) { PawComponentsChecks.Run(language, Path.GetDirectoryName(Path.GetFullPath(args[0]))!, componentProbe.Split('=', 2)[1]); app.Shutdown(); return; }
         if (pureOptionsConfig is not null) { PureOptionsUiChecks.Run(pureOptionsConfig); app.Shutdown(); return; }
+        var vulkanRepo = Environment.GetCommandLineArgs().FirstOrDefault(a => a.StartsWith("--vulkan-checks="))?["--vulkan-checks=".Length..];
+        if (vulkanRepo is not null) { VulkanUiChecks.Run(language, Path.GetDirectoryName(Path.GetFullPath(args[0]))!, vulkanRepo); app.Shutdown(); return; }
         if (friendConfigurationCardChecks) { FriendConfigurationCardChecks.Run(language, Path.GetDirectoryName(Path.GetFullPath(args[0]))!); app.Shutdown(); return; }
         if (popupScrollChecks) { PopupScrollChecks.Run(Path.GetDirectoryName(Path.GetFullPath(args[0]))!); app.Shutdown(); return; }
         if (mediaProbe is not null) { MediaLayoutChecks.Probe(new Uri(mediaProbe)); app.Shutdown(); return; }

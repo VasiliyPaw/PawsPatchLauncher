@@ -113,6 +113,8 @@ public static class DiagnosticsCollector
         builder.AppendLine($"Created UTC: {DateTimeOffset.UtcNow:O}");
         builder.AppendLine($"Launcher: {version.Major}.{version.Minor}.{version.Build}");
         builder.AppendLine($"Configuration: {ConfigurationCode.Create(settings)}");
+        builder.AppendLine($"Preferred Arcane renderer: {(settings.ArcaneVulkan ? "Vulkan" : "Direct3D 9")}");
+        builder.AppendLine($"Applied Arcane renderer: {(state.AppliedSettings is null ? "unknown" : state.AppliedSettings.ArcaneVulkan ? "Vulkan" : "Direct3D 9")}");
         builder.AppendLine($"Selected mod/channel: {settings.Mod}/{settings.Channel}; text: {(GameLanguages.Text(settings))}; speech: {GameLanguages.Voice(settings)}");
         builder.AppendLine($"Applied configuration: {(state.AppliedSettings is null ? "none" : ConfigurationCode.Create(state.AppliedSettings))}");
         builder.AppendLine($"Applied release: {state.ReleaseId ?? "none"}; applied base EXE SHA256: {state.BaseGameSha256 ?? "unknown"}");

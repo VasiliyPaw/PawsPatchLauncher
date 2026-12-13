@@ -207,6 +207,7 @@ public partial class MainWindow
         try
         {
             ConfigurationCode.Apply(source, _settings);
+            if (release is not null) _settings.ArcaneVulkan = source.ArcaneVulkan;
             _settings.PinnedRelease = release;
             _settings.PreparedChannel = null; _settings.PreparedFeedFingerprint = null;
             SyncPatchChannelControls();

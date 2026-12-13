@@ -22,6 +22,7 @@ public static class FriendConfiguration
         GameLanguages.SetText(result, GameLanguages.Text(local));
         result.GameVoiceLanguage = GameLanguages.Voice(local);
         result.FactionVoiceLanguages = CustomVoices.Copy(local);
+        result.ArcaneVulkan = local.ArcaneVulkan && VulkanRenderer.Eligible(result);
         return result;
     }
 

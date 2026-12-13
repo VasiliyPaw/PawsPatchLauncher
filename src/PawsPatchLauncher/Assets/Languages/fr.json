@@ -1443,5 +1443,6 @@
   "Shared race, faction and difficulty selection for AI players in the lobby.": "Le choix commun de la race, de la faction et de la difficulté des joueurs IA dans le salon.",
   "Surviving lair defenders can return to battle without waiting for full health.": "Les défenseurs survivants des repaires peuvent reprendre le combat sans attendre d’être entièrement soignés.",
   "On": "Activé",
-  "Off": "Désactivé"
+  "Off": "Désactivé",
+  "Experimental graphics renderer for Arcane Wars Beta. On: Vulkan. Off: Direct3D 9. The renderer is downloaded once and switched from the cache. This choice stays on your computer when sharing configurations.": "Moteur de rendu expérimental pour la bêta d’Arcane Wars. Activé : Vulkan. Désactivé : Direct3D 9. Le moteur est téléchargé une seule fois, puis chargé depuis le cache. Le partage de configurations conserve votre choix."
 }

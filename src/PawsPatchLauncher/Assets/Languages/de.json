@@ -1443,5 +1443,6 @@
   "Shared race, faction and difficulty selection for AI players in the lobby.": "Gemeinsame Auswahl von Volk, Fraktion und Schwierigkeit der KI-Spieler in der Lobby.",
   "Surviving lair defenders can return to battle without waiting for full health.": "Überlebende Lagerverteidiger können ohne vollständige Heilung wieder in den Kampf ziehen.",
   "On": "An",
-  "Off": "Aus"
+  "Off": "Aus",
+  "Experimental graphics renderer for Arcane Wars Beta. On: Vulkan. Off: Direct3D 9. The renderer is downloaded once and switched from the cache. This choice stays on your computer when sharing configurations.": "Experimenteller Grafikrenderer für die Beta von Arcane Wars. Ein: Vulkan. Aus: Direct3D 9. Der Renderer wird einmal heruntergeladen und danach aus dem Cache gewechselt. Beim Teilen von Konfigurationen bleibt Ihre Wahl erhalten."
 }

@@ -16,7 +16,7 @@ public sealed record FriendCopyPlan(FriendCopyAction Action, bool Repair, int Do
         var packages = ModLibrary.Packages(channel, selection.Mod);
         var missing = packages.Where(p => !locallyAvailable(p)).ToList();
         var languages = GamePackageSelector.Select(channel, selection, selection.RussianLocalization, selection.CustomPlayerColors)
-            .Where(GameLanguages.IsLanguage).Where(p => !locallyAvailable(p));
+            .Where(p => GameLanguages.IsLanguage(p) || p.Id == VulkanRenderer.PackageId).Where(p => !locallyAvailable(p));
         var downloads = missing.Concat(languages).DistinctBy(p => p.Id).Count();
         if (installed is null || installed.Mod != selection.Mod || installed.Channel != selection.Channel)
             return new(FriendCopyAction.Install, false, downloads);

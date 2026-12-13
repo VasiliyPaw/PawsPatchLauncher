@@ -26,6 +26,8 @@ public sealed class UserSettings
     public PureComponentSelection ImmortalsComponents { get; set; } = new();
     public bool ModNoticeSeen { get; set; }
     public bool DataOnly { get; set; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public bool ArcaneVulkan { get; set; }
     public string CompatibilityNoticeRead { get; set; } = "";
     public bool NotificationSoundEnabled { get; set; } = true;
     public bool ShareGameActivity { get; set; } = true;

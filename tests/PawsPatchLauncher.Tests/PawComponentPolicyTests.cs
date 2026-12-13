@@ -9,6 +9,7 @@ internal static class PawComponentPolicyTests
     internal static async Task RunAsync()
     {
         SettingsExchangeTests.Run();
+        await VulkanRendererTests.RunAsync();
         var count = 0;
         void Check(bool value, string reason) { if (!value) throw new Exception("Component contract: " + reason); count++; }
         Check(PawComponentPolicy.Enabled && !PawComponentsTestPolicy.Enabled, "production policy/environment gates");

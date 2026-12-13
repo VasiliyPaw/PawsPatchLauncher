@@ -44,6 +44,7 @@ public partial class MainWindow
         [ImprovedAiCard] = GameMod.ImprovedAiSelected(_settings).ToString(),
         [PureLairCard] = GameMod.PureComponents(_settings).WoundedLairDefenders.ToString(),
         [PowersShardsCard] = _settings.DisablePowersAndShards.ToString(),
+        [VulkanCard] = _settings.ArcaneVulkan.ToString(),
         [OosModuleCard] = GameMod.DesyncSelected(_settings).ToString(),
         [RoamingSpawnCard] = GameMod.IsArcaneWars(_settings) ? _settings.RoamingSpawnMode : GameMod.PureComponents(_settings).RoamingSpawnMode,
         [SettingsPanel] = _settings.Language,

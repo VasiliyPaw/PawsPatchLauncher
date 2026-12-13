@@ -228,6 +228,7 @@ public partial class MainWindow
             if (pureBeta) IndependentHostilityCard.Visibility = RoamingSpawnCard.Visibility = AdditionalRoamingCard.Visibility = Visibility.Visible;
             RefreshTestComponentControls();
             SyncPatchChannelControls();
+            RefreshVulkanControls();
         }
         finally { _initializing = previous; }
     }

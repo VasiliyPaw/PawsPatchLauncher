@@ -22,6 +22,10 @@ try {
             (Join-Path $taskReports 'fixture.png') --smoke-test --friend-configuration-card-checks `
             "--language=$taskLanguage" "--test-profile=$taskProfile"
         if($LASTEXITCODE -ne 0){throw "Player profile/configuration controls failed: $taskLanguage"}
+        & $DotnetPath (Join-Path $taskRoot 'artifacts/bin/PreviewRenderer/release/PreviewRenderer.dll') `
+            (Join-Path $taskReports 'fixture.png') --smoke-test "--vulkan-checks=$taskRepo" `
+            "--language=$taskLanguage" "--test-profile=$taskProfile"
+        if($LASTEXITCODE -ne 0){throw "Vulkan controls failed: $taskLanguage"}
     }
 }
 finally { Pop-Location }

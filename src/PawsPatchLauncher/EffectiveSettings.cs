@@ -49,6 +49,7 @@ public static class EffectiveSettings
             }
         }
         PawComponentPolicy.ApplyRuntimeDefaults(active);
+        active.ArcaneVulkan &= VulkanRenderer.Eligible(active);
         return active;
     }
 
@@ -88,6 +89,7 @@ public static class EffectiveSettings
         active.LegacyComponentRuntime = false;
         PawComponentPolicy.ApplyRuntimeDefaults(active);
         PawComponentPolicy.ClampToAvailableRuntime(active, feed);
+        active.ArcaneVulkan &= VulkanRenderer.Available(active, feed);
         return active;
     }
 }

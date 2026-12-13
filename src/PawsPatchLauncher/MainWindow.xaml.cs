@@ -720,7 +720,7 @@ public partial class MainWindow : Window
             EnsureGameClosed();
             var factionVoicePlan = await FactionVoiceRuntime.PrepareAsync(_game.Directory, state.AppliedSettings ?? GetEffectiveSettings());
             var factionVoiceStarted = DateTimeOffset.UtcNow;
-            var process = _startGameProcess(new ProcessStartInfo(executable) { WorkingDirectory = _game.Directory, UseShellExecute = true })
+            var process = _startGameProcess(VulkanRenderer.StartInfo(executable, _game.Directory, state.AppliedSettings ?? GetEffectiveSettings()))
                 ?? throw new IOException("Cannot start Kohan II.");
             if (factionVoicePlan is not null) ShowWorking(() => T("Включаю озвучку фракций…", "Enabling faction speech…"));
             await FactionVoiceRuntime.InstallAsync(_game.Directory, factionVoicePlan, factionVoiceStarted, process);

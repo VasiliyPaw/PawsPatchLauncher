@@ -116,7 +116,7 @@ public partial class MainWindow
         {
             if (installer.IsPrepared(package)) return await installer.ReadPreparedAsync(package);
             // Languages are fetched on Apply, independently of the retained mod library.
-            if (GameLanguages.IsLanguage(package))
+            if (GameLanguages.IsLanguage(package) || package.Id == VulkanRenderer.PackageId)
             {
                 var languageArchive = await DownloadPackageAsync(package);
                 return await installer.PrepareAsync(package, languageArchive);

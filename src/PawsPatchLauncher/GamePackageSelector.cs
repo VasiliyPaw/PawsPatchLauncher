@@ -115,6 +115,7 @@ public static class GamePackageSelector
             ids.Add("ai-improvements");
         if (!settings.SiegeBalance) ids.Add("siege-balance-standard");
         if (!settings.DisablePowersAndShards) ids.Add("powers-shards-original");
+        if (settings.ArcaneVulkan && VulkanRenderer.Available(settings, channel)) ids.Add(VulkanRenderer.PackageId);
         bool changed;
         do
         {

@@ -87,6 +87,8 @@ public sealed class Localization
         ["update.launcher.ready"] = ("Доступна новая версия лаунчера: {0}", "A new launcher version is available: {0}"),
         ["updates.current"] = ("Установлена актуальная версия патча · {0}", "The current patch version is installed · {0}"),
         ["updates.checked"] = ("Последняя проверка: {0}", "Last checked: {0}"),
+        ["modules.vulkan"] = ("Vulkan", "Vulkan"),
+        ["modules.vulkan.desc"] = ("Экспериментальный рендерер для беты Arcane Wars. Включено: Vulkan. Выключено: Direct3D 9. Рендерер скачивается один раз и переключается из кэша. При обмене конфигурациями этот выбор остаётся вашим.", "Experimental graphics renderer for Arcane Wars Beta. On: Vulkan. Off: Direct3D 9. The renderer is downloaded once and switched from the cache. This choice stays on your computer when sharing configurations."),
         ["modules.oos"] = ("Игнорирование рассинхронов", "Ignore desyncs"),
         ["modules.oos.official"] = ("Официальная: остановить игру", "Official: stop the game"),
         ["modules.oos.continue"] = ("Продолжать игру", "Continue the game"),

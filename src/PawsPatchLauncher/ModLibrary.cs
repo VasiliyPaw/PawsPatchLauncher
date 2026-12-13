@@ -82,7 +82,7 @@ public sealed class ModLibrary(string gameRoot)
     public static List<PackageRelease> Packages(ChannelManifest channel, string mod)
     {
         GameMod.Validate(new UserSettings { Mod = mod });
-        var packages = channel.Packages.Where(p => BelongsTo(p, mod) && !GameLanguages.IsLanguage(p));
+        var packages = channel.Packages.Where(p => BelongsTo(p, mod) && !GameLanguages.IsLanguage(p) && p.Id != VulkanRenderer.PackageId);
         var result = packages.OrderBy(p => p.Priority).ThenBy(p => p.Id, StringComparer.OrdinalIgnoreCase).ToList();
         var ids = result.Select(p => p.Id).ToHashSet(StringComparer.OrdinalIgnoreCase);
         if (mod != GameMod.Vanilla && !ids.Contains(mod)
