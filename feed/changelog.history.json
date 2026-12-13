@@ -1,6 +1,31 @@
 {
   "stable": [
     {
+      "category": "patch",
+      "mods": [
+        "arcane-wars"
+      ],
+      "channel": "stable",
+      "version": "0.6.0",
+      "publishedAt": "2026-12-13",
+      "title": {
+        "ru": "Paw’s Patch 0.6.0 — Arcane Wars",
+        "en": "Paw’s Patch 0.6.0 — Arcane Wars",
+        "uk": "Paw’s Patch 0.6.0 — Arcane Wars",
+        "cs": "Paw’s Patch 0.6.0 — Arcane Wars",
+        "de": "Paw’s Patch 0.6.0 — Arcane Wars",
+        "fr": "Paw’s Patch 0.6.0 — Arcane Wars"
+      },
+      "body": {
+        "ru": "- В стабильный канал перенесены изменения публичной беты Arcane Wars, включая мосты, настройки случайных карт и обновлённые подсказки.",
+        "en": "- The stable channel now includes the changes from the public Arcane Wars beta, including bridges, random map settings and updated tooltips.",
+        "uk": "- До стабільного каналу перенесено зміни публічної бети Arcane Wars, зокрема мости, налаштування випадкових мап та оновлені підказки.",
+        "cs": "- Stabilní vydání přebírá změny z veřejné bety Arcane Wars, včetně mostů, nastavení náhodných map a upravených nápověd.",
+        "de": "- Der stabile Kanal übernimmt die Änderungen aus der öffentlichen Arcane-Wars-Beta, darunter Brücken, Zufallskarteneinstellungen und überarbeitete Tooltips.",
+        "fr": "- Le canal stable reprend les changements de la bêta publique d’Arcane Wars, dont les ponts, les réglages des cartes aléatoires et les infobulles remaniées."
+      }
+    },
+    {
       "category": "launcher",
       "version": "1.0.29",
       "publishedAt": "2026-12-07",

@@ -1,7 +1,127 @@
 {
   "schemaVersion": 1,
-  "version": "0.5.1",
+  "version": "0.6.0",
   "entries": [
+    {
+      "id": "arcane-0.6.0",
+      "category": "always",
+      "titleRu": "Arcane Wars 0.6.0",
+      "titleEn": "Arcane Wars 0.6.0",
+      "bodyRu": "- В стабильный канал перенесены изменения публичной беты Arcane Wars, включая мосты, настройки случайных карт и обновлённые подсказки.",
+      "bodyEn": "- The stable channel now includes the changes from the public Arcane Wars beta, including bridges, random map settings and updated tooltips."
+    },
+    {
+      "id": "arcane-060-beta17",
+      "category": "always",
+      "titleRu": "Лимиты рек и подсказки лечения",
+      "titleEn": "River limits and healing tooltips",
+      "bodyRu": "- Максимум рек на случайных картах зависит от размера: 1 на 384–576, 2 на 640–960, 3 на 1024–1536 и 4 на более крупных картах. Настройка «Случайно» соблюдает эти лимиты.\n- Подсказки лечения указывают, кого лечит способность. Подсказки восстановления боевого духа объясняют, какая рота получает прибавку и когда она зависит от числа задетых бойцов.",
+      "bodyEn": "- Random maps allow up to 1 river at sizes 384–576, 2 at 640–960, 3 at 1024–1536 and 4 on larger maps. The Random setting respects the same limits.\n- Healing tooltips identify who is healed. Morale recovery tooltips show which company gains morale and when the gain depends on the number of affected units."
+    },
+    {
+      "id": "arcane-060-beta16",
+      "category": "always",
+      "titleRu": "Подсказки, призыв и роли бойцов",
+      "titleEn": "Tooltips, summons and unit roles",
+      "bodyRu": "- Подсказки можно закрепить нажатием колёсика и прокрутить. При закреплении окно сохраняет размер и положение.\n- Иконки призванных существ видны в описании способности. В закреплённой подсказке наведите на иконку, чтобы увидеть характеристики существа.\n- Захватываемые здания заранее показывают всех бойцов, которых могут открыть для найма. Недоступные карточки выделены серым, а подсказки к ним видны при наведении.\n- Уточнено, какие врождённые свойства меняют получаемый и наносимый урон.\n- Исправлены роли поселенцев, Кровососа и Сейядева, а также значки рот Сайяр. Списки найма больше не дублируют бойцов на последней странице.",
+      "bodyEn": "- Middle-click to pin a tooltip and use the mouse wheel to scroll it. Pinning keeps the tooltip's size and position.\n- Summoned creatures have icons in ability descriptions. Hover over an icon in a pinned tooltip to see the creature's stats.\n- Capturable buildings preview every unit they can unlock. Unavailable cards are greyed out and still show tooltips on hover.\n- Innate trait descriptions now clarify whether they modify damage taken or dealt.\n- Corrected settler, Bloodsoaker and Ceyahdev roles and Saiyar company icons. Recruitment lists no longer repeat units on the last page."
+    },
+    {
+      "id": "arcane-060-beta15",
+      "category": "always",
+      "titleRu": "Панель F5 и подсказки найма",
+      "titleEn": "F5 panel and recruitment tooltips",
+      "bodyRu": "- Панель F5 снова доходит до нижней полосы интерфейса. Текст на кнопке голосования выровнен по центру.\n- Длинные подсказки бойцов в окне создания рот могут расширяться и смещаться, чтобы текст помещался на экране.",
+      "bodyEn": "- The F5 panel extends to the bottom HUD again. The vote button label is vertically centred.\n- Long unit tooltips in the company editor can expand and move to fit on screen."
+    },
+    {
+      "id": "arcane-060-beta14",
+      "category": "always",
+      "titleRu": "Раскрытие карты и строители",
+      "titleEn": "Map voting and builders",
+      "bodyRu": "- В F5 одна кнопка: нажмите, чтобы проголосовать за раскрытие карты, и нажмите снова, чтобы отозвать голос. Все игроки видят уведомления. Карта открывается единогласно.\n- Обновлено оформление панели F5 и исправлена кнопка закрытия.\n- Строители для площадок с фундаментом больше не требуют очков королевства.",
+      "bodyEn": "- F5 has one button. Click to vote to reveal the map and click again to withdraw. Everyone is notified. Revealing the map requires a unanimous vote.\n- Updated the F5 panel and fixed its close button.\n- Builders for foundation sites no longer cost Kingdom Points."
+    },
+    {
+      "id": "arcane-060-beta13",
+      "category": "always",
+      "titleRu": "Запуск без вступительных роликов",
+      "titleEn": "Startup without intro videos",
+      "bodyRu": "- Убраны вступительные видеоролики при запуске Arcane Wars.",
+      "bodyEn": "- Intro videos no longer play when starting Arcane Wars."
+    },
+    {
+      "id": "arcane-060-beta12",
+      "category": "always",
+      "titleRu": "Голосование и улучшения миникарты",
+      "titleEn": "Voting and minimap improvements",
+      "bodyRu": "- В F5 теперь можно предложить убрать туман войны. Карта откроется у всех, если все игроки проголосуют за. Между запусками голосования — две минуты.\n- Ускорены автопостройка городов из F1, поиск переправ ботами и отрисовка миникарты.\n- Мосты на миникарте обозначены узкими полосами под углом пролёта.",
+      "bodyEn": "- Press F5 to propose removing fog of war. The map is revealed for everyone if all players vote yes. Votes can be started every two minutes.\n- Faster F1 city automation, AI bridge site searches and minimap rendering.\n- Bridges on the minimap are narrow markers aligned with their spans."
+    },
+    {
+      "id": "arcane-060-beta11",
+      "category": "always",
+      "titleRu": "Фундаменты и награды за логова",
+      "titleEn": "Foundation costs and lair rewards",
+      "bodyRu": "- Постройки на фундаментах и их улучшения больше не расходуют очки королевства.\n- Награды за уничтожение логов в золоте: логово лютоволков 100–130, Тёмные врата 250–300, гнездо виверн 150–250, Жилище ветвей 200–300.",
+      "bodyEn": "- Foundation-site buildings and their upgrades no longer consume Kingdom Points.\n- Gold rewards for destroying lairs: Direwolf Den 100–130, Dark Rift 250–300, Wyvern Nest 150–250, Branch Thing Dwelling 200–300."
+    },
+    {
+      "id": "arcane-060-beta10",
+      "category": "always",
+      "titleRu": "Мосты, снабжение и цвета",
+      "titleEn": "Bridges, resupply and colors",
+      "bodyRu": "- Скорость снабжения Багровой катапульты приведена к уровню других катапульт.\n- Роты точнее обходят непроходимый край при съезде с моста по приказам движения и атаки.\n- Боты больше не создают ложные мосты на суше. Такие объекты удаляются при загрузке партии.\n- В лобби доступна палитра из 23 различимых цветов из Kohan Reborn.",
+      "bodyEn": "- Crimson Catapult resupply now matches other catapults.\n- Companies take better routes around blocked edges when leaving bridges on move and attack orders.\n- AI no longer places false bridges on dry land. Invalid bridges are removed when loading a game.\n- The lobby uses the 23 distinct player colors from Kohan Reborn."
+    },
+    {
+      "id": "arcane-tooltips-060-beta9",
+      "category": "always",
+      "titleRu": "Подсказки и мосты",
+      "titleEn": "Tooltips and bridges",
+      "bodyRu": "- Исправлен вылет при обработке подсказок с недоступным шрифтом. Игра подставляет штатный шрифт, сохраняя оформление.\n- Мосты Теней полупрозрачны при строительстве. После завершения возвращается обычный вид.\n- Роты сохраняют приказ атаки через мост после загрузки партии.\n- Боты активнее ищут переправы и строят мосты по обычной цене.",
+      "bodyEn": "- Fixed a crash when a tooltip font is unavailable. The game uses a built-in font and keeps the tooltip layout.\n- Shadow bridges are translucent during construction and return to their usual appearance when finished.\n- Companies keep their attack orders across bridges after loading a game.\n- AI engineers search for crossings more actively and build bridges at the normal price."
+    },
+    {
+      "id": "bridge-water-20261126",
+      "category": "always",
+      "titleRu": "Мосты и водоёмы",
+      "titleEn": "Bridges and water",
+      "bodyRu": "- Обновлены поверхности мостов всех рас и эффект строительства Теней.\n- Боты строят переправы на разведанных реках; исправлено строительство мостов на суше.\n- Исправлены самовольные атаки мостов, в том числе призванными существами.\n- Улучшено движение отрядов после переправы.\n- Сглажены переходы воды и дна; исправлена глубина небольших водоёмов на новых картах.",
+      "bodyEn": "- Updated bridge surfaces for all factions and the Shadow construction effect.\n- AI builds crossings on explored rivers; fixed bridge construction on dry land.\n- Fixed unsolicited attacks on bridges, including attacks by summoned creatures.\n- Improved company movement after crossing a bridge.\n- Smoothed water and riverbed transitions; corrected small-waterbody depth on new maps."
+    },
+    {
+      "id": "legacy-ui-20261118",
+      "category": "always",
+      "titleRu": "Прежние иконки и интерфейс",
+      "titleEn": "Previous icons and interface",
+      "bodyRu": "- Возвращены прежние иконки и оформление интерфейса всех рас.\n- Удалены файлы прежних HD-иконок и интерфейса.",
+      "bodyEn": "- Restored the previous icons and interface artwork for every faction.\n- Removed the previous HD icon and interface files."
+    },
+    {
+      "id": "arcane-capture-hud-060-beta3",
+      "category": "always",
+      "titleRu": "Владельцы построек и верхние кнопки",
+      "titleEn": "Building ownership and top buttons",
+      "bodyRu": "- Исправлено отображение владельца и цвета захваченных городов и построек с учётом тумана войны.\n- Исправлены клики по кнопкам групп в верхней части экрана.",
+      "bodyEn": "- Fixed captured city and building ownership and colors while respecting fog of war.\n- Fixed clicks on the group buttons at the top of the screen."
+    },
+    {
+      "id": "arcane-lossless-060-beta2",
+      "category": "always",
+      "titleRu": "Меньше загрузка, прежняя детализация",
+      "titleEn": "Smaller download, full detail",
+      "bodyRu": "- Объём загрузки уменьшен примерно с 2,2 ГБ до 1 ГБ.\n- Текстуры переходов суши и дна сжаты без потери качества; повторные изображения больше не занимают лишнее место.",
+      "bodyEn": "- Reduced the download from about 2.2 GB to 1 GB.\n- Land and water-floor transition textures use lossless compression; duplicate images no longer take extra space."
+    },
+    {
+      "id": "arcane-world-060",
+      "category": "always",
+      "titleRu": "Дороги, мосты и живой мир",
+      "titleEn": "Roads, bridges and a living world",
+      "bodyRu": "- Добавлены дороги и мосты всех рас; боты строят и используют переправы.\n- Мосты получили расовые леса и эффекты строительства по всей длине.\n- Добавлены выбор формы карты и количества рек, плавные переходы суши и дна.\n- Полный цикл времени суток длится 24 минуты.\n- Улучшена мини-карта.\n- Ускорена загрузка игры, улучшена реакция ополчения и осадных отрядов.\n- Сохранены исправления оптимизации и воздушной разведки из предыдущей беты.\nПри первой установке загружается около 900 МБ текстур.",
+      "bodyEn": "- Added roads and bridges for every race; bots build and use crossings.\n- Bridges use racial scaffolding and construction effects across their full length.\n- Added map shapes, river counts and smooth land and water-floor transitions.\n- A full time-of-day cycle lasts 24 minutes.\n- Improved the minimap.\n- Faster game startup and improved militia and siege responses.\n- Includes the previous beta’s optimization and aerial scout fixes.\nThe first update downloads about 900 MB of textures."
+    },
     {
       "id": "cache-stability-20261114",
       "category": "always",
@@ -119,8 +239,8 @@
       "category": "always",
       "titleRu": "Paw's Patch и Arcane Wars",
       "titleEn": "Paw's Patch and Arcane Wars",
-      "bodyRu": "Лаунчер устанавливает Arcane Wars как основу и применяет Paw’s Patch 0.5.1. Возможности прежней беты теперь доступны в релизном канале. Настройки компонентов применяются перед запуском игры.",
-      "bodyEn": "The launcher installs Arcane Wars as the base mod and applies Paw’s Patch 0.5.1. Former beta features are now available in the stable channel. Component settings are applied before starting the game."
+      "bodyRu": "Лаунчер устанавливает Arcane Wars как основу и применяет Paw’s Patch 0.4.0. Возможности прежней беты теперь доступны в релизном канале. Настройки компонентов применяются перед запуском игры.",
+      "bodyEn": "The launcher installs Arcane Wars as the base mod and applies Paw’s Patch 0.4.0. Former beta features are now available in the stable channel. Component settings are applied before starting the game."
     },
     {
       "id": "powers-shards",
