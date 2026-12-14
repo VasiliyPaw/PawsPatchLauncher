@@ -1862,6 +1862,31 @@
         "arcane-wars"
       ],
       "channel": "beta",
+      "version": "0.6.1-beta.4",
+      "publishedAt": "2026-12-14",
+      "title": {
+        "ru": "Paw’s Patch 0.6.1-beta.4 — Arcane Wars",
+        "en": "Paw’s Patch 0.6.1-beta.4 — Arcane Wars",
+        "uk": "Paw’s Patch 0.6.1-beta.4 — Arcane Wars",
+        "cs": "Paw’s Patch 0.6.1-beta.4 — Arcane Wars",
+        "de": "Paw’s Patch 0.6.1-beta.4 — Arcane Wars",
+        "fr": "Paw’s Patch 0.6.1-beta.4 — Arcane Wars"
+      },
+      "body": {
+        "ru": "- В настройках можно выбрать, как долго тела остаются на поле боя. По умолчанию они исчезают через 5 секунд после падения.\n- Следы на земле больше не пропадают при отрисовке больших групп.\n- Камеры союзников остаются на миникарте при выделении роты. Кнопки прокачки скрываются во время боя.\n- Добавлены значки уровней героев и выбор режима героев при случайных объектах. Строители на фундаментах занимают одно место в лимите рот.\n- Призванные существа живут до окончания перезарядки заклинания. Снаряды взрываются в месте попадания и не застревают в зданиях.\n- Обновлены названия и строка загрузки в лобби. При несовпадении сборок лобби показывает, какие компоненты различаются.",
+        "en": "- Choose how long bodies stay on the battlefield. By default they disappear 5 seconds after falling.\n- Ground tracks remain visible when the game draws large groups of them.\n- Allied camera markers stay on the minimap when a company is selected. Upgrade buttons hide during combat.\n- Added hero rank icons and a choice of hero settings for random objects. Foundation builders use one company slot.\n- Summoned creatures last until their spell finishes cooling down. Projectiles explode at the impact point and no longer stick in buildings.\n- Updated unit names and lobby loading text. The lobby lists the components that differ when versions do not match.",
+        "uk": "- У налаштуваннях можна вибрати, скільки тіла залишаються на полі бою. Типово вони зникають через 5 секунд після падіння.\n- Сліди на землі залишаються видимими під час відображення великих груп.\n- Камери союзників залишаються на мінімапі після вибору роти. Кнопки покращень приховуються під час бою.\n- Додано значки рівнів героїв і вибір режиму героїв для випадкових об’єктів. Будівельники на фундаментах займають одне місце в ліміті рот.\n- Призвані істоти живуть до завершення перезаряджання заклинання. Снаряди вибухають у точці влучання й більше не застрягають у будівлях.\n- Оновлено назви й текст завантаження в лобі. Якщо версії різняться, лобі показує список відмінних компонентів.",
+        "cs": "- V nastavení lze zvolit, jak dlouho těla zůstávají na bojišti. Ve výchozím nastavení zmizí 5 sekund po pádu.\n- Stopy na zemi zůstávají viditelné i při vykreslování velkých skupin.\n- Kamery spojenců zůstávají na minimapě při výběru roty. Tlačítka vylepšení se v boji skryjí.\n- Přidány ikony úrovní hrdinů a výběr režimu hrdinů pro náhodné objekty. Stavitelé na základech zabírají jedno místo v limitu rot.\n- Vyvolané bytosti žijí do konce obnovy kouzla. Střely vybuchují v místě zásahu a už neuvíznou v budovách.\n- Aktualizovány názvy a text načítání v lobby. Při nesouladu verzí lobby zobrazí odlišné součásti.",
+        "de": "- Die Verweildauer von Leichen ist einstellbar. Standardmäßig verschwinden sie 5 Sekunden nach dem Sturz.\n- Bodenspuren bleiben auch beim Zeichnen großer Gruppen sichtbar.\n- Kameramarkierungen von Verbündeten bleiben bei ausgewählter Kompanie auf der Minikarte sichtbar. Im Kampf werden Aufwertungsschaltflächen ausgeblendet.\n- Heldenstufen haben Symbole, und für Zufallsobjekte gibt es eine Heldeneinstellung. Bauarbeiter auf Fundamenten belegen einen Kompanieplatz.\n- Beschworene Kreaturen bleiben bis zum Ende der Abklingzeit bestehen. Geschosse explodieren am Einschlagpunkt und bleiben nicht in Gebäuden stecken.\n- Namen und Ladetext in der Lobby wurden aktualisiert. Bei abweichenden Versionen zeigt die Lobby die betroffenen Komponenten.",
+        "fr": "- La durée de présence des corps est réglable. Par défaut, ils disparaissent 5 secondes après leur chute.\n- Les traces au sol restent visibles lorsque le jeu les affiche en grand nombre.\n- Les caméras alliées restent sur la minicarte lorsqu’une compagnie est sélectionnée. Les boutons d’amélioration sont masqués pendant le combat.\n- Ajout d’icônes de niveau des héros et d’un réglage des héros pour les objets aléatoires. Les bâtisseurs sur les fondations occupent un emplacement de compagnie.\n- Les créatures invoquées subsistent jusqu’à la fin du temps de recharge du sort. Les projectiles explosent au point d’impact et ne restent plus coincés dans les bâtiments.\n- Les noms et le texte de chargement du salon ont été mis à jour. Le salon indique les composants qui diffèrent entre les versions."
+      }
+    },
+    {
+      "category": "patch",
+      "mods": [
+        "arcane-wars"
+      ],
+      "channel": "beta",
       "version": "0.6.1-beta.3",
       "publishedAt": "2026-12-13",
       "title": {

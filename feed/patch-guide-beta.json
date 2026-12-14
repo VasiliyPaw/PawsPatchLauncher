@@ -1,7 +1,15 @@
 {
   "schemaVersion": 1,
-  "version": "0.6.1-beta.3",
+  "version": "0.6.1-beta.4",
   "entries": [
+    {
+      "id": "arcane-0.6.1-beta.4",
+      "category": "always",
+      "titleRu": "Arcane Wars 0.6.1-beta.4",
+      "titleEn": "Arcane Wars 0.6.1-beta.4",
+      "bodyRu": "- В настройках можно выбрать, как долго тела остаются на поле боя. По умолчанию они исчезают через 5 секунд после падения.\n- Следы на земле больше не пропадают при отрисовке больших групп.\n- Камеры союзников остаются на миникарте при выделении роты. Кнопки прокачки скрываются во время боя.\n- Добавлены значки уровней героев и выбор режима героев при случайных объектах. Строители на фундаментах занимают одно место в лимите рот.\n- Призванные существа живут до окончания перезарядки заклинания. Снаряды взрываются в месте попадания и не застревают в зданиях.\n- Обновлены названия и строка загрузки в лобби. При несовпадении сборок лобби показывает, какие компоненты различаются.",
+      "bodyEn": "- Choose how long bodies stay on the battlefield. By default they disappear 5 seconds after falling.\n- Ground tracks remain visible when the game draws large groups of them.\n- Allied camera markers stay on the minimap when a company is selected. Upgrade buttons hide during combat.\n- Added hero rank icons and a choice of hero settings for random objects. Foundation builders use one company slot.\n- Summoned creatures last until their spell finishes cooling down. Projectiles explode at the impact point and no longer stick in buildings.\n- Updated unit names and lobby loading text. The lobby lists the components that differ when versions do not match."
+    },
     {
       "id": "arcane-0.6.1-beta.3",
       "category": "always",
