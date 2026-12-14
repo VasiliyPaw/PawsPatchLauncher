@@ -1,7 +1,15 @@
 {
   "schemaVersion": 1,
-  "version": "0.6.1-beta.4",
+  "version": "0.6.1-beta.5",
   "entries": [
+    {
+      "id": "arcane-0.6.1-beta.5",
+      "category": "always",
+      "titleRu": "Arcane Wars 0.6.1-beta.5",
+      "titleEn": "Arcane Wars 0.6.1-beta.5",
+      "bodyRu": "- Ополчение отвечает на дальний обстрел городов и стен.\n- Роты без приказа идут в контратаку, когда по ним стреляют из-за пределов их обычного радиуса реакции.",
+      "bodyEn": "- Militia respond to long-range fire against cities and walls.\n- Idle companies advance to counterattack when fired on from beyond their usual response range."
+    },
     {
       "id": "arcane-0.6.1-beta.4",
       "category": "always",

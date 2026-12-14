@@ -1862,6 +1862,31 @@
         "arcane-wars"
       ],
       "channel": "beta",
+      "version": "0.6.1-beta.5",
+      "publishedAt": "2026-12-14",
+      "title": {
+        "ru": "Paw’s Patch 0.6.1-beta.5 — Arcane Wars",
+        "en": "Paw’s Patch 0.6.1-beta.5 — Arcane Wars",
+        "uk": "Paw’s Patch 0.6.1-beta.5 — Arcane Wars",
+        "cs": "Paw’s Patch 0.6.1-beta.5 — Arcane Wars",
+        "de": "Paw’s Patch 0.6.1-beta.5 — Arcane Wars",
+        "fr": "Paw’s Patch 0.6.1-beta.5 — Arcane Wars"
+      },
+      "body": {
+        "ru": "- Ополчение отвечает на дальний обстрел городов и стен.\n- Роты без приказа идут в контратаку, когда по ним стреляют из-за пределов их обычного радиуса реакции.",
+        "en": "- Militia respond to long-range fire against cities and walls.\n- Idle companies advance to counterattack when fired on from beyond their usual response range.",
+        "uk": "- Ополчення відповідає на обстріл міст і стін із великої відстані.\n- Роти без наказу переходять у контратаку, коли по них стріляють з-за меж звичайного радіуса реагування.",
+        "cs": "- Domobrana reaguje na ostřelování měst a hradeb z velké vzdálenosti.\n- Roty bez rozkazu vyrážejí do protiútoku při ostřelování zpoza jejich běžného reakčního dosahu.",
+        "de": "- Milizen reagieren auf Beschuss von Städten und Mauern aus großer Entfernung.\n- Kompanien ohne Befehl rücken zum Gegenangriff vor, wenn sie von außerhalb ihrer üblichen Reaktionsreichweite beschossen werden.",
+        "fr": "- Les milices ripostent aux tirs à longue portée contre les villes et les remparts.\n- Les compagnies sans ordre avancent pour riposter aux tirs provenant d’au-delà de leur portée de réaction habituelle."
+      }
+    },
+    {
+      "category": "patch",
+      "mods": [
+        "arcane-wars"
+      ],
+      "channel": "beta",
       "version": "0.6.1-beta.4",
       "publishedAt": "2026-12-14",
       "title": {
