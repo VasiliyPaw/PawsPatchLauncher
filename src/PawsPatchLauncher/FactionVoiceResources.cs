@@ -51,7 +51,7 @@ public static class FactionVoiceResources
     }
 
     public static async Task<IReadOnlyDictionary<string, InstalledModule>> ComposeAsync(string game,
-        IReadOnlyDictionary<string, InstalledModule> desired, UserSettings? settings, CancellationToken ct)
+        IReadOnlyDictionary<string, InstalledModule> desired, UserSettings? settings, CancellationToken ct, bool verifyPreparedPayload = true)
     {
         var result = desired.Where(p => !CustomVoices.IsGenerated(p.Key)).ToDictionary(p => p.Key, p => p.Value, StringComparer.OrdinalIgnoreCase);
         if (settings is null || GameLanguages.Voice(settings) != "custom") return result;
@@ -90,11 +90,11 @@ public static class FactionVoiceResources
                             && (f.Path.EndsWith(".wav", StringComparison.OrdinalIgnoreCase) || f.Path.EndsWith(".mp3", StringComparison.OrdinalIgnoreCase))))
                 {
                     var valid = true;
-                    foreach (var file in manifest.Files)
+                    if (verifyPreparedPayload) await InstallationFiles.ForEachAsync("voices.verify", manifest.Files, async (file, token) =>
                     {
                         var source = CryptoAndIO.SafeChildPath(payload, file.Path);
-                        if (!File.Exists(source) || new FileInfo(source).Length != file.Size || !string.Equals(await CryptoAndIO.Sha256Async(source, ct), file.Sha256, StringComparison.OrdinalIgnoreCase)) { valid = false; break; }
-                    }
+                        if (!File.Exists(source) || new FileInfo(source).Length != file.Size || !string.Equals(await InstallationFiles.HashAsync(source, token), file.Sha256, StringComparison.OrdinalIgnoreCase)) valid = false;
+                    }, ct);
                     if (valid) generated = new InstalledModule { Version = version, ArchiveSha256 = digest, Enabled = true, Priority = 240, Files = manifest.Files };
                 }
             }

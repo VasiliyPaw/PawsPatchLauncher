@@ -114,7 +114,7 @@ public partial class MainWindow
     {
         try
         {
-            if (installer.IsPrepared(package)) return await installer.ReadPreparedAsync(package);
+            if (installer.IsPrepared(package)) return await installer.ReadPreparedForApplyAsync(package);
             // Languages are fetched on Apply, independently of the retained mod library.
             if (GameLanguages.IsLanguage(package) || package.Id == VulkanRenderer.PackageId)
             {
@@ -148,7 +148,7 @@ public partial class MainWindow
             EnsureModDownloadAccess(mod);
             if (installer.IsPrepared(package))
             {
-                try { prepared[package.Id] = await installer.ReadPreparedAsync(package); continue; }
+                try { prepared[package.Id] = await installer.ReadPreparedForApplyAsync(package); continue; }
                 catch (Exception error) when (error is IOException or InvalidDataException) { ActivityStore.Log(error); }
             }
             var archive = await DownloadPackageAsync(package);

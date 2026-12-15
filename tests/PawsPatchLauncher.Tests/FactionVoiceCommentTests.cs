@@ -72,6 +72,16 @@ internal static class FactionVoiceCommentTests
             Check(File.Exists(Path.Combine(Path.GetDirectoryName(pathToTable)!, reference.Trim())), "generated cue references missing audio");
         var reused = await FactionVoiceResources.ComposeAsync(game, desired, settings, default);
         Check(reused[CustomVoices.ModuleId].Version == generated.Version, "valid regenerated resources were not reusable");
+        var recording = generated.Files.First(f => f.Path.EndsWith(".wav", StringComparison.OrdinalIgnoreCase));
+        var recordingPath = Path.Combine(game, ".pawpatch/packages", CustomVoices.ModuleId, generated.Version, "payload", recording.Path);
+        var timestamp = File.GetLastWriteTimeUtc(recordingPath);
+        var damaged = await File.ReadAllBytesAsync(recordingPath); damaged[0] ^= 0xff;
+        await File.WriteAllBytesAsync(recordingPath, damaged); File.SetLastWriteTimeUtc(recordingPath, timestamp);
+        await FactionVoiceResources.ComposeAsync(game, desired, settings, default);
+        Check((await CryptoAndIO.Sha256Async(recordingPath)).Equals(recording.Sha256, StringComparison.OrdinalIgnoreCase), "same-size/same-time damaged generated recording was reused");
+        File.Delete(recordingPath);
+        await FactionVoiceResources.ComposeAsync(game, desired, settings, default);
+        Check((await CryptoAndIO.Sha256Async(recordingPath)).Equals(recording.Sha256, StringComparison.OrdinalIgnoreCase), "missing generated recording was not rebuilt");
         return count;
     }
 }

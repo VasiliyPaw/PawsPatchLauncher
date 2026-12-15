@@ -95,11 +95,18 @@ public sealed class ModuleInstaller
     public Task<InstalledModule> ReadPreparedAsync(PackageRelease package, CancellationToken cancellationToken = default)
         => PrepareAsync(package, "", cancellationToken);
 
+    // Applying a retained package only needs its file index. Reconciliation
+    // hashes every live target and verifies every copied winner before commit.
+    // Full explicit preparation/repair still checks the complete cached payload.
+    public Task<InstalledModule> ReadPreparedForApplyAsync(PackageRelease package, CancellationToken cancellationToken = default)
+        => Task.Run(() => PrepareCoreAsync(package, "", cancellationToken, verifyPayload: false), cancellationToken);
+
     public Task<InstalledModule> PrepareAsync(PackageRelease package, string archivePath, CancellationToken cancellationToken = default, bool force = false)
         => Task.Run(() => PrepareCoreAsync(package, archivePath, cancellationToken, force), cancellationToken);
 
-    private async Task<InstalledModule> PrepareCoreAsync(PackageRelease package, string archivePath, CancellationToken cancellationToken = default, bool force = false)
+    private async Task<InstalledModule> PrepareCoreAsync(PackageRelease package, string archivePath, CancellationToken cancellationToken = default, bool force = false, bool verifyPayload = true)
     {
+        using var preparationTiming = InstallationFiles.Measure("prepare.total");
         if (PawComponentsTestPolicy.Enabled) PawTestPalette.RequireTestGame(_gameRoot);
         var directory = Path.Combine(_packageRoot, Sanitize(package.Id), Sanitize(package.Version));
         var readyMarker = Path.Combine(directory, ".verified");
@@ -109,10 +116,11 @@ public sealed class ModuleInstaller
             RemovalSafety.CheckNoLinks(directory);
             if (Directory.Exists(directory)) Directory.Delete(directory, true);
             Directory.CreateDirectory(directory);
-            CryptoAndIO.ExtractZipSafely(archivePath, directory);
+            using (InstallationFiles.Measure("prepare.extract")) CryptoAndIO.ExtractZipSafely(archivePath, directory);
         }
 
         var manifestPath = Path.Combine(directory, "module.json");
+        RemovalSafety.CheckNoLinks(manifestPath);
         if (!File.Exists(manifestPath)) throw new InvalidDataException($"Package {package.Id} has no module.json.");
         var module = JsonSerializer.Deserialize(await File.ReadAllTextAsync(manifestPath, cancellationToken), LauncherJsonContext.Default.ModuleArchiveManifest)
                      ?? throw new InvalidDataException($"Package {package.Id} has an empty module.json.");
@@ -121,13 +129,19 @@ public sealed class ModuleInstaller
 
         foreach (var file in module.Files)
         {
+            CryptoAndIO.SafeChildPath(Path.Combine(directory, "payload"), file.Path);
+            if (file.Size < 0 || file.Sha256 is null || file.Sha256.Length != 64 || !file.Sha256.All(char.IsAsciiHexDigit))
+                throw new InvalidDataException($"Invalid package file record: {file.Path}");
+        }
+        if (verifyPayload) await InstallationFiles.ForEachAsync("prepare.verify", module.Files, async (file, ct) =>
+        {
             var source = CryptoAndIO.SafeChildPath(Path.Combine(directory, "payload"), file.Path);
             if (!File.Exists(source)) throw new InvalidDataException($"Package file is missing: {file.Path}");
             if (new FileInfo(source).Length != file.Size) throw new InvalidDataException($"Package file size mismatch: {file.Path}");
-            var hash = await CryptoAndIO.Sha256Async(source, cancellationToken);
+            var hash = await InstallationFiles.HashAsync(source, ct);
             if (!hash.Equals(file.Sha256, StringComparison.OrdinalIgnoreCase))
                 throw new InvalidDataException($"Package file hash mismatch: {file.Path}");
-        }
+        }, cancellationToken);
         var normalizedFiles = module.Files.Select(file => CryptoAndIO.NormalizeRelativePath(file.Path))
             .ToHashSet(StringComparer.OrdinalIgnoreCase);
         var removals = module.Remove.Select(CryptoAndIO.NormalizeRelativePath)
@@ -138,7 +152,7 @@ public sealed class ModuleInstaller
             if (normalizedFiles.Contains(relative))
                 throw new InvalidDataException($"Package {package.Id} both installs and removes: {relative}");
         }
-        await File.WriteAllTextAsync(readyMarker, package.Sha256, cancellationToken);
+        if (verifyPayload) await File.WriteAllTextAsync(readyMarker, package.Sha256, cancellationToken);
         return new InstalledModule
         {
             Version = module.Version,
@@ -162,6 +176,7 @@ public sealed class ModuleInstaller
         GameRequirement? gameRequirement = null, string? baseGameSha256 = null,
         Dictionary<string, List<CustomRwdMod>>? customMods = null, string? expectedState = null, Action? ensureGameClosed = null)
     {
+        using var applicationTiming = InstallationFiles.Measure("apply.total");
         if (PawComponentsTestPolicy.Enabled) PawTestPalette.RequireTestGame(_gameRoot);
         if (resetOriginals && desired.Count != 0) throw new InvalidOperationException("Originals can only be reset during uninstall.");
         Directory.CreateDirectory(_controlRoot);
@@ -179,9 +194,12 @@ public sealed class ModuleInstaller
         }
         var previous = JsonSerializer.Deserialize(JsonSerializer.Serialize(state, LauncherJsonContext.Default.InstallState), LauncherJsonContext.Default.InstallState)!;
         state.CustomMods = CustomRwdMods.Copy(customMods ?? state.CustomMods);
-        desired = await new CustomRwdMods(_gameRoot).ComposeAsync(desired, previous, state.CustomMods,
-            resetOriginals ? null : settings?.Mod, cancellationToken);
-        desired = await FactionVoiceResources.ComposeAsync(_gameRoot, desired, settings, cancellationToken);
+        using (InstallationFiles.Measure("apply.compose"))
+        {
+            desired = await new CustomRwdMods(_gameRoot).ComposeAsync(desired, previous, state.CustomMods,
+                resetOriginals ? null : settings?.Mod, cancellationToken);
+            desired = await FactionVoiceResources.ComposeAsync(_gameRoot, desired, settings, cancellationToken, verifyPreparedPayload: false);
+        }
         var winners = new Dictionary<string, (string Id, InstalledModule Module, ModuleFile? File)>(StringComparer.OrdinalIgnoreCase);
         foreach (var pair in desired.Where(x => x.Value.Enabled).OrderBy(x => x.Value.Priority).ThenBy(x => x.Key, StringComparer.OrdinalIgnoreCase))
         {
@@ -229,21 +247,29 @@ public sealed class ModuleInstaller
         var changes = new List<string>();
         var customPaths = previous.Modules.GetValueOrDefault(CustomRwdMods.ModuleId)?.Files.Select(f => CryptoAndIO.NormalizeRelativePath(f.Path)).ToHashSet(StringComparer.OrdinalIgnoreCase) ?? [];
         customPaths.UnionWith(desired.GetValueOrDefault(CustomRwdMods.ModuleId)?.Files.Select(f => CryptoAndIO.NormalizeRelativePath(f.Path)) ?? []);
-        foreach (var relative in allPaths)
+        var changed = new bool[allPaths.Count];
+        using var verified = new InstallationVerification();
+        await InstallationFiles.ForEachAsync("apply.plan", allPaths.Select((relative, index) => (relative, index)), async (item, ct) =>
         {
+            var relative = item.relative;
             var target = PatchRecovery.GamePath(_gameRoot, relative);
-            if (customMods is not null && File.Exists(target) && MultiplayerCheck.IsHotkeyFile(relative)) continue;
+            if (customMods is not null && File.Exists(target) && MultiplayerCheck.IsHotkeyFile(relative)) return;
             var expected = winners.TryGetValue(relative, out var winner) ? winner.File?.Sha256 : state.Originals.GetValueOrDefault(relative)?.Sha256;
-            if (!File.Exists(target) ? expected is not null : expected is null || !(await CryptoAndIO.Sha256Async(target, cancellationToken)).Equals(expected, StringComparison.OrdinalIgnoreCase))
+            if (!File.Exists(target) ? expected is not null : expected is null || !await verified.VerifyAndHoldAsync(target, expected, ct))
             {
                 if (customMods is not null && !customPaths.Contains(relative)) throw new IOException("Repair the game files before applying custom mods: " + relative);
-                changes.Add(relative);
+                changed[item.index] = true;
             }
-        }
+        }, cancellationToken);
+        // Keep transaction/copy order deterministic, irrespective of hash completion order.
+        changes.AddRange(allPaths.Where((_, index) => changed[index]));
         ensureGameClosed?.Invoke();
-        var snapshot = await recovery.CaptureAsync(changes, previous, ct: cancellationToken);
+        (string Directory, PatchTransaction Journal) snapshot;
+        using (InstallationFiles.Measure("apply.snapshot"))
+            snapshot = await recovery.CaptureAsync(changes, previous, ct: cancellationToken);
         try
         {
+            using var transactionTiming = InstallationFiles.Measure("apply.transaction");
             foreach (var relative in changes)
             {
                 cancellationToken.ThrowIfCancellationRequested();
@@ -256,9 +282,12 @@ public sealed class ModuleInstaller
                     if (suppliedFile is not null)
                     {
                         var source = CryptoAndIO.SafeChildPath(Path.Combine(_packageRoot, Sanitize(winner.Id), Sanitize(winner.Module.Version), "payload"), relative);
+                        RemovalSafety.CheckNoLinks(source);
                         Directory.CreateDirectory(Path.GetDirectoryName(target)!);
                         var temporary = target + ".pawpatch.tmp";
-                        File.Copy(source, temporary, true);
+                        RemovalSafety.CheckNoLinks(temporary);
+                        try { File.Copy(source, temporary, true); }
+                        catch (IOException) { InvalidatePrepared(winner.Id, winner.Module.Version); throw; }
                         File.Move(temporary, target, true);
                     }
                     else if (File.Exists(target)) File.Delete(target);
@@ -291,10 +320,23 @@ public sealed class ModuleInstaller
             state.ReleaseId = releaseId;
             state.GameRequirement = gameRequirement;
             state.BaseGameSha256 = baseGameSha256;
+            // Include removed modules/restored originals as well as active files.
+            var expectedAfter = allPaths.Select(relative => new KeyValuePair<string, ModuleFile?>(relative,
+                winners.TryGetValue(relative, out var winner) ? winner.File
+                : state.Originals.TryGetValue(relative, out var original) && original.Existed
+                    ? new ModuleFile { Path = relative, Sha256 = original.Sha256! } : null)).ToArray();
             if (resetOriginals) state.Originals.Clear(); // A later fresh install must capture its new baseline.
             await CryptoAndIO.AtomicWriteTextAsync(_statePath, JsonSerializer.Serialize(state, LauncherJsonContext.Default.InstallState), cancellationToken);
-            var errors = await VerifyAsync(cancellationToken, allowCustomHotkeys: customMods is not null);
-            if (errors.Count > 0) throw new IOException("Installation verification failed: " + string.Join("; ", errors.Take(5)));
+            var errors = await VerifyCoreAsync(cancellationToken, allowCustomHotkeys: customMods is not null,
+                verified: verified, expectedFiles: expectedAfter);
+            if (errors.Count > 0)
+            {
+                foreach (var relative in changes)
+                    if ((errors.Contains("Changed: " + relative) || errors.Contains("Missing: " + relative))
+                        && winners.TryGetValue(relative, out var winner) && winner.File is not null)
+                        InvalidatePrepared(winner.Id, winner.Module.Version);
+                throw new IOException("Installation verification failed: " + string.Join("; ", errors.Take(5)));
+            }
             await recovery.CommitAsync(snapshot.Directory, snapshot.Journal);
         }
         catch
@@ -311,6 +353,13 @@ public sealed class ModuleInstaller
 
     public Task UninstallAsync(CancellationToken cancellationToken = default, UserSettings? settings = null, string? releaseId = null)
         => Task.Run(() => UninstallCoreAsync(cancellationToken, settings, releaseId), cancellationToken);
+
+    private void InvalidatePrepared(string id, string version)
+    {
+        var marker = Path.Combine(_packageRoot, Sanitize(id), Sanitize(version), CustomVoices.IsGenerated(id) ? "module.json" : ".verified");
+        RemovalSafety.CheckNoLinks(marker);
+        File.Delete(marker);
+    }
 
     private async Task UninstallCoreAsync(CancellationToken cancellationToken = default, UserSettings? settings = null, string? releaseId = null)
     {
@@ -413,28 +462,32 @@ public sealed class ModuleInstaller
     public Task<IReadOnlyList<string>> VerifyAsync(CancellationToken cancellationToken = default, bool allowCustomHotkeys = false)
         => Task.Run(() => VerifyCoreAsync(cancellationToken, allowCustomHotkeys), cancellationToken);
 
-    private async Task<IReadOnlyList<string>> VerifyCoreAsync(CancellationToken cancellationToken = default, bool allowCustomHotkeys = false)
+    private async Task<IReadOnlyList<string>> VerifyCoreAsync(CancellationToken cancellationToken = default, bool allowCustomHotkeys = false,
+        InstallationVerification? verified = null, IEnumerable<KeyValuePair<string, ModuleFile?>>? expectedFiles = null)
     {
         var state = LoadState();
-        var errors = new List<string>();
-        foreach (var entry in MultiplayerCheck.Expected(state))
+        var entries = (expectedFiles ?? MultiplayerCheck.Expected(state)).ToArray();
+        var errors = new string?[entries.Length];
+        await InstallationFiles.ForEachAsync("apply.verify", entries.Select((entry, index) => (entry, index)), async (item, ct) =>
         {
+            var entry = item.entry;
             var relative = entry.Key;
             var expected = entry.Value;
             var target = PatchRecovery.GamePath(_gameRoot, relative);
             if (expected is null)
             {
-                if (File.Exists(target)) errors.Add($"Should be removed: {relative}");
-                continue;
+                if (File.Exists(target)) errors[item.index] = $"Should be removed: {relative}";
+                return;
             }
-            if (!File.Exists(target)) { errors.Add($"Missing: {relative}"); continue; }
-            var actual = await CryptoAndIO.Sha256Async(target, cancellationToken);
+            if (!File.Exists(target)) { errors[item.index] = $"Missing: {relative}"; return; }
+            if (verified?.CanReuse(target, expected.Sha256) == true) return;
+            var actual = await InstallationFiles.HashAsync(target, ct);
             // Installation/rollback validation stays byte-exact. Readiness and
             // launch may accept an existing, deliberately remapped input script.
             if (!actual.Equals(expected.Sha256, StringComparison.OrdinalIgnoreCase)
-                && !(allowCustomHotkeys && MultiplayerCheck.IsHotkeyFile(relative))) errors.Add($"Changed: {relative}");
-        }
-        return errors;
+                && !(allowCustomHotkeys && MultiplayerCheck.IsHotkeyFile(relative))) errors[item.index] = $"Changed: {relative}";
+        }, cancellationToken);
+        return errors.OfType<string>().ToArray();
     }
 
     private static ModuleFile? Provides(InstalledModule module, string relative)

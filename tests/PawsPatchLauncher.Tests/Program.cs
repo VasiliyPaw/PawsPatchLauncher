@@ -5,6 +5,16 @@ using System.Text;
 using System.Text.Json;
 
 TestProcessErrorMode.Enable();
+if (args.Length >= 2 && args[0] == "--installation-files")
+{
+    Directory.CreateDirectory(args[1]);
+    var installationChecks = await InstallationFilesTests.RunAsync(args[1]);
+    installationChecks += await IncrementalInstallationTests.RunAsync(args[1]);
+    installationChecks += await ModLibraryTests.RunAsync(args[1]);
+    installationChecks += await CustomVoiceTests.RunAsync(args[1]);
+    Console.WriteLine($"INSTALLATION TOTAL PASS {installationChecks}");
+    return;
+}
 if (PawComponentPolicy.Enabled && (args.Length == 0 || args.All(a => a.StartsWith("--test-profile=")) || args.Contains("--component-policy") || args.Contains("--paw-components-production")))
 {
     await PawComponentPolicyTests.RunAsync();
@@ -222,6 +232,8 @@ passed += await ConnectionTests.RunAsync(root);
 try
 {
         passed += await AtomicStateWriteTests.RunAsync(root);
+        passed += await InstallationFilesTests.RunAsync(root);
+        passed += await IncrementalInstallationTests.RunAsync(root);
         passed += await LauncherDownloadRecoveryTests.RunAsync(root);
         passed += await UsabilityTests.RunAsync(root);
         passed += MissingExecutableTests.Run(root);
