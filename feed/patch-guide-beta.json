@@ -1,7 +1,15 @@
 {
   "schemaVersion": 1,
-  "version": "0.6.1-beta.9",
+  "version": "0.6.1-beta.10",
   "entries": [
+    {
+      "id": "arcane-0-6-1-beta-10",
+      "category": "always",
+      "titleRu": "Arcane Wars 0.6.1-beta.10",
+      "titleEn": "Arcane Wars 0.6.1-beta.10",
+      "bodyRu": "- Зависшие призванные роты, в том числе горгульи Посланника Тени с 1 HP, погибают при загрузке старого сохранения.\n- После захвата города прежний владелец теряет обзор, который давал город.\n- Нажатие на значок уровня на боковой панели теперь выбирает героя.",
+      "bodyEn": "- Stuck summoned companies, including the Envoy of Shadow’s 1 HP gargoyles, now die when an old save is loaded.\n- Captured towns now stop granting vision to their former owner.\n- Clicking the level badge in the sidebar now selects the hero."
+    },
     {
       "id": "arcane-0-6-1-beta-9",
       "category": "always",

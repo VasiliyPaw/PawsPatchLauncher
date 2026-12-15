@@ -1862,6 +1862,31 @@
         "arcane-wars"
       ],
       "channel": "beta",
+      "version": "0.6.1-beta.10",
+      "publishedAt": "2026-12-15",
+      "title": {
+        "ru": "Paw’s Patch 0.6.1-beta.10 — Arcane Wars",
+        "en": "Paw’s Patch 0.6.1-beta.10 — Arcane Wars",
+        "uk": "Paw’s Patch 0.6.1-beta.10 — Arcane Wars",
+        "cs": "Paw’s Patch 0.6.1-beta.10 — Arcane Wars",
+        "de": "Paw’s Patch 0.6.1-beta.10 — Arcane Wars",
+        "fr": "Paw’s Patch 0.6.1-beta.10 — Arcane Wars"
+      },
+      "body": {
+        "ru": "- Зависшие призванные роты, в том числе горгульи Посланника Тени с 1 HP, погибают при загрузке старого сохранения.\n- После захвата города прежний владелец теряет обзор, который давал город.\n- Нажатие на значок уровня на боковой панели теперь выбирает героя.",
+        "en": "- Stuck summoned companies, including the Envoy of Shadow’s 1 HP gargoyles, now die when an old save is loaded.\n- Captured towns now stop granting vision to their former owner.\n- Clicking the level badge in the sidebar now selects the hero.",
+        "uk": "- Завислі прикликані роти, зокрема горгульї Посланця Тіні з 1 HP, гинуть після завантаження старого збереження.\n- Після захоплення міста попередній власник втрачає огляд, який давало місто.\n- Натискання значка рівня на бічній панелі тепер вибирає героя.",
+        "cs": "- Zaseknuté vyvolané roty, včetně chrličů s 1 HP, po načtení staré pozice umírají.\n- Po dobytí města jeho bývalý vlastník ztrácí dohled, který mu město poskytovalo.\n- Kliknutím na odznak úrovně v postranním panelu nyní vyberete hrdinu.",
+        "de": "- Festhängende beschworene Kompanien, darunter Gargoyles mit 1 LP, sterben beim Laden älterer Spielstände.\n- Nach der Eroberung einer Stadt verliert der frühere Besitzer die Sicht, die ihm die Stadt gewährte.\n- Ein Klick auf das Stufensymbol in der Seitenleiste wählt jetzt den Helden aus.",
+        "fr": "- Les compagnies invoquées bloquées, dont les gargouilles à 1 PV, meurent au chargement d’une ancienne sauvegarde.\n- Une ville capturée cesse de donner de la visibilité à son ancien propriétaire.\n- Cliquer sur l’emblème de niveau dans la barre latérale sélectionne désormais le héros."
+      }
+    },
+    {
+      "category": "patch",
+      "mods": [
+        "arcane-wars"
+      ],
+      "channel": "beta",
       "version": "0.6.1-beta.9",
       "publishedAt": "2026-12-15",
       "title": {
