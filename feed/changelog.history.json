@@ -1862,6 +1862,31 @@
         "arcane-wars"
       ],
       "channel": "beta",
+      "version": "0.6.1-beta.7",
+      "publishedAt": "2026-12-15",
+      "title": {
+        "ru": "Paw’s Patch 0.6.1-beta.7 — Arcane Wars",
+        "en": "Paw’s Patch 0.6.1-beta.7 — Arcane Wars",
+        "uk": "Paw’s Patch 0.6.1-beta.7 — Arcane Wars",
+        "cs": "Paw’s Patch 0.6.1-beta.7 — Arcane Wars",
+        "de": "Paw’s Patch 0.6.1-beta.7 — Arcane Wars",
+        "fr": "Paw’s Patch 0.6.1-beta.7 — Arcane Wars"
+      },
+      "body": {
+        "ru": "- Исправлен вылет при входе в матч, если шрифт счётчика кадров перекрывался компонентами интерфейса или локализацией.",
+        "en": "- Fixed a crash when entering a match if a UI or localization component overrode the frame rate counter font.",
+        "uk": "- Виправлено виліт під час входу в матч, якщо компонент інтерфейсу або локалізація замінювали шрифт лічильника кадрів.",
+        "cs": "- Opraven pád při vstupu do zápasu, pokud součást rozhraní nebo lokalizace přepsala písmo počítadla snímků.",
+        "de": "- Ein Absturz beim Matchstart wurde behoben, wenn eine Oberflächen- oder Sprachkomponente die Schrift der Bildratenanzeige überschrieb.",
+        "fr": "- Correction d’un plantage à l’entrée en partie lorsqu’un composant de l’interface ou une traduction remplaçait la police du compteur d’images par seconde."
+      }
+    },
+    {
+      "category": "patch",
+      "mods": [
+        "arcane-wars"
+      ],
+      "channel": "beta",
       "version": "0.6.1-beta.6",
       "publishedAt": "2026-12-15",
       "title": {

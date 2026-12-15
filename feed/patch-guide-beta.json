@@ -1,7 +1,15 @@
 {
   "schemaVersion": 1,
-  "version": "0.6.1-beta.6",
+  "version": "0.6.1-beta.7",
   "entries": [
+    {
+      "id": "arcane-0-6-1-beta-7",
+      "category": "always",
+      "titleRu": "Arcane Wars 0.6.1-beta.7",
+      "titleEn": "Arcane Wars 0.6.1-beta.7",
+      "bodyRu": "- Исправлен вылет при входе в матч, если шрифт счётчика кадров перекрывался компонентами интерфейса или локализацией.",
+      "bodyEn": "- Fixed a crash when entering a match if a UI or localization component overrode the frame rate counter font."
+    },
     {
       "id": "arcane-0-6-1-beta-6",
       "category": "always",
