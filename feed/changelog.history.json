@@ -2,6 +2,27 @@
   "stable": [
     {
       "category": "launcher",
+      "version": "1.0.31",
+      "publishedAt": "2026-12-15",
+      "title": {
+        "ru": "Paw’s Launcher 1.0.31",
+        "en": "Paw’s Launcher 1.0.31",
+        "uk": "Paw’s Launcher 1.0.31",
+        "cs": "Paw’s Launcher 1.0.31",
+        "de": "Paw’s Launcher 1.0.31",
+        "fr": "Paw’s Launcher 1.0.31"
+      },
+      "body": {
+        "ru": "- Ускорены подготовка модов, переключение компонентов и применение обновлений.\n- Сокращены повторные проверки файлов с сохранением проверки установки и отката.",
+        "en": "- Faster mod preparation, component switching and update installation.\n- Reduced repeated file checks while preserving installation verification and rollback.",
+        "uk": "- Пришвидшено підготовку модів, перемикання компонентів і встановлення оновлень.\n- Скорочено повторні перевірки файлів зі збереженням перевірки встановлення та відкату.",
+        "cs": "- Zrychlena příprava modů, přepínání součástí a instalace aktualizací.\n- Omezeny opakované kontroly souborů při zachování ověření instalace a možnosti návratu.",
+        "de": "- Vorbereitung von Mods, Komponentenwechsel und Installation von Updates beschleunigt.\n- Wiederholte Dateiprüfungen reduziert; Installationsprüfung und Wiederherstellung bleiben erhalten.",
+        "fr": "- Préparation des mods, changement de composants et installation des mises à jour accélérés.\n- Réduction des vérifications répétées des fichiers, tout en conservant la validation de l’installation et le retour à la version précédente."
+      }
+    },
+    {
+      "category": "launcher",
       "version": "1.0.30",
       "publishedAt": "2026-12-13",
       "title": {
@@ -1856,6 +1877,27 @@
     }
   ],
   "beta": [
+    {
+      "category": "launcher",
+      "version": "1.0.31",
+      "publishedAt": "2026-12-15",
+      "title": {
+        "ru": "Paw’s Launcher 1.0.31",
+        "en": "Paw’s Launcher 1.0.31",
+        "uk": "Paw’s Launcher 1.0.31",
+        "cs": "Paw’s Launcher 1.0.31",
+        "de": "Paw’s Launcher 1.0.31",
+        "fr": "Paw’s Launcher 1.0.31"
+      },
+      "body": {
+        "ru": "- Ускорены подготовка модов, переключение компонентов и применение обновлений.\n- Сокращены повторные проверки файлов с сохранением проверки установки и отката.",
+        "en": "- Faster mod preparation, component switching and update installation.\n- Reduced repeated file checks while preserving installation verification and rollback.",
+        "uk": "- Пришвидшено підготовку модів, перемикання компонентів і встановлення оновлень.\n- Скорочено повторні перевірки файлів зі збереженням перевірки встановлення та відкату.",
+        "cs": "- Zrychlena příprava modů, přepínání součástí a instalace aktualizací.\n- Omezeny opakované kontroly souborů při zachování ověření instalace a možnosti návratu.",
+        "de": "- Vorbereitung von Mods, Komponentenwechsel und Installation von Updates beschleunigt.\n- Wiederholte Dateiprüfungen reduziert; Installationsprüfung und Wiederherstellung bleiben erhalten.",
+        "fr": "- Préparation des mods, changement de composants et installation des mises à jour accélérés.\n- Réduction des vérifications répétées des fichiers, tout en conservant la validation de l’installation et le retour à la version précédente."
+      }
+    },
     {
       "category": "patch",
       "mods": [
