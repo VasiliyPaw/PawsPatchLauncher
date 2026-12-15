@@ -1,7 +1,15 @@
 {
   "schemaVersion": 1,
-  "version": "0.6.1-beta.8",
+  "version": "0.6.1-beta.9",
   "entries": [
+    {
+      "id": "arcane-0-6-1-beta-9",
+      "category": "always",
+      "titleRu": "Arcane Wars 0.6.1-beta.9",
+      "titleEn": "Arcane Wars 0.6.1-beta.9",
+      "bodyRu": "- Призванные бойцы с 0 HP погибают сразу. Зависшие призванные роты исчезают и теряют обзор после загрузки старого сохранения.\n- В подсказках технологических построек, включая Заставу Гильдии подмастерьев и Древнее кладбище, теперь видны доступные для найма бойцы.",
+      "bodyEn": "- Summoned units now die as soon as they reach 0 HP. Stuck summoned companies are removed and lose vision when an old save is loaded.\n- Technology building tooltips, including the Journeyman Guild Outpost and Ancient Laygrounds, now list the units they unlock."
+    },
     {
       "id": "arcane-0-6-1-beta-8",
       "category": "always",

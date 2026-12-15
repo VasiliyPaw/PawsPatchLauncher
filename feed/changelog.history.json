@@ -1862,6 +1862,31 @@
         "arcane-wars"
       ],
       "channel": "beta",
+      "version": "0.6.1-beta.9",
+      "publishedAt": "2026-12-15",
+      "title": {
+        "ru": "Paw’s Patch 0.6.1-beta.9 — Arcane Wars",
+        "en": "Paw’s Patch 0.6.1-beta.9 — Arcane Wars",
+        "uk": "Paw’s Patch 0.6.1-beta.9 — Arcane Wars",
+        "cs": "Paw’s Patch 0.6.1-beta.9 — Arcane Wars",
+        "de": "Paw’s Patch 0.6.1-beta.9 — Arcane Wars",
+        "fr": "Paw’s Patch 0.6.1-beta.9 — Arcane Wars"
+      },
+      "body": {
+        "ru": "- Призванные бойцы с 0 HP погибают сразу. Зависшие призванные роты исчезают и теряют обзор после загрузки старого сохранения.\n- В подсказках технологических построек, включая Заставу Гильдии подмастерьев и Древнее кладбище, теперь видны доступные для найма бойцы.",
+        "en": "- Summoned units now die as soon as they reach 0 HP. Stuck summoned companies are removed and lose vision when an old save is loaded.\n- Technology building tooltips, including the Journeyman Guild Outpost and Ancient Laygrounds, now list the units they unlock.",
+        "uk": "- Прикликані бійці гинуть одразу після втрати всього здоров’я. Після завантаження старого збереження завислі прикликані роти зникають і втрачають огляд.\n- Підказки технологічних будівель тепер показують, яких бійців вони відкривають для найму.",
+        "cs": "- Vyvolané jednotky při 0 HP ihned umírají. Po načtení staré pozice zaseknuté vyvolané roty zmizí a ztratí dohled.\n- Popisky technologických budov nyní uvádějí jednotky, které lze po jejich získání verbovat.",
+        "de": "- Beschworene Einheiten sterben bei 0 LP sofort. Beim Laden älterer Spielstände verschwinden festhängende beschworene Kompanien und verlieren ihre Sicht.\n- Die Tooltips von Technologiegebäuden zeigen jetzt die Einheiten an, die sie zur Rekrutierung freischalten.",
+        "fr": "- Les créatures invoquées meurent dès qu’elles atteignent 0 PV. Au chargement d’une ancienne sauvegarde, les compagnies invoquées bloquées disparaissent et perdent leur champ de vision.\n- Les infobulles des bâtiments technologiques indiquent désormais les unités qu’ils permettent de recruter."
+      }
+    },
+    {
+      "category": "patch",
+      "mods": [
+        "arcane-wars"
+      ],
+      "channel": "beta",
       "version": "0.6.1-beta.8",
       "publishedAt": "2026-12-15",
       "title": {
