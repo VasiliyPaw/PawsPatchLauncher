@@ -1,9 +1,17 @@
 {
   "schemaVersion": 1,
-  "version": "0.6.1-beta.5",
+  "version": "0.6.1-beta.6",
   "entries": [
     {
-      "id": "arcane-0.6.1-beta.5",
+      "id": "arcane-0-6-1-beta-6",
+      "category": "always",
+      "titleRu": "Arcane Wars 0.6.1-beta.6",
+      "titleEn": "Arcane Wars 0.6.1-beta.6",
+      "bodyRu": "- При общем управлении доступны команды и меню союзных зданий и рот.\n- Свободные места поселений отображаются в тумане войны после разрушения лагеря на глазах у игрока.\n- Добавлен счётчик кадров. Значки уровней героев возвращены в угол портретов.\n- Исправлены зависание позы погибших юнитов и лишняя перерисовка фундаментов мостов.\n- Устранена причина просадок производительности Vulkan при отрисовке освещения.",
+      "bodyEn": "- Shared control gives access to allied building and company commands and menus.\n- Vacant settlement sites appear in the fog of war after you witness a camp's destruction.\n- Added a frame rate counter and moved hero rank badges back to the portrait corner.\n- Fixed frozen death poses and unnecessary redrawing of bridge foundations.\n- Fixed a cause of Vulkan slowdowns during lighting rendering."
+    },
+    {
+      "id": "arcane-0-6-1-beta-5",
       "category": "always",
       "titleRu": "Arcane Wars 0.6.1-beta.5",
       "titleEn": "Arcane Wars 0.6.1-beta.5",
@@ -11,7 +19,7 @@
       "bodyEn": "- Militia respond to long-range fire against cities and walls.\n- Idle companies advance to counterattack when fired on from beyond their usual response range."
     },
     {
-      "id": "arcane-0.6.1-beta.4",
+      "id": "arcane-0-6-1-beta-4",
       "category": "always",
       "titleRu": "Arcane Wars 0.6.1-beta.4",
       "titleEn": "Arcane Wars 0.6.1-beta.4",
@@ -19,7 +27,7 @@
       "bodyEn": "- Choose how long bodies stay on the battlefield. By default they disappear 5 seconds after falling.\n- Ground tracks remain visible when the game draws large groups of them.\n- Allied camera markers stay on the minimap when a company is selected. Upgrade buttons hide during combat.\n- Added hero rank icons and a choice of hero settings for random objects. Foundation builders use one company slot.\n- Summoned creatures last until their spell finishes cooling down. Projectiles explode at the impact point and no longer stick in buildings.\n- Updated unit names and lobby loading text. The lobby lists the components that differ when versions do not match."
     },
     {
-      "id": "arcane-0.6.1-beta.3",
+      "id": "arcane-0-6-1-beta-3",
       "category": "always",
       "titleRu": "Arcane Wars 0.6.1-beta.3",
       "titleEn": "Arcane Wars 0.6.1-beta.3",
@@ -27,7 +35,7 @@
       "bodyEn": "- Fallen units stop granting vision immediately. Explored terrain remains visible under the fog of war.\n- Effects on corpses fade out over 5 seconds. All burning effects, including fire on siege engines, fade out by the two-minute mark."
     },
     {
-      "id": "arcane-0.6.1-beta.2",
+      "id": "arcane-0-6-1-beta-2",
       "category": "always",
       "titleRu": "Arcane Wars 0.6.1-beta.2",
       "titleEn": "Arcane Wars 0.6.1-beta.2",

@@ -1862,6 +1862,31 @@
         "arcane-wars"
       ],
       "channel": "beta",
+      "version": "0.6.1-beta.6",
+      "publishedAt": "2026-12-15",
+      "title": {
+        "ru": "Paw’s Patch 0.6.1-beta.6 — Arcane Wars",
+        "en": "Paw’s Patch 0.6.1-beta.6 — Arcane Wars",
+        "uk": "Paw’s Patch 0.6.1-beta.6 — Arcane Wars",
+        "cs": "Paw’s Patch 0.6.1-beta.6 — Arcane Wars",
+        "de": "Paw’s Patch 0.6.1-beta.6 — Arcane Wars",
+        "fr": "Paw’s Patch 0.6.1-beta.6 — Arcane Wars"
+      },
+      "body": {
+        "ru": "- При общем управлении доступны команды и меню союзных зданий и рот.\n- Свободные места поселений отображаются в тумане войны после разрушения лагеря на глазах у игрока.\n- Добавлен счётчик кадров. Значки уровней героев возвращены в угол портретов.\n- Исправлены зависание позы погибших юнитов и лишняя перерисовка фундаментов мостов.\n- Устранена причина просадок производительности Vulkan при отрисовке освещения.",
+        "en": "- Shared control gives access to allied building and company commands and menus.\n- Vacant settlement sites appear in the fog of war after you witness a camp's destruction.\n- Added a frame rate counter and moved hero rank badges back to the portrait corner.\n- Fixed frozen death poses and unnecessary redrawing of bridge foundations.\n- Fixed a cause of Vulkan slowdowns during lighting rendering.",
+        "uk": "- Спільне керування дає доступ до команд і меню союзних будівель і рот.\n- Вільні місця поселень відображаються в тумані війни, якщо гравець бачив руйнування табору.\n- Додано лічильник кадрів. Позначки рівнів героїв повернуто в кут портретів.\n- Виправлено зависання поз загиблих бійців і зайве перемальовування фундаментів мостів.\n- Усунуто причину просідання продуктивності Vulkan під час відображення освітлення.",
+        "cs": "- Sdílené ovládání zpřístupňuje příkazy a nabídky spojeneckých budov a rot.\n- Volné místo pro osadu se zobrazí v mlze války, pokud hráč viděl zničení tábora.\n- Přidáno počítadlo snímků. Znaky úrovní hrdinů jsou opět v rohu portrétu.\n- Opraveny zamrzlé pozice padlých jednotek a zbytečné překreslování základů mostů.\n- Odstraněna příčina propadů výkonu při vykreslování osvětlení ve Vulkanu.",
+        "de": "- Die gemeinsame Steuerung bietet Zugriff auf die Befehle und Menüs verbündeter Gebäude und Kompanien.\n- Freie Siedlungsplätze bleiben im Kriegsnebel sichtbar, wenn man die Zerstörung des Lagers gesehen hat.\n- Eine Bildratenanzeige wurde hinzugefügt. Stufensymbole der Helden sind wieder in der Porträtecke.\n- Eingefrorene Todesposen und unnötiges Neuzeichnen der Brückenfundamente wurden behoben.\n- Eine Ursache für Leistungseinbrüche bei der Beleuchtung unter Vulkan wurde behoben.",
+        "fr": "- Le contrôle partagé donne accès aux ordres et aux menus des bâtiments et compagnies alliés.\n- Un site de colonie libéré apparaît dans le brouillard de guerre si le joueur a vu la destruction du camp.\n- Ajout d’un compteur d’images par seconde. Les insignes de niveau reviennent dans le coin des portraits.\n- Correction des poses de mort figées et du redessin superflu des fondations des ponts.\n- Correction d’une cause de ralentissements liés à l’éclairage sous Vulkan."
+      }
+    },
+    {
+      "category": "patch",
+      "mods": [
+        "arcane-wars"
+      ],
+      "channel": "beta",
       "version": "0.6.1-beta.5",
       "publishedAt": "2026-12-14",
       "title": {
