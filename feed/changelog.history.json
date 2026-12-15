@@ -1862,6 +1862,31 @@
         "arcane-wars"
       ],
       "channel": "beta",
+      "version": "0.6.1-beta.12",
+      "publishedAt": "2026-12-15",
+      "title": {
+        "ru": "Paw’s Patch 0.6.1-beta.12 — Arcane Wars",
+        "en": "Paw’s Patch 0.6.1-beta.12 — Arcane Wars",
+        "uk": "Paw’s Patch 0.6.1-beta.12 — Arcane Wars",
+        "cs": "Paw’s Patch 0.6.1-beta.12 — Arcane Wars",
+        "de": "Paw’s Patch 0.6.1-beta.12 — Arcane Wars",
+        "fr": "Paw’s Patch 0.6.1-beta.12 — Arcane Wars"
+      },
+      "body": {
+        "ru": "- Роты снова лечатся в зоне снабжения после гибели последнего противника.\n- На мини-карте запомненный город больше не накладывается на значок площадки под ним.",
+        "en": "- Companies resume healing in supply range after their last attacker dies.\n- Remembered towns no longer overlap their settlement site icons on the minimap.",
+        "uk": "- Роти знову лікуються в зоні постачання після загибелі останнього нападника.\n- На мінікарті запам’ятоване місто більше не накладається на значок майданчика під ним.",
+        "cs": "- Po smrti posledního útočníka se roty v dosahu zásobování opět léčí.\n- Na minimapě se ikona zapamatovaného města již nepřekrývá s ikonou stavebního místa.",
+        "de": "- Kompanien heilen im Versorgungsgebiet wieder, sobald der letzte Angreifer tot ist.\n- Auf der Minikarte überlagert das Symbol einer bekannten Stadt nicht mehr den Bauplatz darunter.",
+        "fr": "- Les compagnies se soignent de nouveau dans la zone de ravitaillement après la mort du dernier attaquant.\n- Sur la minicarte, l’icône d’une ville déjà repérée ne se superpose plus à celle de son site de construction."
+      }
+    },
+    {
+      "category": "patch",
+      "mods": [
+        "arcane-wars"
+      ],
+      "channel": "beta",
       "version": "0.6.1-beta.11",
       "publishedAt": "2026-12-15",
       "title": {

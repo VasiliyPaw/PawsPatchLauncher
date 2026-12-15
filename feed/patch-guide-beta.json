@@ -1,7 +1,15 @@
 {
   "schemaVersion": 1,
-  "version": "0.6.1-beta.11",
+  "version": "0.6.1-beta.12",
   "entries": [
+    {
+      "id": "arcane-0-6-1-beta-12",
+      "category": "always",
+      "titleRu": "Arcane Wars 0.6.1-beta.12",
+      "titleEn": "Arcane Wars 0.6.1-beta.12",
+      "bodyRu": "- Роты снова лечатся в зоне снабжения после гибели последнего противника.\n- На мини-карте запомненный город больше не накладывается на значок площадки под ним.",
+      "bodyEn": "- Companies resume healing in supply range after their last attacker dies.\n- Remembered towns no longer overlap their settlement site icons on the minimap."
+    },
     {
       "id": "arcane-0-6-1-beta-11",
       "category": "always",
