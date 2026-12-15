@@ -1,7 +1,15 @@
 {
   "schemaVersion": 1,
-  "version": "0.6.1-beta.10",
+  "version": "0.6.1-beta.11",
   "entries": [
+    {
+      "id": "arcane-0-6-1-beta-11",
+      "category": "always",
+      "titleRu": "Arcane Wars 0.6.1-beta.11",
+      "titleEn": "Arcane Wars 0.6.1-beta.11",
+      "bodyRu": "- Ресурсы Arcane Wars вынесены в отдельный пакет. После перехода на эту версию мелкие обновления кода больше не будут скачивать ресурсы заново.",
+      "bodyEn": "- Arcane Wars assets now have their own package. After this update, code-only hotfixes no longer redownload the assets."
+    },
     {
       "id": "arcane-0-6-1-beta-10",
       "category": "always",

@@ -1862,6 +1862,31 @@
         "arcane-wars"
       ],
       "channel": "beta",
+      "version": "0.6.1-beta.11",
+      "publishedAt": "2026-12-15",
+      "title": {
+        "ru": "Paw’s Patch 0.6.1-beta.11 — Arcane Wars",
+        "en": "Paw’s Patch 0.6.1-beta.11 — Arcane Wars",
+        "uk": "Paw’s Patch 0.6.1-beta.11 — Arcane Wars",
+        "cs": "Paw’s Patch 0.6.1-beta.11 — Arcane Wars",
+        "de": "Paw’s Patch 0.6.1-beta.11 — Arcane Wars",
+        "fr": "Paw’s Patch 0.6.1-beta.11 — Arcane Wars"
+      },
+      "body": {
+        "ru": "- Ресурсы Arcane Wars вынесены в отдельный пакет. После перехода на эту версию мелкие обновления кода больше не будут скачивать ресурсы заново.",
+        "en": "- Arcane Wars assets now have their own package. After this update, code-only hotfixes no longer redownload the assets.",
+        "uk": "- Ресурси Arcane Wars винесено в окремий пакет. Після цього оновлення дрібні виправлення коду не завантажуватимуть ресурси повторно.",
+        "cs": "- Data Arcane Wars mají vlastní balíček. Po této aktualizaci se při drobných opravách kódu nestahují znovu.",
+        "de": "- Die Ressourcen von Arcane Wars haben ein eigenes Paket. Nach diesem Update werden sie bei reinen Code-Korrekturen nicht erneut heruntergeladen.",
+        "fr": "- Les ressources d’Arcane Wars ont leur propre paquet. Après cette mise à jour, les correctifs de code ne les téléchargent plus."
+      }
+    },
+    {
+      "category": "patch",
+      "mods": [
+        "arcane-wars"
+      ],
+      "channel": "beta",
       "version": "0.6.1-beta.10",
       "publishedAt": "2026-12-15",
       "title": {
