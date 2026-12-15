@@ -1,7 +1,15 @@
 {
   "schemaVersion": 1,
-  "version": "0.6.1-beta.7",
+  "version": "0.6.1-beta.8",
   "entries": [
+    {
+      "id": "arcane-0-6-1-beta-8",
+      "category": "always",
+      "titleRu": "Arcane Wars 0.6.1-beta.8",
+      "titleEn": "Arcane Wars 0.6.1-beta.8",
+      "bodyRu": "- Исправлена резкая просадка FPS на Vulkan при большом числе источников света.",
+      "bodyEn": "- Fixed a severe FPS drop on Vulkan with many light sources."
+    },
     {
       "id": "arcane-0-6-1-beta-7",
       "category": "always",

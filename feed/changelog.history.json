@@ -1862,6 +1862,31 @@
         "arcane-wars"
       ],
       "channel": "beta",
+      "version": "0.6.1-beta.8",
+      "publishedAt": "2026-12-15",
+      "title": {
+        "ru": "Paw’s Patch 0.6.1-beta.8 — Arcane Wars",
+        "en": "Paw’s Patch 0.6.1-beta.8 — Arcane Wars",
+        "uk": "Paw’s Patch 0.6.1-beta.8 — Arcane Wars",
+        "cs": "Paw’s Patch 0.6.1-beta.8 — Arcane Wars",
+        "de": "Paw’s Patch 0.6.1-beta.8 — Arcane Wars",
+        "fr": "Paw’s Patch 0.6.1-beta.8 — Arcane Wars"
+      },
+      "body": {
+        "ru": "- Исправлена резкая просадка FPS на Vulkan при большом числе источников света.",
+        "en": "- Fixed a severe FPS drop on Vulkan with many light sources.",
+        "uk": "- Виправлено різке падіння FPS на Vulkan за великої кількості джерел світла.",
+        "cs": "- Opraven výrazný pokles FPS ve Vulkanu při velkém počtu světelných zdrojů.",
+        "de": "- Ein starker FPS-Einbruch unter Vulkan bei vielen Lichtquellen wurde behoben.",
+        "fr": "- Correction d’une forte baisse des FPS sous Vulkan en présence de nombreuses sources lumineuses."
+      }
+    },
+    {
+      "category": "patch",
+      "mods": [
+        "arcane-wars"
+      ],
+      "channel": "beta",
       "version": "0.6.1-beta.7",
       "publishedAt": "2026-12-15",
       "title": {
