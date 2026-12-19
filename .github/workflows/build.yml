@@ -59,4 +59,7 @@ jobs:
       - name: Test localized release notes
         shell: pwsh
         run: ./tools/TestReleaseNotes.ps1 -WorkDirectory (Join-Path $env:RUNNER_TEMP 'release-notes')
+      - name: Test diagnostic options
+        shell: pwsh
+        run: ./tools/TestDiagnosticOptions.ps1 -WorkDirectory (Join-Path $env:RUNNER_TEMP 'diagnostic-options')
 

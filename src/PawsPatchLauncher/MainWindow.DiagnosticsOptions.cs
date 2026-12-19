@@ -60,7 +60,12 @@ public partial class MainWindow
             }
         }
         void Queue() { if(!window.IsLoaded)return;version++;pending?.Cancel();create.IsEnabled=false;estimate.Text=T("Оцениваем размер…","Estimating size…");delay.Stop();delay.Start(); }
-        delay.Tick+=async(_,_)=>await Update();count.SelectionChanged+=(_,_)=>{if(((DiagnosticLogChoice)count.SelectedItem).Count==0)dumps.IsChecked=false;Queue();};dumps.Checked+=(_,_)=>Queue();dumps.Unchecked+=(_,_)=>Queue();
+        delay.Tick+=async(_,_)=>await Update();
+        // Changing the log count must not change the user's dump preference.
+        // With no game logs it is disabled and Selected() omits dumps; returning
+        // to a positive count restores availability with the same check state.
+        count.SelectionChanged+=(_,_)=>{dumps.IsEnabled=gameRoot is not null&&((DiagnosticLogChoice)count.SelectedItem).Count>0;Queue();};
+        dumps.Checked+=(_,_)=>Queue();dumps.Unchecked+=(_,_)=>Queue();
         window.Loaded+=async(_,_)=>await Update();
         window.Closed+=(_,_)=>{closed=true;version++;delay.Stop();pending?.Cancel();pending?.Dispose();};
         cancel.Click+=(_,_)=>window.Close();create.Click+=(_,_)=>{if(create.IsEnabled){select(Selected());window.Close();}};

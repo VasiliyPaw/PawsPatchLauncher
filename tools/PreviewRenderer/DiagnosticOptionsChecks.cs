@@ -53,8 +53,32 @@ internal static class DiagnosticOptionsChecks
             count.SelectedIndex=1;await Ready(dialog);var withDumps=Named<TextBlock>(dialog,"DiagnosticSizeEstimate").Text;
             dumps.IsChecked=false;await Ready(dialog);
             Check(Named<TextBlock>(dialog,"DiagnosticSizeEstimate").Text!=withDumps,"dump toggle does not update size");
-            dumps.IsChecked=true;count.SelectedIndex=0;await Ready(dialog);Check(!dumps.IsEnabled&&dumps.IsChecked==false,"No logs does not disable and uncheck dumps");
+            dumps.IsChecked=true;count.SelectedIndex=0;await Ready(dialog);Check(!dumps.IsEnabled&&dumps.IsChecked==true,"No logs changed the retained dump preference");
             Check(Named<TextBlock>(dialog,"DiagnosticSelectionDetails").Text.Contains("0"),"empty selection has no count preview");
+            // Reproduce the reported change without any mouse event: selection
+            // itself must leave both checked and unchecked preferences alone.
+            foreach(var preferred in new[]{true,false})
+            {
+                dumps.IsChecked=preferred;
+                foreach(var index in Enumerable.Range(0,count.Items.Count).Reverse())
+                {
+                    count.SelectedIndex=index;
+                    Check(dumps.IsChecked==preferred,"log-count selection toggled the dump checkbox");
+                    Check(dumps.IsEnabled==(index!=0),"dump availability does not follow the log count");
+                }
+                await Ready(dialog);
+                count.SelectedIndex=1;await Ready(dialog);
+                Check(dumps.IsChecked==preferred&&dumps.IsEnabled,"returning from No logs lost the dump preference");
+            }
+            dumps.IsChecked=true;count.SelectedIndex=0;await Ready(dialog);
+            DiagnosticOptions? noLogsAccepted=null;
+            var noLogs=Open(value=>noLogsAccepted=value,locations);await Ready(noLogs);
+            Named<ComboBox>(noLogs,"DiagnosticLogCount").SelectedIndex=0;await Ready(noLogs);
+            Check(Named<CheckBox>(noLogs,"DiagnosticIncludeDumps").IsChecked==true,"No logs changed the second dialog preference");
+            Named<Button>(noLogs,"DiagnosticCreate").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            Check(noLogsAccepted is {RecentCount:0,IncludeCrashDumps:false},"disabled remembered dumps leaked into a no-logs archive");
+            count.SelectedIndex=1;await Ready(dialog);Check(dumps.IsChecked==true,"another dialog changed the retained dump preference");
+            dumps.IsChecked=false;
             count.SelectedIndex=8;await Ready(dialog);Named<Button>(dialog,"DiagnosticCreate").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
             Check(accepted is {RecentCount:int.MaxValue,IncludeCrashDumps:false},"Create ignores selected options");
             var cancel=Open(_=>throw new Exception("Cancel accepted options"),locations);Named<Button>(cancel,"DiagnosticCancel").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));await Task.Delay(50);
