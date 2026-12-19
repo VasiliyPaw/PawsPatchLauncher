@@ -1,7 +1,15 @@
 {
   "schemaVersion": 1,
-  "version": "0.6.1-beta.12",
+  "version": "0.6.1-beta.13",
   "entries": [
+    {
+      "id": "arcane-0.6.1-beta.13",
+      "category": "always",
+      "titleRu": "Arcane Wars 0.6.1-beta.13",
+      "titleEn": "Arcane Wars 0.6.1-beta.13",
+      "bodyRu": "- Призванные существа больше не погибают по окончании перезарядки призывателя или принудительно при загрузке сохранения.",
+      "bodyEn": "- Summoned creatures no longer die when their summoner’s cooldown ends or get forcibly killed when a save is loaded."
+    },
     {
       "id": "arcane-0-6-1-beta-12",
       "category": "always",

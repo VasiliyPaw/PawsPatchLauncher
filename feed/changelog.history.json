@@ -1878,6 +1878,31 @@
   ],
   "beta": [
     {
+      "category": "patch",
+      "mods": [
+        "arcane-wars"
+      ],
+      "channel": "beta",
+      "version": "0.6.1-beta.13",
+      "publishedAt": "2026-12-19",
+      "title": {
+        "ru": "Paw’s Patch 0.6.1-beta.13 — Arcane Wars",
+        "en": "Paw’s Patch 0.6.1-beta.13 — Arcane Wars",
+        "uk": "Paw’s Patch 0.6.1-beta.13 — Arcane Wars",
+        "cs": "Paw’s Patch 0.6.1-beta.13 — Arcane Wars",
+        "de": "Paw’s Patch 0.6.1-beta.13 — Arcane Wars",
+        "fr": "Paw’s Patch 0.6.1-beta.13 — Arcane Wars"
+      },
+      "body": {
+        "ru": "- Призванные существа больше не погибают по окончании перезарядки призывателя или принудительно при загрузке сохранения.",
+        "en": "- Summoned creatures no longer die when their summoner’s cooldown ends or get forcibly killed when a save is loaded.",
+        "uk": "- Прикликані істоти більше не гинуть після завершення перезарядки призивача або примусово під час завантаження збереження.",
+        "cs": "- Vyvolané bytosti už neumírají po skončení dobíjení schopnosti vyvolávače ani nejsou nuceně zabity při načtení uložené hry.",
+        "de": "- Beschworene Kreaturen sterben nicht mehr am Ende der Abklingzeit ihres Beschwörers und werden beim Laden eines Spielstands nicht mehr zwangsweise getötet.",
+        "fr": "- Les créatures invoquées ne meurent plus à la fin du temps de recharge de leur invocateur et ne sont plus tuées de force au chargement d’une sauvegarde."
+      }
+    },
+    {
       "category": "launcher",
       "version": "1.0.31",
       "publishedAt": "2026-12-15",
