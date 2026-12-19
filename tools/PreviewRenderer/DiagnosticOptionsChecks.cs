@@ -12,7 +12,13 @@ internal static class DiagnosticOptionsChecks
 {
     internal static void Run(string language,string output)
     {
-        if(!ActivityStore.IsSmokeTest||!ActivityStore.Root.StartsWith("G:"))throw new Exception("Isolated G: fixture required");
+        // Local callers use G:; hosted CI supplies its own isolated runner path.
+        // Both must explicitly select a disposable profile, never a user profile.
+        var runnerTemp=Environment.GetEnvironmentVariable("RUNNER_TEMP");
+        var hosted=Environment.GetEnvironmentVariable("GITHUB_ACTIONS")=="true"&&!string.IsNullOrEmpty(runnerTemp)
+            &&ActivityStore.Root.StartsWith(Path.GetFullPath(runnerTemp).TrimEnd(Path.DirectorySeparatorChar)+Path.DirectorySeparatorChar,StringComparison.OrdinalIgnoreCase);
+        if(!ActivityStore.IsSmokeTest||ActivityStore.LocalTestProfile is null
+            ||(!ActivityStore.Root.StartsWith("G:",StringComparison.OrdinalIgnoreCase)&&!hosted))throw new Exception("Explicit isolated G: or hosted-runner smoke profile required");
         Directory.CreateDirectory(output);new SettingsStore().Save(new UserSettings {Language=language,ModNoticeSeen=true});
         var w=new MainWindow(new LauncherConfiguration {FeedUrls=[],BetaFeedUrls=[],CacheRoot=Path.Combine(ActivityStore.Root,"cache")},null)
             {Width=1600,Height=1000,Left=-30000,Top=-30000,WindowStartupLocation=WindowStartupLocation.Manual,ShowActivated=false,ShowInTaskbar=false};
