@@ -32,6 +32,7 @@ internal static class PublishedBetaCatalogTests
         var reference = Read(Path.Combine(root, "feed/v2/beta.json"), config.PublicKeyPem);
         var count = 0;
         void Check(bool value, string reason) { if (!value) throw new Exception("Published beta catalog: " + reason); count++; }
+        Check(PatchGuide.IsValid(reference.PatchGuide), "Invalid authored beta guide; check entry identifiers before publication.");
         void CheckReleaseUrls(ChannelManifest manifest)
         {
             foreach (var package in manifest.Packages.Where(p => p.Mods.SequenceEqual(new[] { GameMod.ArcaneWars })
@@ -45,6 +46,7 @@ internal static class PublishedBetaCatalogTests
         {
             var path = new Uri(url).AbsolutePath.Split("/main/", 2)[1];
             var active = Read(Path.Combine(root, path), config.PublicKeyPem);
+            Check(PatchGuide.IsValid(active.PatchGuide), path + " has an invalid authored guide.");
             CheckReleaseUrls(active);
             foreach (var id in PatchIds)
             {
