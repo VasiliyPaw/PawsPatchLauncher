@@ -1899,6 +1899,31 @@
   ],
   "beta": [
     {
+      "category": "patch",
+      "mods": [
+        "arcane-wars"
+      ],
+      "channel": "beta",
+      "version": "0.6.1-beta.14",
+      "publishedAt": "2026-12-20",
+      "title": {
+        "ru": "Paw’s Patch 0.6.1-beta.14 — Arcane Wars",
+        "en": "Paw’s Patch 0.6.1-beta.14 — Arcane Wars",
+        "uk": "Paw’s Patch 0.6.1-beta.14 — Arcane Wars",
+        "cs": "Paw’s Patch 0.6.1-beta.14 — Arcane Wars",
+        "de": "Paw’s Patch 0.6.1-beta.14 — Arcane Wars",
+        "fr": "Paw’s Patch 0.6.1-beta.14 — Arcane Wars"
+      },
+      "body": {
+        "ru": "- Исправлен вылет, который мог возникнуть при выгрузке эффекта дыма.",
+        "en": "- Fixed a crash that could occur when unloading a smoke effect.",
+        "uk": "- Виправлено виліт, який міг виникати під час вивантаження ефекту диму.",
+        "cs": "- Opraven pád, ke kterému mohlo dojít při uvolňování efektu kouře.",
+        "de": "- Ein möglicher Absturz beim Entladen eines Raucheffekts wurde behoben.",
+        "fr": "- Correction d’un plantage qui pouvait survenir lors du déchargement d’un effet de fumée."
+      }
+    },
+    {
       "category": "launcher",
       "version": "1.0.34",
       "publishedAt": "2026-12-20",

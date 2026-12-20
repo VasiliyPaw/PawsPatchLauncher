@@ -1,7 +1,15 @@
 {
   "schemaVersion": 1,
-  "version": "0.6.1-beta.13",
+  "version": "0.6.1-beta.14",
   "entries": [
+    {
+      "id": "arcane-0.6.1-beta.14",
+      "category": "always",
+      "titleRu": "Arcane Wars 0.6.1-beta.14",
+      "titleEn": "Arcane Wars 0.6.1-beta.14",
+      "bodyRu": "- Исправлен вылет, который мог возникнуть при выгрузке эффекта дыма.",
+      "bodyEn": "- Fixed a crash that could occur when unloading a smoke effect."
+    },
     {
       "id": "arcane-0-6-1-beta-13",
       "category": "always",
