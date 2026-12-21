@@ -1904,6 +1904,31 @@
         "arcane-wars"
       ],
       "channel": "beta",
+      "version": "0.6.1-beta.15",
+      "publishedAt": "2026-12-21",
+      "title": {
+        "ru": "Paw’s Patch 0.6.1-beta.15 — Arcane Wars",
+        "en": "Paw’s Patch 0.6.1-beta.15 — Arcane Wars",
+        "uk": "Paw’s Patch 0.6.1-beta.15 — Arcane Wars",
+        "cs": "Paw’s Patch 0.6.1-beta.15 — Arcane Wars",
+        "de": "Paw’s Patch 0.6.1-beta.15 — Arcane Wars",
+        "fr": "Paw’s Patch 0.6.1-beta.15 — Arcane Wars"
+      },
+      "body": {
+        "ru": "- Исправлен вылет при поиске пути. Если маршрут повреждён, рота заново ищет путь к той же цели.",
+        "en": "- Fixed a pathfinding crash. If a route is invalid, the company looks for a new path to the same destination.",
+        "uk": "- Виправлено виліт під час пошуку шляху. Якщо маршрут пошкоджений, рота шукає новий шлях до тієї самої цілі.",
+        "cs": "- Opraven pád při hledání cesty. Pokud je trasa neplatná, rota vyhledá novou cestu ke stejnému cíli.",
+        "de": "- Ein Absturz bei der Wegfindung wurde behoben. Bei einer ungültigen Route sucht die Kompanie einen neuen Weg zum selben Ziel.",
+        "fr": "- Correction d’un plantage lors de la recherche d’itinéraire. Si le trajet est invalide, la compagnie cherche un autre chemin vers la même destination."
+      }
+    },
+    {
+      "category": "patch",
+      "mods": [
+        "arcane-wars"
+      ],
+      "channel": "beta",
       "version": "0.6.1-beta.14",
       "publishedAt": "2026-12-20",
       "title": {

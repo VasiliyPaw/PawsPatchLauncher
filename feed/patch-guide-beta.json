@@ -1,7 +1,15 @@
 {
   "schemaVersion": 1,
-  "version": "0.6.1-beta.14",
+  "version": "0.6.1-beta.15",
   "entries": [
+    {
+      "id": "arcane-0.6.1-beta.15",
+      "category": "always",
+      "titleRu": "Arcane Wars 0.6.1-beta.15",
+      "titleEn": "Arcane Wars 0.6.1-beta.15",
+      "bodyRu": "- Исправлен вылет при поиске пути. Если маршрут повреждён, рота заново ищет путь к той же цели.",
+      "bodyEn": "- Fixed a pathfinding crash. If a route is invalid, the company looks for a new path to the same destination."
+    },
     {
       "id": "arcane-0.6.1-beta.14",
       "category": "always",
