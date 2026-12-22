@@ -2,7 +2,7 @@ using System.Text.Json;
 
 namespace PawsPatchLauncher;
 
-public sealed class ModuleInstaller
+public sealed partial class ModuleInstaller
 {
     private readonly string _gameRoot;
     private readonly string _controlRoot;
@@ -109,7 +109,6 @@ public sealed class ModuleInstaller
         using var preparationTiming = InstallationFiles.Measure("prepare.total");
         if (PawComponentsTestPolicy.Enabled) PawTestPalette.RequireTestGame(_gameRoot);
         var directory = Path.Combine(_packageRoot, Sanitize(package.Id), Sanitize(package.Version));
-        var readyMarker = Path.Combine(directory, ".verified");
         if (force || !IsPrepared(package))
         {
             if (string.IsNullOrEmpty(archivePath)) throw new FileNotFoundException("The installed mod component is missing: " + package.Id);
@@ -119,14 +118,14 @@ public sealed class ModuleInstaller
             using (InstallationFiles.Measure("prepare.extract")) CryptoAndIO.ExtractZipSafely(archivePath, directory);
         }
 
-        var manifestPath = Path.Combine(directory, "module.json");
-        RemovalSafety.CheckNoLinks(manifestPath);
-        if (!File.Exists(manifestPath)) throw new InvalidDataException($"Package {package.Id} has no module.json.");
-        var module = JsonSerializer.Deserialize(await File.ReadAllTextAsync(manifestPath, cancellationToken), LauncherJsonContext.Default.ModuleArchiveManifest)
-                     ?? throw new InvalidDataException($"Package {package.Id} has an empty module.json.");
-        if (!string.Equals(module.Id, package.Id, StringComparison.OrdinalIgnoreCase) || module.Version != package.Version)
-            throw new InvalidDataException($"Package identity mismatch for {package.Id}.");
+        return await VerifyPreparedAsync(package, directory, archivePath, cancellationToken, verifyPayload);
+    }
 
+    private async Task<InstalledModule> VerifyPreparedAsync(PackageRelease package, string directory,
+        string archivePath, CancellationToken cancellationToken, bool verifyPayload = true)
+    {
+        var readyMarker = Path.Combine(directory, ".verified");
+        var module = await ReadPackageManifestAsync(package, directory, cancellationToken);
         foreach (var file in module.Files)
         {
             CryptoAndIO.SafeChildPath(Path.Combine(directory, "payload"), file.Path);
@@ -163,6 +162,20 @@ public sealed class ModuleInstaller
             Files = module.Files,
             Remove = removals
         };
+    }
+
+    private static async Task<ModuleArchiveManifest> ReadPackageManifestAsync(PackageRelease package, string directory,
+        CancellationToken cancellationToken)
+    {
+        var manifestPath = Path.Combine(directory, "module.json");
+        RemovalSafety.CheckNoLinks(manifestPath);
+        if (!File.Exists(manifestPath)) throw new InvalidDataException($"Package {package.Id} has no module.json.");
+        var module = JsonSerializer.Deserialize(await File.ReadAllTextAsync(manifestPath, cancellationToken), LauncherJsonContext.Default.ModuleArchiveManifest)
+                     ?? throw new InvalidDataException($"Package {package.Id} has an empty module.json.");
+        if (!string.Equals(module.Id, package.Id, StringComparison.OrdinalIgnoreCase) || module.Version != package.Version)
+            throw new InvalidDataException($"Package identity mismatch for {package.Id}.");
+
+        return module;
     }
 
     public Task ReconcileAsync(IReadOnlyDictionary<string, InstalledModule> desired, CancellationToken cancellationToken = default,

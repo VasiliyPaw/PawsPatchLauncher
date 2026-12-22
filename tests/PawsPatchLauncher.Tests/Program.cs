@@ -12,9 +12,11 @@ if (args.Length >= 2 && args[0] == "--installation-files")
     installationChecks += await IncrementalInstallationTests.RunAsync(args[1]);
     installationChecks += await ModLibraryTests.RunAsync(args[1]);
     installationChecks += await CustomVoiceTests.RunAsync(args[1]);
+    installationChecks += await PackageReuseTests.RunAsync(args[1]);
     Console.WriteLine($"INSTALLATION TOTAL PASS {installationChecks}");
     return;
 }
+if (args.Length == 5 && args[0] == "--package-reuse") { await PackageReuseTests.RunPublishedAsync(args[1], args[2], args[3], args[4]); return; }
 if (PawComponentPolicy.Enabled && (args.Length == 0 || args.All(a => a.StartsWith("--test-profile=")) || args.Contains("--component-policy") || args.Contains("--paw-components-production")))
 {
     await PawComponentPolicyTests.RunAsync();
@@ -515,6 +517,7 @@ try
     passed += PureOptionsTests.Run();
     passed += PureBetaTests.Run();
     passed += PublishedBetaCatalogTests.Run();
+    passed += await PackageReuseTests.RunAsync(root);
     Console.WriteLine($"PASS {passed}");
 }
 finally

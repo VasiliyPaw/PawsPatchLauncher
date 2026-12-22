@@ -3,7 +3,7 @@
   "version": "0.6.1-beta.16",
   "entries": [
     {
-      "id": "arcane-0.6.1-beta.16",
+      "id": "arcane-0-6-1-beta-16",
       "category": "always",
       "titleRu": "Arcane Wars 0.6.1-beta.16",
       "titleEn": "Arcane Wars 0.6.1-beta.16",
@@ -11,7 +11,7 @@
       "bodyEn": "- The garrison panel shows both melee and ranged militia when the city has both.\n- City automation stays enabled during sieges and retries unconfirmed construction when it becomes available again.\n- Fixed mouse cursor flickering on Vulkan and Direct3D 9.\n- Restored the original map boundary and corpse disappearance behavior."
     },
     {
-      "id": "arcane-0.6.1-beta.15",
+      "id": "arcane-0-6-1-beta-15",
       "category": "always",
       "titleRu": "Arcane Wars 0.6.1-beta.15",
       "titleEn": "Arcane Wars 0.6.1-beta.15",
@@ -19,7 +19,7 @@
       "bodyEn": "- Fixed a pathfinding crash. If a route is invalid, the company looks for a new path to the same destination."
     },
     {
-      "id": "arcane-0.6.1-beta.14",
+      "id": "arcane-0-6-1-beta-14",
       "category": "always",
       "titleRu": "Arcane Wars 0.6.1-beta.14",
       "titleEn": "Arcane Wars 0.6.1-beta.14",

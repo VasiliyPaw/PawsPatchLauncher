@@ -160,6 +160,8 @@ public sealed class PackageRelease
 {
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public ArcaneSourceRecipe? SourceRecipe { get; set; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public PackageReuseRecipe? ReuseRecipe { get; set; }
     [JsonIgnore] public long TransferSize => SourceRecipe is { } r ? checked(r.Base.Size + r.Patch.Size) : Size;
     public List<string> Mods { get; set; } = [];
     public bool ExecutableIndependent { get; set; }
@@ -174,6 +176,30 @@ public sealed class PackageRelease
     public List<string> DependsOn { get; set; } = [];
     public LocalizedText Name { get; set; } = new();
     public LocalizedText Description { get; set; } = new();
+}
+
+public sealed class PackageReuseRecipe
+{
+    public string SourceVersion { get; set; } = "";
+    public string SourceSha256 { get; set; } = "";
+    public long SourceSize { get; set; }
+    public long Size { get; set; }
+    public string Sha256 { get; set; } = "";
+    public List<string> Urls { get; set; } = [];
+
+    public (PackageRelease Source, PackageRelease Patch)? Resolve(PackageRelease target)
+    {
+        static bool Digest(string value) => value.Length == 64 && value.All(char.IsAsciiHexDigit);
+        static bool Identity(string value) => value.Length is > 0 and <= 80 && value != "." && value != ".."
+            && value.All(c => char.IsAsciiLetterOrDigit(c) || c is '.' or '-' or '_');
+        if (!Identity(target.Id) || !Identity(target.Version) || !Identity(SourceVersion)
+            || SourceVersion.Equals(target.Version, StringComparison.OrdinalIgnoreCase)
+            || !Digest(SourceSha256) || !Digest(Sha256) || SourceSize <= 0
+            || Size <= 0 || Size >= target.Size || Size > 32L * 1024 * 1024 || Urls.Count == 0) return null;
+        return (new PackageRelease { Id = target.Id, Version = SourceVersion, Sha256 = SourceSha256, Size = SourceSize },
+            new PackageRelease { Id = target.Id + "-reuse", Version = target.Version + "-from-" + SourceVersion,
+                Sha256 = Sha256, Size = Size, Urls = Urls, Name = target.Name });
+    }
 }
 
 public sealed class ArcaneSourceRecipe

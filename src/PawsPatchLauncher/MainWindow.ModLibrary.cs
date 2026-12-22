@@ -29,7 +29,29 @@ public partial class MainWindow
                 "The stored release does not support these languages or components. Check for updates when online, or choose settings supported by the stored release.");
 
     private bool LocallyAvailable(ModuleInstaller installer, PackageRelease package)
-        => installer.IsPrepared(package) || _feedClient.IsPackageCached(package);
+        => installer.IsPrepared(package) || _feedClient.IsPackageCached(package)
+            || (FindReuse(installer, package) is { } reuse && _feedClient.IsPackageCached(reuse.Patch));
+
+    private (PackageRelease Source, PackageRelease Patch)? FindReuse(ModuleInstaller installer, PackageRelease package)
+    {
+        if (package.ReuseRecipe?.Resolve(package) is not { } recipe) return null;
+        return installer.IsPrepared(recipe.Source) || _feedClient.IsPackageCached(recipe.Source) ? recipe : null;
+    }
+
+    private async Task<InstalledModule?> TryReuseAsync(ModuleInstaller installer, PackageRelease package, bool download)
+    {
+        if (_feedClient.IsPackageCached(package) || FindReuse(installer, package) is not { } reuse) return null;
+        var sourceArchive = installer.IsPrepared(reuse.Source) ? null
+            : await _feedClient.GetCachedPackageAsync(reuse.Source);
+        var patchArchive = download ? await DownloadPackageAsync(reuse.Patch)
+            : await _feedClient.GetCachedPackageAsync(reuse.Patch);
+        try { return await installer.PrepareReusedAsync(package, patchArchive, sourceArchive); }
+        catch (Exception error) when (sourceArchive is null && _feedClient.IsPackageCached(reuse.Source)
+            && error is IOException or InvalidDataException)
+        {
+            return await installer.PrepareReusedAsync(package, patchArchive, await _feedClient.GetCachedPackageAsync(reuse.Source));
+        }
+    }
 
     private async Task AdoptLocalModsAsync(ChannelManifest? preferred = null)
     {
@@ -121,6 +143,8 @@ public partial class MainWindow
                 var languageArchive = await DownloadPackageAsync(package);
                 return await installer.PrepareAsync(package, languageArchive);
             }
+            if (FindReuse(installer, package) is { } reuse && _feedClient.IsPackageCached(reuse.Patch)
+                && await TryReuseAsync(installer, package, download: false) is { } rebuilt) return rebuilt;
             var archive = await _feedClient.GetCachedPackageAsync(package);
             return await installer.PrepareAsync(package, archive);
         }
@@ -140,7 +164,8 @@ public partial class MainWindow
         var installer = new ModuleInstaller(_game.Directory);
         var missing = packages.Where(p => !LocallyAvailable(installer, p)).ToList();
         ShowWorking(() => T("Подготавливаю мод и все его компоненты…", "Preparing the mod and all its components…"));
-        TransferText.Text = T("Всего к загрузке: ", "Total download: ") + FormatBytes(missing.Sum(p => p.TransferSize));
+        TransferText.Text = T("Всего к загрузке: ", "Total download: ")
+            + FormatBytes(missing.Sum(p => FindReuse(installer, p)?.Patch.Size ?? p.TransferSize));
         TransferText.Visibility = System.Windows.Visibility.Visible;
         var prepared = new Dictionary<string, InstalledModule>(StringComparer.OrdinalIgnoreCase);
         foreach (var package in packages)
@@ -150,6 +175,18 @@ public partial class MainWindow
             {
                 try { prepared[package.Id] = await installer.ReadPreparedForApplyAsync(package); continue; }
                 catch (Exception error) when (error is IOException or InvalidDataException) { ActivityStore.Log(error); }
+            }
+            try
+            {
+                if (await TryReuseAsync(installer, package, download: true) is { } rebuilt)
+                {
+                    prepared[package.Id] = rebuilt;
+                    continue;
+                }
+            }
+            catch (Exception error) when (error is IOException or InvalidDataException or AggregateException)
+            {
+                ActivityStore.Log(error);
             }
             var archive = await DownloadPackageAsync(package);
             prepared[package.Id] = await installer.PrepareAsync(package, archive, force: true);
