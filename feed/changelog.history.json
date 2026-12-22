@@ -1904,6 +1904,31 @@
         "arcane-wars"
       ],
       "channel": "beta",
+      "version": "0.6.1-beta.16",
+      "publishedAt": "2026-12-22",
+      "title": {
+        "ru": "Paw’s Patch 0.6.1-beta.16 — Arcane Wars",
+        "en": "Paw’s Patch 0.6.1-beta.16 — Arcane Wars",
+        "uk": "Paw’s Patch 0.6.1-beta.16 — Arcane Wars",
+        "cs": "Paw’s Patch 0.6.1-beta.16 — Arcane Wars",
+        "de": "Paw’s Patch 0.6.1-beta.16 — Arcane Wars",
+        "fr": "Paw’s Patch 0.6.1-beta.16 — Arcane Wars"
+      },
+      "body": {
+        "ru": "- Панель гарнизона показывает ближнее и дальнее ополчение, если в городе есть оба вида.\n- Автоулучшение городов остаётся включённым при осаде и повторяет неподтверждённую стройку, когда она снова доступна.\n- Исправлено мерцание указателя на Vulkan и Direct3D 9.\n- Возвращены обычная граница карты и штатное исчезновение тел.",
+        "en": "- The garrison panel shows both melee and ranged militia when the city has both.\n- City automation stays enabled during sieges and retries unconfirmed construction when it becomes available again.\n- Fixed mouse cursor flickering on Vulkan and Direct3D 9.\n- Restored the original map boundary and corpse disappearance behavior.",
+        "uk": "- Панель гарнізону показує ополчення ближнього й дальнього бою, якщо в місті є обидва види.\n- Автополіпшення міст залишається ввімкненим під час облоги й повторює непідтверджене будівництво, коли воно знову доступне.\n- Виправлено мерехтіння вказівника у Vulkan і Direct3D 9.\n- Повернуто звичайну межу карти та стандартне зникнення тіл.",
+        "cs": "- Panel posádky ukazuje pěší i střeleckou domobranu, pokud jsou ve městě oba typy.\n- Automatické vylepšování měst zůstává při obléhání zapnuté a zopakuje nepotvrzenou stavbu, jakmile je znovu dostupná.\n- Opraveno blikání kurzoru ve Vulkanu a Direct3D 9.\n- Obnoven původní okraj mapy a běžné mizení těl.",
+        "de": "- Die Garnisonsanzeige zeigt Nahkampf- und Fernkampfmilizen an, wenn beide in der Stadt vorhanden sind.\n- Automatische Stadtverbesserungen bleiben bei Belagerungen aktiv und versuchen unbestätigte Bauten erneut, sobald sie wieder möglich sind.\n- Das Flackern des Mauszeigers unter Vulkan und Direct3D 9 wurde behoben.\n- Die ursprüngliche Kartengrenze und das normale Verschwinden von Leichen wurden wiederhergestellt.",
+        "fr": "- Le panneau de garnison affiche les milices de mêlée et à distance quand les deux sont présentes dans la ville.\n- Les améliorations automatiques des villes restent actives pendant les sièges et réessaient les constructions non confirmées dès qu’elles redeviennent possibles.\n- Correction du scintillement du curseur sous Vulkan et Direct3D 9.\n- Rétablissement de la limite d’origine de la carte et de la disparition normale des corps."
+      }
+    },
+    {
+      "category": "patch",
+      "mods": [
+        "arcane-wars"
+      ],
+      "channel": "beta",
       "version": "0.6.1-beta.15",
       "publishedAt": "2026-12-21",
       "title": {

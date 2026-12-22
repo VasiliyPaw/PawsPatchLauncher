@@ -1,7 +1,15 @@
 {
   "schemaVersion": 1,
-  "version": "0.6.1-beta.15",
+  "version": "0.6.1-beta.16",
   "entries": [
+    {
+      "id": "arcane-0.6.1-beta.16",
+      "category": "always",
+      "titleRu": "Arcane Wars 0.6.1-beta.16",
+      "titleEn": "Arcane Wars 0.6.1-beta.16",
+      "bodyRu": "- Панель гарнизона показывает ближнее и дальнее ополчение, если в городе есть оба вида.\n- Автоулучшение городов остаётся включённым при осаде и повторяет неподтверждённую стройку, когда она снова доступна.\n- Исправлено мерцание указателя на Vulkan и Direct3D 9.\n- Возвращены обычная граница карты и штатное исчезновение тел.",
+      "bodyEn": "- The garrison panel shows both melee and ranged militia when the city has both.\n- City automation stays enabled during sieges and retries unconfirmed construction when it becomes available again.\n- Fixed mouse cursor flickering on Vulkan and Direct3D 9.\n- Restored the original map boundary and corpse disappearance behavior."
+    },
     {
       "id": "arcane-0.6.1-beta.15",
       "category": "always",
